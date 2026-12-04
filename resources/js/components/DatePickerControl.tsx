@@ -100,7 +100,6 @@ const DatePickerControl: FC<DatePickerControlProps> = memo(({
         <div className="ccwp-date-picker-control">
             <BaseControl
                 __nextHasNoMarginBottom={true}
-                __associatedWPComponentName="DatePickerControl"
                 help={help}
                 hideLabelFromVision={hideLabelFromVision}
                 label={label}

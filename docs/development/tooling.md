@@ -52,7 +52,8 @@ All npm commands run from the **repository root**.
 npm run dev            # Development build (unminified, sourcemaps)
 npm run build          # Production build (minified)
 npm run typecheck      # Runs tsc on both tsconfig.node.json and tsconfig.web.json
-npm run lint           # Runs ESLint on resources/js
+npm run lint           # Runs ESLint 10 (eslint.config.ts); lint:fix auto-fixes
+npm run checkcode      # Runs lint + typecheck
 ```
 
 ### Current build pipeline & planned migration

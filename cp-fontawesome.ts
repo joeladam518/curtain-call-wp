@@ -4,14 +4,14 @@ import {fileURLToPath} from 'node:url';
 import {type Plugin} from 'rollup';
 
 const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename)
+const __dirname = path.dirname(__filename);
 
 export type CopyFontAwesomeFnProps = {
     outDir: string;
-}
+};
 
 export default function copyFontAwesome({
-    outDir
+    outDir,
 }: CopyFontAwesomeFnProps): Plugin {
     return {
         name: 'copy-fontawesome',
