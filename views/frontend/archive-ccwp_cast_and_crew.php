@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use CurtainCall\Models\CastAndCrew;
 use CurtainCall\Support\Str;
+use CurtainCall\Support\View;
 
 if (!defined('ABSPATH') || !defined('CCWP_PLUGIN_PATH')) {
     die;
@@ -14,13 +15,13 @@ $alphaIndexes = CastAndCrew::getAlphaIndexes($query);
 $currentAlphaIndex = null;
 $previousAlphaIndex = null;
 
-get_header();
+View::renderHeader();
 ?>
 
 <div class="ccwp-main">
     <div class="ccwp-main-content-container">
         <h1 class="ccwp-page-heading">
-            <?php esc_html_e('Cast and Crew', CCWP_TEXT_DOMAIN); ?>
+            <?php echo esc_html(CastAndCrew::getArchiveHeading()); ?>
         </h1>
         <?php if (!$query->have_posts()): ?>
             <div class="ccwp-container">
@@ -92,4 +93,4 @@ get_header();
 </div>
 
 <?php
-get_footer();
+View::renderFooter();

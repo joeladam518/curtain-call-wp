@@ -31,41 +31,42 @@ final class FrontendController
         wp_style_add_data(CCWP_PLUGIN_NAME, 'rtl', 'replace');
         Asset::enqueueStyleHmr(CCWP_PLUGIN_NAME, 'frontend/curtain-call-wp-frontend');
 
-        $customCss = $this->generateCustomColorCss();
-        if (!empty($customCss)) {
+        $customColorCss = $this->generateCustomColorCss();
+        if ($customColorCss !== '') {
+            wp_add_inline_style(CCWP_PLUGIN_NAME, $customColorCss);
+        }
+
+        $customCss = $this->getCustomCss();
+        if ($customCss !== '') {
             wp_add_inline_style(CCWP_PLUGIN_NAME, $customCss);
         }
     }
 
     /**
-     * Generate custom CSS based on color settings
+     * Generate inline `:root` CSS custom properties from saved color settings.
      *
      * @return string
      */
     private function generateCustomColorCss(): string
     {
-        /** @var string $linkHighlight */
-        $linkHighlight = get_option('ccwp_color_link_highlight', '');
-        /** @var string $buttonBg */
-        $buttonBg = get_option('ccwp_color_button_background', '');
-        /** @var string $buttonText */
-        $buttonText = get_option('ccwp_color_button_text', '');
-        /** @var string[] $cssVars */
+        /** @var list<string> $cssVars */
         $cssVars = [];
 
-        if (!empty($linkHighlight)) {
-            $cssVars[] = '--ccwp-link-highlight: ' . $linkHighlight;
+        foreach (SettingsController::COLOR_OPTIONS as $optionKey => $cssProperty) {
+            $rawColor = get_option($optionKey, '');
+
+            if (!is_string($rawColor) || $rawColor === '') {
+                continue;
+            }
+
+            $sanitizedColor = sanitize_hex_color($rawColor);
+
+            if (is_string($sanitizedColor) && $sanitizedColor !== '') {
+                $cssVars[] = "{$cssProperty}: {$sanitizedColor}";
+            }
         }
 
-        if (!empty($buttonBg)) {
-            $cssVars[] = '--ccwp-button-background-color: ' . $buttonBg;
-        }
-
-        if (!empty($buttonText)) {
-            $cssVars[] = '--ccwp-button-text-color: ' . $buttonText;
-        }
-
-        if (empty($cssVars)) {
+        if ($cssVars === []) {
             return '';
         }
 
@@ -73,55 +74,76 @@ final class FrontendController
     }
 
     /**
-     * Determine if a hex color is dark based on relative luminance
+     * Retrieve and sanitize user-defined Custom CSS from plugin settings.
      *
-     * Uses the WCAG relative luminance formula to determine if a color
-     * is dark (returns true) or light (returns false).
-     *
-     * @param string $hex The hex color to check
-     * @return bool True if the color is dark, false if light
+     * @return string
      */
-    private function isColorDark(string $hex): bool
+    private function getCustomCss(): string
     {
-        $hex = ltrim($hex, '#');
+        $rawCss = get_option('ccwp_custom_css', '');
 
-        if (strlen($hex) === 3) {
-            $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
-        }
-
-        $r = hexdec(substr($hex, 0, 2)) / 255;
-        $g = hexdec(substr($hex, 2, 2)) / 255;
-        $b = hexdec(substr($hex, 4, 2)) / 255;
-
-        // Apply gamma correction (sRGB to linear)
-        $r = $r <= 0.039_28 ? $r / 12.92 : (($r + 0.055) / 1.055) ** 2.4;
-        $g = $g <= 0.039_28 ? $g / 12.92 : (($g + 0.055) / 1.055) ** 2.4;
-        $b = $b <= 0.039_28 ? $b / 12.92 : (($b + 0.055) / 1.055) ** 2.4;
-
-        // Calculate relative luminance
-        $luminance = (0.2126 * $r) + (0.7152 * $g) + (0.0722 * $b);
-
-        // Return true if dark (luminance < 0.5)
-        return $luminance < 0.5;
+        return SettingsController::sanitizeCustomCss($rawCss);
     }
 
     /**
-     * Determine if the current theme has a ccwp post-type template
+     * Determine if the current theme (classic or block) provides a CPT-specific template.
      *
      * @param string $type
-     * @param array|string[] $templates
+     * @param array<int|string, string> $templates
      * @return bool
      */
     private function themeHasTemplate(string $type, array $templates): bool
     {
-        $themeTemplate = locate_template(
-            Arr::where($templates, static fn($item) => $item !== "{$type}.php"),
-            false,
-            false,
-            [],
-        );
+        /** @var list<string> $specificTemplates */
+        $specificTemplates = array_values(Arr::where(
+            $templates,
+            static fn(string $item): bool => $item !== "{$type}.php",
+        ));
 
-        return (bool) $themeTemplate;
+        if ($specificTemplates === []) {
+            return false;
+        }
+
+        $themeTemplate = locate_template($specificTemplates, false, false, []);
+
+        if ($themeTemplate !== '') {
+            return true;
+        }
+
+        if (function_exists('wp_is_block_theme') && wp_is_block_theme() && function_exists('get_block_templates')) {
+            $blockSlugs = array_map(
+                static fn(string $file): string => preg_replace('/\.php$/', '', $file) ?? $file,
+                $specificTemplates,
+            );
+
+            $blockTemplates = get_block_templates(['slug__in' => $blockSlugs], 'wp_template');
+
+            if ($blockTemplates !== []) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Filter the post type archive title so browser `<title>` tags match custom heading settings.
+     *
+     * @param string $title
+     * @param string $postType
+     * @return string
+     */
+    public function filterArchiveTitle(string $title, string $postType): string
+    {
+        if ($postType === Production::POST_TYPE) {
+            return Production::getArchiveHeading();
+        }
+
+        if ($postType === CastAndCrew::POST_TYPE) {
+            return CastAndCrew::getArchiveHeading();
+        }
+
+        return $title;
     }
 
     /**
@@ -129,7 +151,7 @@ final class FrontendController
      *
      * @param string $template
      * @param string $type
-     * @param array|string[] $templates
+     * @param array<int|string, string> $templates
      * @return string
      * @global WP_Post $post
      */
@@ -153,7 +175,7 @@ final class FrontendController
      *
      * @param string $template
      * @param string $type
-     * @param array|string[] $templates
+     * @param array<int|string, string> $templates
      * @return string
      */
     public function loadArchiveTemplates(string $template, string $type, array $templates): string

@@ -1,16 +1,17 @@
-/* Cast and Crew */
-body.post-type-archive-ccwp_cast_and_crew {
-    .ccwp-alphabet-navigation {
+/* Cast and Crew Archive */
+.post-type-archive-ccwp_cast_and_crew .ccwp-main {
+    & .ccwp-alphabet-navigation {
         font-size: 18px;
         line-height: 1.4;
         margin-bottom: 32px;
 
-        & a, & span {
+        & a,
+        & span {
             padding: 0 5px;
         }
 
         & a {
-            color: var(--ccwp-black);
+            color: var(--ccwp-text-color);
             text-decoration: none;
 
             &:hover {
@@ -20,11 +21,12 @@ body.post-type-archive-ccwp_cast_and_crew {
         }
 
         & span {
-            color: rgb(0 0 0 / 30%);
+            color: var(--ccwp-text-muted);
+            opacity: 0.55;
         }
     }
 
-    .ccwp-alphabet-header {
+    & .ccwp-alphabet-header {
         font-style: normal;
         font-size: 24px;
         line-height: 1.2;
@@ -33,7 +35,7 @@ body.post-type-archive-ccwp_cast_and_crew {
         margin-bottom: 20px;
     }
 
-    .ccwp-alphabet-container{
+    & .ccwp-alphabet-container {
         & .ccwp-row {
             justify-content: center;
 
@@ -43,7 +45,7 @@ body.post-type-archive-ccwp_cast_and_crew {
         }
     }
 
-    .castcrew-wrapper {
+    & .castcrew-wrapper {
         display: flex;
         flex-flow: column nowrap;
         align-items: center;
@@ -54,15 +56,15 @@ body.post-type-archive-ccwp_cast_and_crew {
         padding-bottom: 32px;
     }
 
-    .castcrew-headshot {
+    & .castcrew-headshot {
         text-align: center;
     }
 
-    .castcrew-details {
+    & .castcrew-details {
         text-align: center;
     }
 
-    .castcrew-name {
+    & .castcrew-name {
         margin: 0;
 
         & a {
@@ -78,9 +80,9 @@ body.post-type-archive-ccwp_cast_and_crew {
         }
     }
 
-    .castcrew-self-title {
+    & .castcrew-self-title {
         line-height: 1.6;
-        color: rgb(0 0 0 / 50%);
+        color: var(--ccwp-text-muted);
         margin-bottom: 10px;
     }
 }

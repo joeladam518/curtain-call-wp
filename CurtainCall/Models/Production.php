@@ -29,6 +29,8 @@ class Production extends CurtainCallPost
     public const META_PREFIX = '_ccwp_production_';
     /** @var string */
     public const SEASONS_TAXONOMY = 'ccwp_production_seasons';
+    /** @var string */
+    public const DEFAULT_SLUG = 'productions';
 
     /**
      * @var list<string>
@@ -41,6 +43,32 @@ class Production extends CurtainCallPost
         'ticket_url',
         'venue',
     ];
+
+    /**
+     * Get the configured archive heading/label for Productions, falling back to "Productions".
+     *
+     * @return string
+     */
+    public static function getArchiveHeading(): string
+    {
+        $heading = get_option('ccwp_heading_productions', '');
+        $trimmed = is_string($heading) ? trim($heading) : '';
+
+        return $trimmed !== '' ? $trimmed : __('Productions', CCWP_TEXT_DOMAIN);
+    }
+
+    /**
+     * Get the configured rewrite slug for Productions, falling back to DEFAULT_SLUG.
+     *
+     * @return string
+     */
+    public static function getRewriteSlug(): string
+    {
+        $slug = get_option('ccwp_slug_productions', '');
+        $sanitized = is_string($slug) ? sanitize_title(trim($slug, " \t\n\r\0\x0B/")) : '';
+
+        return $sanitized !== '' ? $sanitized : self::DEFAULT_SLUG;
+    }
 
     /**
      * @return array
@@ -82,7 +110,7 @@ class Production extends CurtainCallPost
                 'ccwp_production_seasons',
             ],
             'rewrite' => [
-                'slug' => 'productions',
+                'slug' => static::getRewriteSlug(),
                 'with_front' => true,
                 'feeds' => false,
             ],

@@ -9,12 +9,12 @@ if (!defined('ABSPATH') || !defined('CCWP_PLUGIN_PATH')) {
     die;
 }
 
-get_header();
+View::renderHeader();
 ?>
 
 <div class="ccwp-main">
     <div class="ccwp-main-content-container">
-        <h1 class="ccwp-page-heading"><?php esc_html_e('Productions', CCWP_TEXT_DOMAIN); ?></h1>
+        <h1 class="ccwp-page-heading"><?php echo esc_html(Production::getArchiveHeading()); ?></h1>
         <?php if (!have_posts()): ?>
             <div class="ccwp-container">
                 <h2><?php esc_html_e('Sorry!', CCWP_TEXT_DOMAIN); ?></h2>
@@ -49,4 +49,4 @@ get_header();
 </div>
 
 <?php
-get_footer();
+View::renderFooter();

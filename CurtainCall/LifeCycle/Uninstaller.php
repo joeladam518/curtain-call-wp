@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace CurtainCall\LifeCycle;
 
+use CurtainCall\Controllers\SettingsController;
 use CurtainCall\Exceptions\WordpressDbInstanceNotFoundException;
 use CurtainCall\Models\CastAndCrew;
 use CurtainCall\Models\CurtainCallPivot;
@@ -32,9 +33,21 @@ class Uninstaller implements LifeCycleHook
         delete_option(Migrator::OPTION_KEY);
         delete_transient(Migrator::LOCK_TRANSIENT);
         delete_option('ccwp_default_ticket_url');
+        delete_option('ccwp_heading_productions');
+        delete_option('ccwp_slug_productions');
+        delete_option('ccwp_heading_cast_and_crew');
+        delete_option('ccwp_slug_cast_and_crew');
+        delete_option(SettingsController::FLUSH_REWRITE_OPTION);
         delete_option('ccwp_color_link_highlight');
         delete_option('ccwp_color_button_background');
         delete_option('ccwp_color_button_text');
+        delete_option('ccwp_color_heading');
+        delete_option('ccwp_color_text');
+        delete_option('ccwp_color_text_muted');
+        delete_option('ccwp_color_border');
+        delete_option('ccwp_color_surface');
+        delete_option('ccwp_color_surface_text');
+        delete_option('ccwp_custom_css');
         flush_rewrite_rules(false);
     }
 

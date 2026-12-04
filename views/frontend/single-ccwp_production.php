@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 use CurtainCall\Models\CastAndCrew;
 use CurtainCall\Models\Production;
+use CurtainCall\Support\View;
 use Illuminate\Support\Collection;
 
 if (!defined('ABSPATH') || !defined('CCWP_PLUGIN_PATH')) {
     die;
 }
 
-get_header('single');
+View::renderHeader('single');
 ?>
 
 <?php while (have_posts()): ?>
@@ -27,7 +28,7 @@ get_header('single');
         ->all();
     $ticketLink = $production->getTicketUrl();
     $gallery = $production->getGallery();
-    $productionsUrl = get_post_type_archive_link(Production::POST_TYPE) ?: home_url('/productions');
+    $productionsUrl = get_post_type_archive_link(Production::POST_TYPE) ?: home_url('/' . Production::getRewriteSlug());
     ?>
     <div class="ccwp-main">
         <div class="ccwp-main-content-container">
@@ -37,7 +38,7 @@ get_header('single');
                 </a>
                 <span class="ccwp-breadcrumb-spacer">/</span>
                 <a class="ccwp-breadcrumb" href="<?php echo esc_url($productionsUrl); ?>">
-                    <?php esc_html_e('Productions', CCWP_TEXT_DOMAIN); ?>
+                    <?php echo esc_html(Production::getArchiveHeading()); ?>
                 </a>
                 <span class="ccwp-breadcrumb-spacer">/</span>
                 <span class="ccwp-breadcrumb">
@@ -147,4 +148,4 @@ get_header('single');
 <?php endwhile; ?>
 
 <?php
-get_footer('single');
+View::renderFooter('single');

@@ -13,8 +13,9 @@ together so visitors can browse who appeared in or worked on every show.
   positions), type (`cast` or `crew`), and billing order.
 - **Gutenberg & Classic Editor support:** Manage details and credits natively in the WordPress Block Editor (sidebar
   panel and bottom drawer) or in the Classic Editor via metaboxes.
-- **Theme-agnostic & customizable:** Designed to work cleanly with any WordPress theme. Customize brand colors from
-  **Settings → Curtain Call WP**, override `--ccwp-*` CSS custom properties, or drop custom templates into your theme.
+- **Theme-agnostic & customizable:** Designed to work cleanly with any WordPress classic or block theme (light or dark).
+  Customize brand colors and add Custom CSS from the **Curtain Call WP** admin menu, override `--ccwp-*` CSS custom
+  properties, or drop custom templates into your theme.
 
 ## Requirements
 
@@ -27,15 +28,15 @@ together so visitors can browse who appeared in or worked on every show.
    page (or build it locally with `bash scripts/build.sh`).
 2. In WordPress admin, go to **Plugins → Add New → Upload Plugin** and upload the ZIP.
 3. Activate **CurtainCallWP**.
-4. Configure defaults and brand colors under **Settings → Curtain Call WP**.
+4. Configure defaults, brand colors, and optional Custom CSS under the **Curtain Call WP** admin menu.
 
 > **WordPress.org Plugin Directory:** CurtainCallWP is being prepared for free distribution on the official
 > WordPress.org Plugin Directory.
 
 ## Customization
 
-- **Settings page:** Set a fallback ticket URL and override link and button brand colors under **Settings → Curtain
-  Call WP**.
+- **Settings page:** Set a fallback ticket URL, override brand colors, and add Custom CSS under the **Curtain Call WP**
+  admin menu (`wp-admin/admin.php?page=ccwp-settings`).
 - **CSS variables:** Override `--ccwp-*` tokens (colors, spacing, breakpoints) in **Appearance → Customize → Additional
   CSS** or a child theme.
 - **Theme templates:** Copy any template from `views/frontend/` (`single-ccwp_production.php`,

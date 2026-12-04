@@ -11,8 +11,73 @@ use Throwable;
 
 class View
 {
+    protected static ?string $bufferedBlockFooter = null;
     protected array $data;
     protected string $path;
+
+    /**
+     * Render the active theme's header for both classic themes and block themes.
+     *
+     * @param string|null $name Optional classic header template name (e.g., 'single').
+     * @return void
+     */
+    public static function renderHeader(?string $name = null): void
+    {
+        if (!function_exists('wp_is_block_theme') || !wp_is_block_theme()) {
+            get_header($name);
+
+            return;
+        }
+
+        // Render block template parts before wp_head() so block styles enqueue into <head>.
+        $headerHtml = do_blocks('<!-- wp:template-part {"slug":"header","tagName":"header"} /-->');
+        static::$bufferedBlockFooter = do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->');
+        ?>
+        <!DOCTYPE html>
+        <html <?php language_attributes(); ?>>
+        <head>
+            <meta charset="<?php bloginfo('charset'); ?>">
+            <?php wp_head(); ?>
+        </head>
+        <body <?php body_class(); ?>>
+        <?php wp_body_open(); ?>
+        <div class="wp-site-blocks">
+            <?php
+            // @mago-ignore lint:no-unescaped-output
+            echo $headerHtml;
+            ?>
+        <?php
+    }
+
+    /**
+     * Render the active theme's footer for both classic themes and block themes.
+     *
+     * @param string|null $name Optional classic footer template name (e.g., 'single').
+     * @return void
+     */
+    public static function renderFooter(?string $name = null): void
+    {
+        if (!function_exists('wp_is_block_theme') || !wp_is_block_theme()) {
+            get_footer($name);
+
+            return;
+        }
+
+        $footerHtml = static::$bufferedBlockFooter ?? do_blocks(
+            '<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->',
+        );
+        static::$bufferedBlockFooter = null;
+        ?>
+            <?php
+            // @mago-ignore lint:no-unescaped-output
+            echo $footerHtml;
+            ?>
+        </div>
+        <?php wp_footer(); ?>
+        </body>
+        </html>
+        <?php
+    }
 
     public function __construct(string $path, array $data = [])
     {

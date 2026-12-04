@@ -29,6 +29,8 @@ class CastAndCrew extends CurtainCallPost
     public const POST_TYPE = 'ccwp_cast_and_crew';
     /** @var string */
     public const META_PREFIX = '_ccwp_cast_crew_';
+    /** @var string */
+    public const DEFAULT_SLUG = 'cast-and-crew';
 
     /**
      * @var list<string>
@@ -76,6 +78,32 @@ class CastAndCrew extends CurtainCallPost
     }
 
     /**
+     * Get the configured archive heading/label for Cast & Crew, falling back to "Cast and Crew".
+     *
+     * @return string
+     */
+    public static function getArchiveHeading(): string
+    {
+        $heading = get_option('ccwp_heading_cast_and_crew', '');
+        $trimmed = is_string($heading) ? trim($heading) : '';
+
+        return $trimmed !== '' ? $trimmed : __('Cast and Crew', CCWP_TEXT_DOMAIN);
+    }
+
+    /**
+     * Get the configured rewrite slug for Cast & Crew, falling back to DEFAULT_SLUG.
+     *
+     * @return string
+     */
+    public static function getRewriteSlug(): string
+    {
+        $slug = get_option('ccwp_slug_cast_and_crew', '');
+        $sanitized = is_string($slug) ? sanitize_title(trim($slug, " \t\n\r\0\x0B/")) : '';
+
+        return $sanitized !== '' ? $sanitized : self::DEFAULT_SLUG;
+    }
+
+    /**
      * @return array
      */
     public static function getConfig(): array
@@ -112,7 +140,7 @@ class CastAndCrew extends CurtainCallPost
                 'ccwp_cast_crew_productions',
             ],
             'rewrite' => [
-                'slug' => 'cast-and-crew',
+                'slug' => static::getRewriteSlug(),
                 'with_front' => true,
                 'feeds' => false,
             ],

@@ -1,80 +1,76 @@
-/* CCWP Single production page */
-body.single-ccwp_production {
-    article {
-        .ccwp-production-info-section {
+/* Single Production Page */
+.single-ccwp_production .ccwp-main {
+    & article {
+        & .ccwp-production-info-section {
             margin-bottom: 30px;
         }
 
-        .show-info {
-            color: var(--ccwp-black);
+        & .show-info {
+            color: var(--ccwp-text-color);
 
-            .show-dates-container {
-                color: var(--ccwp-black);
+            & .show-dates-container {
+                color: var(--ccwp-text-color);
                 margin-bottom: 8px;
 
-                .now-showing-label {
-                    line-height: 1;
+                & .now-showing-label {
+                    line-height: 1.2;
                     font-size: 1.25em;
                     margin-right: 0;
-                    color: var(--ccwp-light-grey);
+                    color: var(--ccwp-text-muted);
                     font-weight: bold;
                     margin-bottom: 4px;
                 }
 
-                .ccwp-row {
+                & .ccwp-row {
                     display: flex;
                     flex-flow: row wrap;
                     align-items: center;
+                    gap: 8px 12px;
                 }
 
-                .show-dates {
+                & .show-dates {
                     display: inline-block;
                     font-size: 1em;
                     font-weight: bold;
-                    line-height: 1;
-                    margin-right: 8px;
-                }
-
-                .ccwp-btn {
-                    display: inline-block;
+                    line-height: 1.2;
                 }
             }
 
-            .show-times {
-                line-height: 1.2;
+            & .show-times {
+                line-height: 1.4;
                 margin-bottom: 8px;
             }
 
-            .show-venue {
-                line-height: 1.2;
+            & .show-venue {
+                line-height: 1.4;
                 margin-bottom: 8px;
             }
         }
 
-        .show-summary {
+        & .show-summary {
             max-width: 800px;
         }
 
-        .ccwp-directory-section {
+        & .ccwp-directory-section {
             padding: 30px 0;
-            border-top: 1px solid rgb(0 0 0 / 12%);
+            border-top: 1px solid var(--ccwp-border-color);
         }
 
-        .production-cast-list,
-        .production-crew-list {
+        & .production-cast-list,
+        & .production-crew-list {
             margin-bottom: 20px;
 
-            h2 {
+            & h2 {
                 margin-bottom: 20px;
             }
 
-            .ccwp-container {
+            & .ccwp-container {
                 display: flex;
                 flex-flow: row wrap;
                 justify-content: flex-start;
             }
 
-            .castcrew-wrapper {
+            & .castcrew-wrapper {
                 display: flex;
                 flex-flow: row nowrap;
                 flex-basis: 100%;
@@ -85,19 +81,19 @@ body.single-ccwp_production {
                 }
             }
 
-            .castcrew-headshot {
+            & .castcrew-headshot {
                 flex-basis: 150px;
                 flex-shrink: 0;
                 margin-right: 16px;
             }
 
-            .castcrew-details {
+            & .castcrew-details {
                 flex-grow: 1;
 
-                .castcrew-name {
+                & .castcrew-name {
                     margin-bottom: 8px;
 
-                    a {
+                    & a {
                         font-size: var(--ccwp-size-6);
                         line-height: 1.4;
                         text-decoration: none;
@@ -109,16 +105,15 @@ body.single-ccwp_production {
                     }
                 }
 
-                .castcrew-role {
+                & .castcrew-role {
                     font-size: var(--ccwp-size-5);
-                    line-height: 1;
+                    line-height: 1.4;
                 }
             }
         }
 
-
         &.has-post-thumbnail {
-            .ccwp-production-poster {
+            & .ccwp-production-poster {
                 max-width: 100%;
                 width: auto;
                 padding-right: 0;
@@ -131,7 +126,7 @@ body.single-ccwp_production {
                 }
             }
 
-            .show-info {
+            & .show-info {
                 width: 100%;
 
                 @media (--ccwp-from-sm) {

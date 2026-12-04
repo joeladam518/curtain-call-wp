@@ -81,7 +81,14 @@ final class CurtainCall
         add_action('init', [$initController, 'registerProductionMeta'], 10, 0);
         add_action('init', [$initController, 'createCastAndCrewPostType'], 10, 0);
         add_action('init', [$initController, 'registerCastCrewMeta'], 10, 0);
+        add_action('init', [SettingsController::class, 'maybeFlushRewriteRules'], 20, 0);
         add_action('rest_api_init', [RelationsRestController::class, 'registerRoutes'], 10, 0);
+
+        foreach (SettingsController::SLUG_OPTIONS as $slugOption) {
+            add_action("add_option_{$slugOption}", [SettingsController::class, 'scheduleRewriteFlush'], 10, 0);
+            add_action("update_option_{$slugOption}", [SettingsController::class, 'scheduleRewriteFlush'], 10, 0);
+            add_action("delete_option_{$slugOption}", [SettingsController::class, 'scheduleRewriteFlush'], 10, 0);
+        }
     }
 
     /**
@@ -96,6 +103,12 @@ final class CurtainCall
         add_action('admin_menu', [$settingsController, 'addPluginSettingsPage'], 10, 0);
         add_action('admin_enqueue_scripts', [$settingsController, 'enqueueStyles'], 10, 0);
         add_action('admin_enqueue_scripts', [$settingsController, 'enqueueScripts'], 10, 0);
+        add_filter(
+            'plugin_action_links_' . plugin_basename(ccwp_plugin_path('CurtainCallWP.php')),
+            [$settingsController, 'addPluginActionLinks'],
+            10,
+            1,
+        );
 
         $adminCastCrewMetaboxController = new AdminCastCrewMetaboxController();
         add_action('add_meta_boxes', [$adminCastCrewMetaboxController, 'addMetaboxes'], 10, 0);
@@ -124,6 +137,7 @@ final class CurtainCall
         $controller = new FrontendController();
         add_filter('single_template', [$controller, 'loadSingleTemplates'], 10, 3);
         add_filter('archive_template', [$controller, 'loadArchiveTemplates'], 10, 3);
+        add_filter('post_type_archive_title', [$controller, 'filterArchiveTitle'], 10, 2);
         add_action('wp_enqueue_scripts', [$controller, 'enqueueStyles'], 10, 0);
     }
 
