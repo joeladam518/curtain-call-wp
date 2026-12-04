@@ -15,28 +15,25 @@ Follow this checklist to verify code quality, build production assets, and packa
 Run both PHP (Mago) and TypeScript/JS checks from the repo root:
 
 ```bash
-# PHP (from plugin/ or via ./scripts/mago.sh)
-cd plugin
+# PHP (Mago)
 composer lint
 composer analyze
 composer guard
-cd ..
 
 # TypeScript & ESLint
-npm run typecheck
-npm run lint
+npm run checkcode
 ```
 
 To auto-fix formatting/lint issues:
-- PHP: `cd plugin && composer format && composer lint:fix`
-- JS/TS: `npx eslint resources/js --fix` (or `npm run lint:fix` once configured)
+- PHP: `composer format && composer lint:fix`
+- JS/TS: `npm run lint:fix`
 
 ## 2. Bump version (releases only)
 
-Keep the version number in sync across all three files:
-1. `plugin/CurtainCallWP.php` — `Version:` plugin header **and** `CCWP_PLUGIN_VERSION` constant
+Keep the version number in sync across both files:
+1. `CurtainCallWP.php` — `Version:` plugin header **and** `CCWP_PLUGIN_VERSION` constant
 2. `package.json` — `"version"`
-3. Check `CCWP_DEBUG` in `plugin/CurtainCallWP.php` (should not force cache-busting random versions in production releases)
+3. Check `CCWP_DEBUG` in `CurtainCallWP.php` (follows `WP_DEBUG`, never hardcoded `true`)
 
 ## 3. Build production assets & package ZIP
 
@@ -51,12 +48,12 @@ bash scripts/build.sh 0.8.0
 ```
 
 What `scripts/build.sh` does:
-1. Runs `composer run build` in `plugin/` (`--no-dev --optimize-autoloader`) and `npm install` at repo root.
-2. Runs `composer dumpautoload` in `plugin/` and `npm run build` at repo root.
-3. Uses `rsync` with `scripts/exclude-from.txt` to stage clean plugin files into `CurtainCallWP/`, copies `LICENSE` and `README.md`, sets permissions (`755` dirs / `644` files), and creates the `.zip`.
+1. Activates `.nvmrc` via `nvm use` (when available locally), runs `composer run build` (`--no-dev --optimize-autoloader`), and runs `npm install`.
+2. Runs `composer dumpautoload --no-dev --optimize` and `npm run build`.
+3. Uses `rsync` with `scripts/exclude-from.txt` to stage clean plugin files from the repo root into `CurtainCallWP/`, sets permissions (`755` dirs / `644` files), and creates the `.zip`.
 
-> **Note:** After running `scripts/build.sh`, `plugin/vendor/` has `--no-dev` packages (so Mago won't be installed). Run
-> `cd plugin && composer install` to restore dev tools before continuing development.
+> **Note:** After running `scripts/build.sh`, `vendor/` has `--no-dev` packages (so Mago won't be installed). Run
+> `composer install` to restore dev tools before continuing development.
 
 ## 4. Verify the ZIP
 

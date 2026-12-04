@@ -23,9 +23,9 @@ Because of that, every schema change needs a versioned upgrade path driven by `c
 4. **Concurrency guard:** Acquire a short-lived transient lock (`ccwp_db_migrating`, e.g., 60 seconds) before running
    upgrades so simultaneous page loads during an update don't run the same `ALTER TABLE` twice.
 
-> **Current repo state:** `Activator::createPluginTables()` currently runs `dbDelta()` on activation and stores
-> `ccwp_db_version = CCWP_PLUGIN_VERSION`, with no `plugins_loaded` upgrade runner yet. Before making your first live
-> schema change, wire up `CurtainCall\LifeCycle\Migrator` (tracked in `docs/roadmap.md` Phase 4).
+`CurtainCall\LifeCycle\Migrator` (`CurtainCall/LifeCycle/Migrator.php`) implements this flow: `Activator::run()`
+calls `Migrator::run()` on activation, `CurtainCall::boot()` hooks `Migrator::maybeUpgrade()` to `plugins_loaded`, and
+`Migrator::hasColumn()` / `Migrator::hasIndex()` provide idempotency helpers for future `ALTER TABLE` steps.
 
 ## What `dbDelta()` can — and cannot — do
 
@@ -74,12 +74,12 @@ WordPress's `dbDelta()` (`wp-admin/includes/upgrade.php`) diffs a `CREATE TABLE`
    - If transforming data, migrate data *before* dropping old columns or adding `NOT NULL` / `UNIQUE` constraints.
    - Update `ccwp_db_version` after each completed step so a failed later step never re-runs an earlier one.
 4. **Update every PHP/JS sync partner**:
-   - `plugin/CurtainCall/Models/CurtainCallPivot.php` (`$fields`, docblock properties)
-   - `plugin/CurtainCall/Models/Traits/HasCastAndCrew.php` and `HasProductions.php`
-   - `plugin/CurtainCall/Controllers/RelationsRestController.php`
-   - `plugin/CurtainCall/Data/ProductionData.php` / `CastCrewData.php` (if serialized)
+   - `CurtainCall/Models/CurtainCallPivot.php` (`$fields`, docblock properties)
+   - `CurtainCall/Models/Traits/HasCastAndCrew.php` and `HasProductions.php`
+   - `CurtainCall/Controllers/RelationsRestController.php`
+   - `CurtainCall/Data/ProductionData.php` / `CastCrewData.php` (if serialized)
    - `resources/js/types/pivot.ts` and `resources/js/stores/relations-store.ts` (if exposed to JS)
-   - `plugin/CurtainCall/LifeCycle/Uninstaller.php` (if any new table or option was added)
+   - `CurtainCall/LifeCycle/Uninstaller.php` (if any new table or option was added)
    - `docs/database.md` (document the updated schema)
 
 ## Verify both install paths (required)
@@ -99,5 +99,5 @@ Always test **both** scenarios locally in Docker (`http://wpsite.test`):
    - Activate CurtainCallWP and verify `SHOW CREATE TABLE` matches the exact same schema as the upgraded table.
 3. **Run code quality checks:**
    ```bash
-   cd plugin && composer lint && composer analyze
+   composer lint && composer analyze
    ```

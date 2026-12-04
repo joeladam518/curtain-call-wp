@@ -13,16 +13,16 @@ Settings live under **Settings → Curtain Call WP** (`options-general.php?page=
 
 ## Steps
 
-1. **Register the option and field** in `plugin/CurtainCall/Controllers/SettingsController.php`:
+1. **Register the option and field** in `CurtainCall/Controllers/SettingsController.php`:
    - Prefix the option name with `ccwp_` (e.g., `ccwp_color_heading`, `ccwp_custom_css`).
    - Add a `add_settings_section()` call if introducing a new settings group.
    - Call `register_setting('ccwp-settings', 'ccwp_<name>', [...])` with an explicit `type`, `description`,
      `sanitize_callback`, `show_in_rest`, and `default`.
    - Call `add_settings_field(...)` pointing to an existing field renderer (`renderTextField`, `renderColorField`) or a
-     new renderer method backed by a view in `plugin/views/admin/`.
+     new renderer method backed by a view in `views/admin/`.
    - Use `CCWP_TEXT_DOMAIN` for all labels, descriptions, and help text.
 
-2. **Add a field template (if needed)** in `plugin/views/admin/`:
+2. **Add a field template (if needed)** in `views/admin/`:
    - Start with `declare(strict_types=1);` and the `ABSPATH` / `CCWP_PLUGIN_PATH` guard.
    - Escape all attributes and output (`esc_attr()`, `esc_html()`, `esc_textarea()`).
    - Add any admin-only field styles in `resources/styles/admin/settings-page.css` (already imported by
@@ -37,8 +37,8 @@ Settings live under **Settings → Curtain Call WP** (`options-general.php?page=
    - For **behavioral options**: read with `get_option('ccwp_<name>', $default)` in the relevant controller or model.
 
 4. **Update lifecycle cleanup (required sync partners)**:
-   - `plugin/CurtainCall/LifeCycle/Deactivator.php` — add `unregister_setting('ccwp-settings', 'ccwp_<name>');`
-   - `plugin/CurtainCall/LifeCycle/Uninstaller.php` — add `delete_option('ccwp_<name>');`
+   - `CurtainCall/LifeCycle/Deactivator.php` — add `unregister_setting('ccwp-settings', 'ccwp_<name>');`
+   - `CurtainCall/LifeCycle/Uninstaller.php` — add `delete_option('ccwp_<name>');`
 
 5. **Document the option**:
    - Update `docs/database.md` (Options table) and `docs/customization.md` (if user-facing styling/branding).
@@ -47,7 +47,7 @@ Settings live under **Settings → Curtain Call WP** (`options-general.php?page=
 
 1. Run PHP checks:
    ```bash
-   cd plugin && composer lint && composer analyze
+   composer lint && composer analyze
    ```
 2. If you touched CSS/JS, rebuild and check:
    ```bash

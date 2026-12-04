@@ -5,11 +5,8 @@ This guide gets CurtainCallWP running locally inside a Docker-based WordPress si
 ## Prerequisites
 
 - **Docker** (Docker Desktop or OrbStack with `docker compose`)
-- **Node.js 26+** and **npm** (for building admin/frontend assets and running TypeScript scripts)
-- **PHP 8.1+** and **Composer 2** locally (or run Composer inside the WordPress container via `./scripts/plugin.sh`)
-
-> **Target upgrade:** The plugin currently requires PHP 8.1+ in `plugin/composer.json` and `docker/Dockerfile`, with a
-> planned bump to WordPress's recommended **PHP 8.3+** baseline (see [Roadmap](../roadmap.md)).
+- **Node.js 26+** and **npm** (run `nvm use` at the repo root to switch to the version in `.nvmrc`)
+- **PHP 8.3+** and **Composer 2** locally (or run Composer inside the WordPress container via `./scripts/plugin.sh`)
 
 ## First-time setup
 
@@ -38,7 +35,8 @@ This guide gets CurtainCallWP running locally inside a Docker-based WordPress si
 
 3. **Install dependencies and build dev assets:**
    ```bash
-   cd plugin && composer install && cd ..
+   nvm use
+   composer install
    npm install
    npm run dev
    ```
@@ -54,8 +52,7 @@ This guide gets CurtainCallWP running locally inside a Docker-based WordPress si
    - In wp-admin, go to **Plugins** and activate **CurtainCallWP**.
    - Optional: activate the minimal dev theme (`curtain-call`, mounted from `dev/theme/`) under **Appearance → Themes**.
 
-> **Note on `scripts/setup_local.sh`:** The legacy setup script calls `composer install` from the repo root, whereas
-> `composer.json` lives in `plugin/`. Until that script is updated, run step 3 above directly.
+You can also run `bash scripts/setup_local.sh` after creating `.env` and updating `/etc/hosts` to automate steps 3–4.
 
 ## Local services
 
@@ -71,7 +68,9 @@ This guide gets CurtainCallWP running locally inside a Docker-based WordPress si
 ### Docker volume mounts
 
 - `./.wordpress` → `/var/www/html` (WordPress core & uploads, gitignored)
-- `./plugin` → `/var/www/html/wp-content/plugins/CurtainCallWP` (live plugin code)
+- Plugin runtime paths (`CurtainCallWP.php`, `functions*.php`, `index.php`, `composer.*`, `CurtainCall/`, `views/`,
+  `assets/`, `languages/`, `vendor/`) → `/var/www/html/wp-content/plugins/CurtainCallWP/` (explicit mounts avoid
+  exposing dev files or recursively mounting `.wordpress/`)
 - `./dev/theme` → `/var/www/html/wp-content/themes/curtain-call` (basic test theme)
 - `./dev/mu-plugins` → `/var/www/html/wp-content/mu-plugins` (Mailpit SMTP hook)
 - `./xdebug.ini` → `/usr/local/etc/php/conf.d/xdebug.ini`
@@ -85,8 +84,8 @@ Xdebug is pre-installed in `docker/Dockerfile` and configured via `xdebug.ini`:
 - **IDE key:** `PHPSTORM`
 - **Server name:** `docker` (`PHP_IDE_CONFIG='serverName=docker'`)
 
-In PhpStorm or VS Code, map the server path `/var/www/html/wp-content/plugins/CurtainCallWP` to your local `plugin/`
-folder and listen on port `9003`.
+In PhpStorm or VS Code, map the server path `/var/www/html/wp-content/plugins/CurtainCallWP` to your local repository
+root and listen on port `9003`.
 
 WordPress debug constants (`WP_DEBUG_LOG`, `WP_DEBUG_DISPLAY`, `SCRIPT_DEBUG`, `SAVEQUERIES`) are enabled in
 `docker-compose.yml`.
@@ -97,8 +96,8 @@ WordPress debug constants (`WP_DEBUG_LOG`, `WP_DEBUG_DISPLAY`, `SCRIPT_DEBUG`, `
 |---|---|
 | `scripts/build.sh [version]` | Builds production PHP + JS assets and packages `curtaincallwp.zip` (or `curtaincallwp-<version>.zip`) |
 | `scripts/plugin.sh "<cmd>"` | Runs a shell command inside the WordPress container's plugin directory |
-| `scripts/mago.sh <args>` | Runs `plugin/vendor/bin/mago` against `plugin/mago.toml` from anywhere in the repo |
-| `scripts/clear-built-assets.sh` | Empties `plugin/assets/{admin,fonts,frontend}` and recreates their `.gitignore` files |
+| `scripts/mago.sh <args>` | Runs `vendor/bin/mago` against `mago.toml` from anywhere in the repo |
+| `scripts/clear-built-assets.sh` | Empties `assets/{admin,fonts,frontend}` and recreates their `.gitignore` files |
 | `scripts/clearcache.sh` | Refreshes Composer autoload files |
 | `scripts/clear-public.sh` | Cleans generated public assets |
 | `scripts/update.sh` | Reinstalls dependencies and rebuilds dev assets |

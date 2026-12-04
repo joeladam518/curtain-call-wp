@@ -6,20 +6,21 @@ both **Gutenberg** and the **Classic Editor**.
 ## Bootstrap flow
 
 ```text
-plugin/CurtainCallWP.php
+CurtainCallWP.php
   ├── Defines constants (CCWP_PLUGIN_NAME, CCWP_PLUGIN_VERSION, CCWP_PLUGIN_PATH, CCWP_TEXT_DOMAIN, CCWP_DEBUG)
-  ├── Loads plugin/vendor/autoload.php (PSR-4 CurtainCall\ + plugin/functions.php)
+  ├── Loads vendor/autoload.php (PSR-4 CurtainCall\ + functions.php)
   ├── CurtainCall::registerLifeCycleHooks(__FILE__)  → Activator, Deactivator, Uninstaller
   └── CurtainCall::run() → boot()
-        ├── registerLocales()
+        ├── plugins_loaded      → Migrator::maybeUpgrade()
+        ├── init                → registerLocales()
         ├── loadInitHooks()     → InitController, RelationsRestController
         ├── loadAdminHooks()    → SettingsController, Admin*MetaboxController, AdminController
         └── loadFrontendHooks() → FrontendController
 ```
 
-All WordPress actions and filters are wired centrally inside `plugin/CurtainCall/CurtainCall.php`.
+All WordPress actions and filters are wired centrally inside `CurtainCall/CurtainCall.php`.
 
-## Controllers (`plugin/CurtainCall/Controllers/`)
+## Controllers (`CurtainCall/Controllers/`)
 
 | Controller | Responsibility |
 |---|---|
@@ -33,7 +34,7 @@ All WordPress actions and filters are wired centrally inside `plugin/CurtainCall
 
 ## Models, traits & DTOs
 
-### Models (`plugin/CurtainCall/Models/`)
+### Models (`CurtainCall/Models/`)
 
 - **`CurtainCallPost`** (abstract base): wraps `WP_Post` via `HasWordPressPost`, loads/saves meta via `HasMeta`, and
   provides dynamic attributes via `HasAttributes`. Instantiate via `Model::find($id)`, `Model::make($wpPost)`, or
@@ -45,12 +46,12 @@ All WordPress actions and filters are wired centrally inside `plugin/CurtainCall
   `getBirthPlace()`, `hasSocialMedia()`, and `rolesByProductionId()`.
 - **`CurtainCallPivot`**: models a row in `{prefix}ccwp_castandcrew_production`.
 
-### DTOs (`plugin/CurtainCall/Data/`)
+### DTOs (`CurtainCall/Data/`)
 
 `ProductionData`, `CastCrewData`, and `ImageData` serialize models into predictable shapes for both REST API responses
 and localized `window.CCWP_DATA` payloads.
 
-### Templates (`plugin/views/` & `CurtainCall\Support\View`)
+### Templates (`views/` & `CurtainCall\Support\View`)
 
 - `View::make('admin/settings-page.php', $data)->render()` compiles a PHP template with `$data` extracted into local
   scope.
@@ -72,6 +73,6 @@ All endpoints require the `edit_posts` capability (`RelationsRestController`).
 | Method & Route | Parameters | Behavior |
 |---|---|---|
 | `GET /wp-json/ccwp/v1/relations/cast-crew` | `production_id`, optional `type` (`cast`\|`crew`) | Lists cast/crew linked to a production, sorted by `custom_order` then last name |
-| `GET /wp-json/ccwp/v1/relations/productions` | `cast_and_crew_id` *(note: arg schema currently declares `cast_crew_id` — tracked in roadmap)* | Lists productions linked to a cast/crew member, newest first |
+| `GET /wp-json/ccwp/v1/relations/productions` | `cast_and_crew_id` | Lists productions linked to a cast/crew member, newest first |
 | `POST /wp-json/ccwp/v1/relations` | `production_id`, `cast_and_crew_id`, `type`, optional `role`, `custom_order` | Upserts a pivot row |
 | `DELETE /wp-json/ccwp/v1/relations` | `production_id`, `cast_and_crew_id`, optional `type` | Removes matching pivot row(s) |

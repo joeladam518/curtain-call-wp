@@ -21,7 +21,7 @@ Use this workflow to boot, run commands in, or troubleshoot the local Docker Wor
 | Mailpit | `wpsite_mailpit` | SMTP `1025`, UI `http://localhost:8025` |
 
 Mounts in `docker-compose.yml`:
-- `./plugin` → `/var/www/html/wp-content/plugins/CurtainCallWP`
+- Plugin runtime files/folders (`CurtainCallWP.php`, `functions*.php`, `index.php`, `composer.*`, `CurtainCall/`, `views/`, `assets/`, `languages/`, `vendor/`) → `/var/www/html/wp-content/plugins/CurtainCallWP/`
 - `./dev/theme` → `/var/www/html/wp-content/themes/curtain-call`
 - `./dev/mu-plugins` → `/var/www/html/wp-content/mu-plugins`
 
@@ -31,7 +31,8 @@ Mounts in `docker-compose.yml`:
 2. Ensure `/etc/hosts` contains `127.0.0.1 wpsite.test`.
 3. Install PHP and JS dependencies and build dev assets:
    ```bash
-   cd plugin && composer install && cd ..
+   nvm use
+   composer install
    npm install
    npm run dev
    ```
@@ -50,13 +51,13 @@ Mounts in `docker-compose.yml`:
   ```
 - **Refresh Composer autoloader locally**:
   ```bash
-  cd plugin && composer dumpautoload
+  composer dumpautoload
   ```
 - **Rebuild frontend/admin assets (dev mode with sourcemaps)**:
   ```bash
   npm run dev
   ```
-- **Clear compiled assets in `plugin/assets/`**:
+- **Clear compiled assets in `assets/`**:
   ```bash
   ./scripts/clear-built-assets.sh
   ```

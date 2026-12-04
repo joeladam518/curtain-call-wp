@@ -54,7 +54,7 @@ Additional CSS** (or their child theme stylesheet) without fighting high-specifi
 `FrontendController` only loads the plugin's bundled PHP templates when the active theme (or child theme) does **not**
 provide its own template for that post type.
 
-To completely customize a layout, copy any of these templates from `plugin/views/frontend/` into the root of your theme
+To completely customize a layout, copy any of these templates from `views/frontend/` into the root of your theme
 (or child theme):
 
 | Plugin Fallback Template | Theme Override Filename | Renders |

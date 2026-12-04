@@ -7,8 +7,7 @@ on:
     tags:
       - "v*.*.*"
 env:
-  PHP_VERSION: 8.1
-  NODE_VERSION: 26
+  PHP_VERSION: 8.3
 
 jobs:
   release:
@@ -30,14 +29,11 @@ jobs:
       - name: Install php
         uses: ./.github/actions/php_install
         with:
-          directory: './plugin'
           php-version: ${{ env.PHP_VERSION }}
           composer-flags: --no-dev
 
       - name: Install Node
         uses: ./.github/actions/node_install
-        with:
-          node-version: ${{ env.NODE_VERSION }}
 
       - name: Build
         shell: bash

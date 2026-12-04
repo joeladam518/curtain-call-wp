@@ -78,7 +78,7 @@ const actions = {
             const castcrew = records.map(record => CastCrewData.fromRecord(record));
             dispatch(actions.setRelations(castcrew));
         } catch (e: any) {
-            dispatch(actions.setError(e?.message || 'Failed to load pridutions'));
+            dispatch(actions.setError(e?.message || 'Failed to load cast and crew'));
             throw e;
         } finally {
             dispatch(actions.setLoading(false));

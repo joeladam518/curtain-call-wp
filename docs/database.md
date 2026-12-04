@@ -35,8 +35,8 @@ Post titles and slugs are auto-generated on save by `AdminController::setTitleOn
 
 **Table name:** `{wpdb->prefix}ccwp_castandcrew_production` (typically `wp_ccwp_castandcrew_production`)
 
-**Model:** `plugin/CurtainCall/Models/CurtainCallPivot.php`  
-**Created in:** `plugin/CurtainCall/LifeCycle/Activator.php::createPluginTables()` via `dbDelta()`
+**Model:** `CurtainCall/Models/CurtainCallPivot.php`  
+**Created & migrated in:** `CurtainCall/LifeCycle/Migrator.php` via `dbDelta()` (`DB_VERSION = '1.0.0'`)
 
 | Column | SQL Type | Default | Purpose |
 |---|---|---|---|
@@ -104,7 +104,7 @@ All post meta uses leading-underscore keys (hidden from WordPress's raw Custom F
 - **Uninstall (`Uninstaller`):** drops `{prefix}ccwp_castandcrew_production`, deletes all `ccwp_production` and
   `ccwp_cast_and_crew` posts, deletes `_ccwp_production_%` and `_ccwp_cast_crew_%` post meta, deletes
   `ccwp_production_seasons` terms, deletes all `ccwp_*` options, and flushes rewrite rules.
-- **Schema migrations:** WordPress does not re-run `register_activation_hook()` when a plugin updates, so schema
-  changes must run via a versioned `Migrator` comparing `ccwp_db_version` on `plugins_loaded` (planned in Phase 4 of
-  [Roadmap](roadmap.md)). See `.agents/skills/db-migration/SKILL.md` for the full `dbDelta()` and idempotent migration
-  checklist.
+- **Schema migrations (`Migrator`):** WordPress does not re-run `register_activation_hook()` on plugin updates, so
+  `CurtainCall\LifeCycle\Migrator::maybeUpgrade()` checks `ccwp_db_version` on `plugins_loaded` (with a 60-second
+  `ccwp_db_migrating` transient lock) and runs `Migrator::run()` whenever `Migrator::DB_VERSION` advances. See
+  `.agents/skills/db-migration/SKILL.md` for the full `dbDelta()` and idempotent migration checklist.
