@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 use CurtainCall\Models\CastAndCrew;
 
-if (!defined('ABSPATH') || !defined('CCWP_PLUGIN_PATH')) {
-    die;
+if (!defined('ABSPATH')) {
+    exit;
 }
 
 /**
@@ -15,7 +15,13 @@ if (!defined('ABSPATH') || !defined('CCWP_PLUGIN_PATH')) {
  * @var CastAndCrew|null $castcrew
  */
 
-// @mago-ignore lint:no-unescaped-output
-echo $wp_nonce;
+echo wp_kses($wp_nonce, [
+    'input' => [
+        'type' => true,
+        'id' => true,
+        'name' => true,
+        'value' => true,
+    ],
+]);
 ?>
 <div id="ccwp-cast-crew-productions-react-root"></div>

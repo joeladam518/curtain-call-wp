@@ -9,7 +9,6 @@ use CurtainCall\Data\ProductionData;
 use CurtainCall\Models\CastAndCrew;
 use CurtainCall\Models\CurtainCallPivot;
 use CurtainCall\Models\Production;
-use CurtainCall\Support\Query;
 use Illuminate\Support\Collection;
 use Throwable;
 use WP_Error;
@@ -76,61 +75,65 @@ final class RelationsRestController extends RestController
     {
         $wpdb = ccwp_get_wpdb();
         $table = $wpdb->prefix . CurtainCallPivot::TABLE_NAME;
-        $castCrewPostType = CastAndCrew::POST_TYPE;
-        $where = [];
-        $params = [];
+        $productionId = (int) $request->get_param('production_id');
 
-        $productionId = $request->get_param('production_id');
-        if (!$productionId) {
+        if ($productionId <= 0) {
             return new WP_REST_Response([], 200);
         }
 
-        $where[] = 'production_id = %d';
-        $params[] = (int) $productionId;
-
         $type = $request->get_param('type');
-        if ($type) {
-            $where[] = 'type = %s';
-            $params[] = $type;
+
+        if (is_string($type) && $type !== '') {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin pivot table read.
+            $pivotRows = $wpdb->get_results(
+                $wpdb->prepare(
+                    'SELECT * FROM %i WHERE `production_id` = %d AND `type` = %s',
+                    $table,
+                    $productionId,
+                    $type,
+                ),
+                ARRAY_A,
+            );
+        } else {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin pivot table read.
+            $pivotRows = $wpdb->get_results(
+                $wpdb->prepare(
+                    'SELECT * FROM %i WHERE `production_id` = %d',
+                    $table,
+                    $productionId,
+                ),
+                ARRAY_A,
+            );
         }
 
-        // Get the pivot rows
-        $pivotSql = "SELECT * FROM {$table} WHERE " . implode(' AND ', $where);
-        $preparedSql = $wpdb->prepare($pivotSql, $params);
         /** @var list<array<string, mixed>> $pivotRows */
-        $pivotRows = $preparedSql ? ($wpdb->get_results($preparedSql, ARRAY_A) ?: []) : [];
+        $pivotRows = is_array($pivotRows) ? $pivotRows : [];
         /** @var Collection<int, CurtainCallPivot> $pivots */
         $pivots = collect($pivotRows)->map(static fn(array $row) => new CurtainCallPivot($row));
 
-        // Then get the cast/crew members
         /** @var list<int> $memberIds */
         $memberIds = $pivots->pluck('cast_and_crew_id')->unique()->values()->toArray();
         /** @var Collection<int, WP_Post> $memberPosts */
         $memberPosts = collect();
 
         if (count($memberIds) > 0) {
-            $placeholders = implode(',', array_fill(0, count($memberIds), '%d'));
-            $postSql = $wpdb->prepare(
-                Query::raw([
-                    'SELECT *',
-                    "FROM `{$wpdb->posts}`",
-                    "WHERE `ID` IN ({$placeholders})",
-                    'AND `post_type` = %s',
-                ]),
-                ...[...$memberIds, $castCrewPostType],
-            );
-            /** @var list<object> $postRows */
-            $postRows = is_string($postSql) ? ($wpdb->get_results($postSql) ?: []) : [];
+            /** @var list<WP_Post> $posts */
+            $posts = get_posts([
+                'post_type' => CastAndCrew::POST_TYPE,
+                'post__in' => $memberIds,
+                'posts_per_page' => count($memberIds),
+                'post_status' => 'any',
+                'orderby' => 'none',
+            ]);
             /** @var Collection<int, WP_Post> $memberPosts */
-            $memberPosts = collect($postRows)->map(static fn(object $row) => new WP_Post($row))->keyBy('ID');
+            $memberPosts = collect($posts)->keyBy('ID');
         }
 
-        // glue them together
         $castCrew = $pivots
             ->map(static function (CurtainCallPivot $pivot) use ($memberPosts) {
                 $memberPost = $memberPosts->get($pivot->cast_and_crew_id);
 
-                if (!$memberPost) {
+                if (!$memberPost instanceof WP_Post) {
                     return null;
                 }
 
@@ -155,56 +158,50 @@ final class RelationsRestController extends RestController
     {
         $wpdb = ccwp_get_wpdb();
         $table = $wpdb->prefix . CurtainCallPivot::TABLE_NAME;
-        $productionPostType = Production::POST_TYPE;
-        $where = [];
-        $params = [];
+        $castcrewId = (int) $request->get_param('cast_and_crew_id');
 
-        $castcrewId = $request->get_param('cast_and_crew_id');
-        if (!$castcrewId) {
+        if ($castcrewId <= 0) {
             return new WP_REST_Response([], 200);
         }
 
-        $where[] = 'cast_and_crew_id = %d';
-        $params[] = (int) $castcrewId;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin pivot table read.
+        $pivotRows = $wpdb->get_results(
+            $wpdb->prepare(
+                'SELECT * FROM %i WHERE `cast_and_crew_id` = %d',
+                $table,
+                $castcrewId,
+            ),
+            ARRAY_A,
+        );
 
-        // Get the pivot rows
-        $pivotSql = "SELECT * FROM {$table} WHERE " . implode(' AND ', $where);
-        $preparedSql = $wpdb->prepare($pivotSql, $params);
         /** @var list<array<string, mixed>> $pivotRows */
-        $pivotRows = $preparedSql ? ($wpdb->get_results($preparedSql, ARRAY_A) ?: []) : [];
+        $pivotRows = is_array($pivotRows) ? $pivotRows : [];
         /** @var Collection<int, CurtainCallPivot> $pivots */
         $pivots = collect($pivotRows)->map(static fn(array $row) => new CurtainCallPivot($row));
 
-        // Then get the productions
         /** @var list<int> $productionIds */
         $productionIds = $pivots->pluck('production_id')->unique()->values()->toArray();
         /** @var Collection<int, WP_Post> $productionPosts */
         $productionPosts = collect();
 
         if (count($productionIds) > 0) {
-            $placeholders = implode(',', array_fill(0, count($productionIds), '%d'));
-            $postSql = $wpdb->prepare(
-                Query::raw([
-                    'SELECT *',
-                    "FROM `{$wpdb->posts}`",
-                    "WHERE `ID` IN ({$placeholders})",
-                    'AND `post_type` = %s',
-                ]),
-                ...[...$productionIds, $productionPostType],
-            );
-            /** @var list<object> $postRows */
-            $postRows = is_string($postSql) ? ($wpdb->get_results($postSql) ?: []) : [];
+            /** @var list<WP_Post> $posts */
+            $posts = get_posts([
+                'post_type' => Production::POST_TYPE,
+                'post__in' => $productionIds,
+                'posts_per_page' => count($productionIds),
+                'post_status' => 'any',
+                'orderby' => 'none',
+            ]);
             /** @var Collection<int, WP_Post> $productionPosts */
-            $productionPosts = collect($postRows)->map(static fn(object $row) => new WP_Post($row))->keyBy('ID');
+            $productionPosts = collect($posts)->keyBy('ID');
         }
 
-        // glue them together
         $productions = $pivots
             ->map(static function (CurtainCallPivot $pivot) use ($productionPosts) {
-                /** @var WP_Post|null $production */
                 $productionPost = $productionPosts->get($pivot->production_id);
 
-                if (!$productionPost) {
+                if (!$productionPost instanceof WP_Post) {
                     return null;
                 }
 
@@ -241,7 +238,6 @@ final class RelationsRestController extends RestController
             return new WP_Error('ccwp_invalid_params', 'Invalid parameters', ['status' => 400]);
         }
 
-        // Upsert semantics
         $data = [
             'production_id' => $productionId,
             'cast_and_crew_id' => $castcrewId,
@@ -250,23 +246,26 @@ final class RelationsRestController extends RestController
             'custom_order' => is_null($order) ? null : (int) $order,
         ];
 
-        // Check existing
-        /** @var string $sql */
-        $sql = $wpdb->prepare(
-            "SELECT COUNT(*) FROM {$table} WHERE production_id=%d AND cast_and_crew_id=%d AND type=%s",
-            $productionId,
-            $castcrewId,
-            $type,
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin pivot table upsert check.
+        $existing = $wpdb->get_var(
+            $wpdb->prepare(
+                'SELECT COUNT(*) FROM %i WHERE `production_id` = %d AND `cast_and_crew_id` = %d AND `type` = %s',
+                $table,
+                $productionId,
+                $castcrewId,
+                $type,
+            ),
         );
-        $existing = $wpdb->get_var($sql);
 
         if ((int) $existing > 0) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin pivot table update.
             $wpdb->update($table, $data, [
                 'production_id' => $productionId,
                 'cast_and_crew_id' => $castcrewId,
                 'type' => $type,
             ]);
         } else {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom plugin pivot table insert.
             $wpdb->insert($table, $data);
         }
 
@@ -299,6 +298,7 @@ final class RelationsRestController extends RestController
             $params['type'] = $type;
         }
 
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin pivot table delete.
         $wpdb->delete($table, $params);
 
         return new WP_REST_Response(['ok' => true], 200);

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 use CurtainCall\Models\Production;
 
-if (!defined('ABSPATH') || !defined('CCWP_PLUGIN_PATH')) {
-    die;
+if (!defined('ABSPATH')) {
+    exit;
 }
 
 /**
@@ -15,7 +15,13 @@ if (!defined('ABSPATH') || !defined('CCWP_PLUGIN_PATH')) {
  * @var Production|null $production
  */
 
-// @mago-ignore lint:no-unescaped-output
-echo $wp_nonce;
+echo wp_kses($wp_nonce, [
+    'input' => [
+        'type' => true,
+        'id' => true,
+        'name' => true,
+        'value' => true,
+    ],
+]);
 ?>
 <div id="ccwp-production-cast-crew-react-root"></div>

@@ -88,7 +88,11 @@ abstract class CurtainCallPost implements Arrayable
         $post = $query->have_posts() ? $query->posts[0] : null;
 
         if (!$post instanceof WP_Post) {
-            throw new PostNotFoundException("Failed to fetch post. (id: {$id}, type: " . static::POST_TYPE . ')');
+            throw new PostNotFoundException(sprintf(
+                'Failed to fetch post. (id: %d, type: %s)',
+                (int) $id,
+                esc_html(static::POST_TYPE),
+            ));
         }
 
         return new static($post);
@@ -123,7 +127,7 @@ abstract class CurtainCallPost implements Arrayable
         }
 
         if (!isset($postData['post_type']) || $postData['post_type'] !== static::POST_TYPE) {
-            throw new InvalidArgumentException('Post data must be of type ' . static::POST_TYPE);
+            throw new InvalidArgumentException('Post data must be of type ' . esc_html(static::POST_TYPE));
         }
 
         $model = static::make(new WP_Post((object) $postData));
@@ -244,7 +248,7 @@ abstract class CurtainCallPost implements Arrayable
             return $this->getAttribute($key);
         }
 
-        throw new UndefinedPropertyException('Undefined property: ' . static::class . '::$' . $key);
+        throw new UndefinedPropertyException('Undefined property: ' . esc_html(static::class) . '::$' . esc_html($key));
     }
 
     /**
@@ -258,7 +262,7 @@ abstract class CurtainCallPost implements Arrayable
     public function __set(string $key, mixed $value): void
     {
         if (in_array($key, ['attributes', 'meta', 'ccwp_meta', 'wp_post'], true)) {
-            throw new UnsettableException('You can not set the ' . $key . ' property.');
+            throw new UnsettableException('You can not set the ' . esc_html($key) . ' property.');
         }
 
         if ($this->isPostAttribute($key)) {

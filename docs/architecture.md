@@ -6,7 +6,7 @@ both **Gutenberg** and the **Classic Editor**.
 ## Bootstrap flow
 
 ```text
-CurtainCallWP.php
+CurtainCall.php
   ├── Defines constants (CCWP_PLUGIN_NAME, CCWP_PLUGIN_VERSION, CCWP_PLUGIN_PATH, CCWP_TEXT_DOMAIN, CCWP_DEBUG)
   ├── Loads vendor/autoload.php (PSR-4 CurtainCall\ + functions.php)
   ├── CurtainCall::registerLifeCycleHooks(__FILE__)  → Activator, Deactivator, Uninstaller

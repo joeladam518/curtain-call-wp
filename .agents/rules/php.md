@@ -1,11 +1,11 @@
 ---
 trigger: glob
 description: "PHP coding standards (PSR-12 with 4 spaces), Mago checks, WordPress security and compatibility, and plugin model/controller conventions."
-globs: "**/CurtainCall/**/*.php, **/views/**/*.php, **/CurtainCallWP.php, **/functions.php, **/functions-dev.php, **/composer.json, **/mago.toml"
+globs: "**/CurtainCall/**/*.php, **/views/**/*.php, **/CurtainCall.php, **/functions.php, **/functions-dev.php, **/composer.json, **/mago.toml"
 paths:
   - "CurtainCall/**/*.php"
   - "views/**/*.php"
-  - "CurtainCallWP.php"
+  - "CurtainCall.php"
   - "functions.php"
   - "functions-dev.php"
   - "composer.json"
@@ -37,7 +37,7 @@ paths:
 - **Sanitize on input**: `sanitize_text_field()`, `esc_url_raw()`, `sanitize_hex_color()`, or explicit type casts.
 - **Check nonces and capabilities**: verify nonces and `current_user_can(...)` on every form save, metabox save, settings page, and REST route `permission_callback`.
 - **Prepared SQL**: always use `$wpdb->prepare()` for queries with dynamic values; never interpolate user input into SQL.
-- **i18n**: always pass `CCWP_TEXT_DOMAIN` (`'curtain-call-wp'`) to translation functions (`__()`, `_x()`, `esc_html_e()`).
+- **i18n**: always pass the literal string `'curtain-call-wp'` (not a constant) to translation functions (`__()`, `_x()`, `esc_html_e()`) so WordPress.org Plugin Check passes.
 - **Rewrite rules**: only call `flush_rewrite_rules()` on activation/deactivation, never on every `init` request.
 - **No direct DB queries in views**: gather data in models or controllers, not inside templates.
 - **WordPress.org Plugin Check readiness**: CurtainCallWP targets free distribution on the WordPress.org Plugin

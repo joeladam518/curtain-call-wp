@@ -84,9 +84,8 @@ final class Migrator
         $wpdb = ccwp_get_wpdb();
         $table = CurtainCallPivot::getTableName();
 
-        $sql = $wpdb->prepare('SHOW COLUMNS FROM %i LIKE %s', $table, $column);
-
-        return is_string($sql) && $wpdb->get_var($sql) !== null;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Schema introspection helper for migrations.
+        return $wpdb->get_var($wpdb->prepare('SHOW COLUMNS FROM %i LIKE %s', $table, $column)) !== null;
     }
 
     /**
@@ -101,9 +100,8 @@ final class Migrator
         $wpdb = ccwp_get_wpdb();
         $table = CurtainCallPivot::getTableName();
 
-        $sql = $wpdb->prepare('SHOW INDEX FROM %i WHERE Key_name = %s', $table, $indexName);
-
-        return is_string($sql) && $wpdb->get_var($sql) !== null;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Schema introspection helper for migrations.
+        return $wpdb->get_var($wpdb->prepare('SHOW INDEX FROM %i WHERE Key_name = %s', $table, $indexName)) !== null;
     }
 
     /**

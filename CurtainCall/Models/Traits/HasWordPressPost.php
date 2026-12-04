@@ -49,8 +49,8 @@ trait HasWordPressPost
 
     public function theExcerpt(): void
     {
-        /* @mago-ignore lint:no-unescaped-output */
-        echo apply_filters('the_excerpt', $this->getExcerpt());
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WordPress filter.
+        echo wp_kses_post((string) apply_filters('the_excerpt', $this->getExcerpt()));
     }
 
     /**
@@ -125,8 +125,7 @@ trait HasWordPressPost
      */
     public function theImage(string $size = 'thumbnail', array|string $attr = ''): void
     {
-        /* @mago-ignore lint:no-unescaped-output */
-        echo $this->getImage($size, $attr);
+        echo wp_kses_post($this->getImage($size, $attr));
     }
 
     /**
@@ -156,8 +155,7 @@ trait HasWordPressPost
      */
     public function theGallery(): void
     {
-        // @mago-ignore lint:no-unescaped-output
-        echo get_post_gallery($this->wp_post);
+        echo wp_kses_post($this->getGallery());
     }
 
     /**
@@ -191,12 +189,12 @@ trait HasWordPressPost
     {
         $content = $this->getContent();
         /** @var string $content */
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WordPress filter.
         $content = apply_filters('the_content', $content);
         /** @var string $content */
         $content = str_replace(']]>', ']]&gt;', $content);
 
-        // @mago-ignore lint:no-unescaped-output
-        echo $content;
+        echo wp_kses_post($content);
     }
 
     /**
@@ -223,12 +221,12 @@ trait HasWordPressPost
         }
 
         /** @var string $content */
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WordPress filter.
         $content = apply_filters('the_content', $content);
         /** @var string $content */
         $content = str_replace(']]>', ']]&gt;', $content);
 
-        // @mago-ignore lint:no-unescaped-output
-        echo $content;
+        echo wp_kses_post($content);
     }
 
     /**
@@ -245,8 +243,8 @@ trait HasWordPressPost
         } else {
             throw new InvalidArgumentException(sprintf(
                 "Can't set wp_post. \"%s\" is the wrong post type for %s.",
-                $post->post_type,
-                static::class,
+                esc_html($post->post_type),
+                esc_html(static::class),
             ));
         }
 

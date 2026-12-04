@@ -20,7 +20,7 @@ Settings live under the top-level **Curtain Call WP** admin menu (`admin.php?pag
      `sanitize_callback`, `show_in_rest`, and `default`.
    - Call `add_settings_field(...)` pointing to an existing field renderer (`renderTextField`, `renderColorField`) or a
      new renderer method backed by a view in `views/admin/`.
-   - Use `CCWP_TEXT_DOMAIN` for all labels, descriptions, and help text.
+   - Use the literal text domain `'curtain-call-wp'` for all labels, descriptions, and help text.
 
 2. **Add a field template (if needed)** in `views/admin/`:
    - Start with `declare(strict_types=1);` and the `ABSPATH` / `CCWP_PLUGIN_PATH` guard.

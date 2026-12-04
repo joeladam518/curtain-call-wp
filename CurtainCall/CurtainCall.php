@@ -62,7 +62,6 @@ final class CurtainCall
     public function boot(): void
     {
         add_action('plugins_loaded', [Migrator::class, 'maybeUpgrade'], 10, 0);
-        add_action('init', [$this, 'registerLocales'], 10, 0);
         $this->loadInitHooks();
         $this->loadAdminHooks();
         $this->loadFrontendHooks();
@@ -104,7 +103,7 @@ final class CurtainCall
         add_action('admin_enqueue_scripts', [$settingsController, 'enqueueStyles'], 10, 0);
         add_action('admin_enqueue_scripts', [$settingsController, 'enqueueScripts'], 10, 0);
         add_filter(
-            'plugin_action_links_' . plugin_basename(ccwp_plugin_path('CurtainCallWP.php')),
+            'plugin_action_links_' . plugin_basename(ccwp_plugin_path('CurtainCall.php')),
             [$settingsController, 'addPluginActionLinks'],
             10,
             1,
@@ -139,19 +138,5 @@ final class CurtainCall
         add_filter('archive_template', [$controller, 'loadArchiveTemplates'], 10, 3);
         add_filter('post_type_archive_title', [$controller, 'filterArchiveTitle'], 10, 2);
         add_action('wp_enqueue_scripts', [$controller, 'enqueueStyles'], 10, 0);
-    }
-
-    /**
-     * Define the locales for this plugin for internationalization.
-     *
-     * @return void
-     */
-    public function registerLocales(): void
-    {
-        load_plugin_textdomain(
-            CCWP_TEXT_DOMAIN,
-            false,
-            basename(untrailingslashit((string) CCWP_PLUGIN_PATH)) . '/languages',
-        );
     }
 }

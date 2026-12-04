@@ -72,8 +72,9 @@ final class AdminController
             $sidebarSrc,
             Asset::scriptDependencies($asset['dependencies']),
             $asset['version'],
+            true,
         );
-        wp_set_script_translations($sidebarHandle, CCWP_TEXT_DOMAIN);
+        wp_set_script_translations($sidebarHandle, 'curtain-call-wp');
 
         // Provide REST base and nonce to the script
         wp_localize_script($sidebarHandle, 'CCWP_SETTINGS', [
@@ -135,8 +136,9 @@ final class AdminController
             $castcrewMetaboxesSrc,
             Asset::scriptDependencies($asset['dependencies']),
             $asset['version'],
+            true,
         );
-        wp_set_script_translations($castcrewMetaboxesHandle, CCWP_TEXT_DOMAIN);
+        wp_set_script_translations($castcrewMetaboxesHandle, 'curtain-call-wp');
 
         try {
             $castCrew = $post ? CastAndCrew::make($post) : null;
@@ -217,8 +219,9 @@ final class AdminController
             $productionMetaboxesSrc,
             Asset::scriptDependencies($asset['dependencies']),
             $asset['version'],
+            true,
         );
-        wp_set_script_translations($productionMetaboxesHandle, CCWP_TEXT_DOMAIN);
+        wp_set_script_translations($productionMetaboxesHandle, 'curtain-call-wp');
 
         try {
             $production = $post ? Production::make($post) : null;
@@ -349,11 +352,15 @@ final class AdminController
             return $post['post_type'];
         }
 
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only post type detection for admin script enqueueing.
         if (isset($_GET['post_type'])) {
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only post type detection for admin script enqueueing.
             return sanitize_text_field(wp_unslash((string) $_GET['post_type']));
         }
 
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only post type detection for admin script enqueueing.
         if (isset($_GET['post'])) {
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only post type detection for admin script enqueueing.
             return get_post_type((int) $_GET['post']) ?: null;
         }
 

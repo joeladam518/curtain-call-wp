@@ -54,7 +54,7 @@ class Production extends CurtainCallPost
         $heading = get_option('ccwp_heading_productions', '');
         $trimmed = is_string($heading) ? trim($heading) : '';
 
-        return $trimmed !== '' ? $trimmed : __('Productions', CCWP_TEXT_DOMAIN);
+        return $trimmed !== '' ? $trimmed : __('Productions', 'curtain-call-wp');
     }
 
     /**
@@ -78,22 +78,22 @@ class Production extends CurtainCallPost
         return [
             'description' => __(
                 'Displays your theatre company\'s productions and their relevant data',
-                CCWP_TEXT_DOMAIN,
+                'curtain-call-wp',
             ),
             'labels' => [
-                'name' => __('Productions', CCWP_TEXT_DOMAIN),
-                'singular_name' => __('Production', CCWP_TEXT_DOMAIN),
-                'add_new' => __('Add New', CCWP_TEXT_DOMAIN),
-                'add_new_item' => __('Add New Production', CCWP_TEXT_DOMAIN),
-                'edit_item' => __('Edit Production', CCWP_TEXT_DOMAIN),
-                'new_item' => __('New Production', CCWP_TEXT_DOMAIN),
-                'all_items' => __('All Productions', CCWP_TEXT_DOMAIN),
-                'view_item' => __('View Production', CCWP_TEXT_DOMAIN),
-                'search_items' => __('Search productions', CCWP_TEXT_DOMAIN),
-                'not_found' => __('No productions found', CCWP_TEXT_DOMAIN),
-                'not_found_in_trash' => __('No productions found in the Trash', CCWP_TEXT_DOMAIN),
+                'name' => __('Productions', 'curtain-call-wp'),
+                'singular_name' => __('Production', 'curtain-call-wp'),
+                'add_new' => __('Add New', 'curtain-call-wp'),
+                'add_new_item' => __('Add New Production', 'curtain-call-wp'),
+                'edit_item' => __('Edit Production', 'curtain-call-wp'),
+                'new_item' => __('New Production', 'curtain-call-wp'),
+                'all_items' => __('All Productions', 'curtain-call-wp'),
+                'view_item' => __('View Production', 'curtain-call-wp'),
+                'search_items' => __('Search productions', 'curtain-call-wp'),
+                'not_found' => __('No productions found', 'curtain-call-wp'),
+                'not_found_in_trash' => __('No productions found in the Trash', 'curtain-call-wp'),
                 'parent_item_colon' => '',
-                'menu_name' => __('Productions', CCWP_TEXT_DOMAIN),
+                'menu_name' => __('Productions', 'curtain-call-wp'),
             ],
             'public' => true,
             'show_in_rest' => true,
@@ -127,17 +127,17 @@ class Production extends CurtainCallPost
             'hierarchical' => true,
             'show_in_rest' => true,
             'labels' => [
-                'name' => __('Seasons', CCWP_TEXT_DOMAIN),
-                'singular_name' => __('Season', CCWP_TEXT_DOMAIN),
-                'search_items' => __('Search Seasons', CCWP_TEXT_DOMAIN),
-                'all_items' => __('All Seasons', CCWP_TEXT_DOMAIN),
-                'parent_item' => __('Parent Season', CCWP_TEXT_DOMAIN),
-                'parent_item_colon' => __('Parent Season:', CCWP_TEXT_DOMAIN),
-                'edit_item' => __('Edit Season', CCWP_TEXT_DOMAIN),
-                'update_item' => __('Update Season', CCWP_TEXT_DOMAIN),
-                'add_new_item' => __('Add New Season', CCWP_TEXT_DOMAIN),
-                'new_item_name' => __('New Season Title', CCWP_TEXT_DOMAIN),
-                'menu_name' => __('Seasons', CCWP_TEXT_DOMAIN),
+                'name' => __('Seasons', 'curtain-call-wp'),
+                'singular_name' => __('Season', 'curtain-call-wp'),
+                'search_items' => __('Search Seasons', 'curtain-call-wp'),
+                'all_items' => __('All Seasons', 'curtain-call-wp'),
+                'parent_item' => __('Parent Season', 'curtain-call-wp'),
+                'parent_item_colon' => __('Parent Season:', 'curtain-call-wp'),
+                'edit_item' => __('Edit Season', 'curtain-call-wp'),
+                'update_item' => __('Update Season', 'curtain-call-wp'),
+                'add_new_item' => __('Add New Season', 'curtain-call-wp'),
+                'new_item_name' => __('New Season Title', 'curtain-call-wp'),
+                'menu_name' => __('Seasons', 'curtain-call-wp'),
             ],
             'show_ui' => true,
             'show_admin_column' => true,
@@ -157,13 +157,17 @@ class Production extends CurtainCallPost
      */
     public static function getPosts(array $additionalArgs = []): WP_Query
     {
-        return new WP_Query(array_merge([
-            'post_type' => static::POST_TYPE,
-            'post_status' => 'publish',
-            'meta_key' => '_ccwp_production_date_start',
-            'orderby' => 'meta_value',
-            'nopaging' => true,
-        ], $additionalArgs));
+        return new WP_Query(array_merge(
+            [
+                'post_type' => static::POST_TYPE,
+                'post_status' => 'publish',
+                // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Chronological ordering on small theatre CPT.
+                'meta_key' => '_ccwp_production_date_start',
+                'orderby' => 'meta_value',
+                'nopaging' => true,
+            ],
+            $additionalArgs,
+        ));
     }
 
     /**
@@ -175,6 +179,7 @@ class Production extends CurtainCallPost
     {
         return static::getPosts([
             'order' => 'DESC',
+            // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Date-range filter for past productions archive.
             'meta_query' => [
                 'relation' => 'AND',
                 [
@@ -200,6 +205,7 @@ class Production extends CurtainCallPost
     {
         return static::getPosts([
             'order' => 'ASC',
+            // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Date-range filter for current productions archive.
             'meta_query' => [
                 'relation' => 'AND',
                 [
@@ -225,6 +231,7 @@ class Production extends CurtainCallPost
     {
         return static::getPosts([
             'order' => 'ASC',
+            // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Date-range filter for upcoming productions archive.
             'meta_query' => [
                 'relation' => 'AND',
                 [
