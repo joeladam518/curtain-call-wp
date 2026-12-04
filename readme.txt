@@ -1,5 +1,5 @@
 === Curtain Call ===
-Contributors: joelhaker
+Contributors: joeladam518
 Tags: theatre, theater, productions, cast, crew
 Requires at least: 6.9
 Tested up to: 7.1
