@@ -3,6 +3,6 @@ export default {
         'postcss-import': {},
         'postcss-nesting': {},
         'postcss-custom-media': {},
-        'autoprefixer': {},
+        autoprefixer: {},
     },
 };

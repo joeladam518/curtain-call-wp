@@ -28,15 +28,15 @@ standards and prepare it for free release on the **WordPress.org Plugin Director
 - Added `docs/` (`docs/development/`, `architecture.md`, `database.md`, `customization.md`, `roadmap.md`).
 - Rewrote `README.md`.
 
-### Phase 2 — Node 26, TypeScript 6/7 & ESLint modernization
+### Phase 2 — Node 26, TypeScript 6/7 & ESLint modernization *(completed)*
 
-- Pin Node 26 (`.nvmrc`, `package.json` `engines`, `.github/actions/node_install`, `.github/workflows/release.yml`,
-  `@types/node`).
-- Upgrade ESLint to match `joelhakerdotcom` (ESLint 10, `@stylistic/eslint-plugin` 6, `typescript-eslint` with
-  `projectService`), adapted for React + React Hooks and Node build scripts.
-- Upgrade TypeScript (test 7.x; fall back to latest 6.x if tooling requires the JS compiler API).
-- Convert JS config/build scripts (`eslint.config.ts`, `postcss.config.ts`, etc.) to TypeScript running natively on
-  Node 26.
+- Pinned Node 26 LTS (`.nvmrc`, `package.json` `engines`, `.github/actions/node_install`, `.github/workflows/release.yml`,
+  `@types/node` ^26).
+- Upgraded to **TypeScript 6.0.3** (`typescript-eslint@8.74.0` currently caps TypeScript at `<6.1.0`, blocking TS 7.0)
+  and modernized `tsconfig.node.json` / `tsconfig.web.json`.
+- Ported `joelhakerdotcom`'s ESLint 10 + `@stylistic/eslint-plugin` 6 rules to `eslint.config.ts` (running natively on
+  Node 26 via `--flag unstable_native_nodejs_ts_config`), paired with `@eslint-react/eslint-plugin` and
+  `eslint-plugin-react-hooks`. Added `npm run lint:fix` and `npm run checkcode`.
 
 ### Phase 3 — Migrate Rollup → `@wordpress/scripts` (Webpack)
 

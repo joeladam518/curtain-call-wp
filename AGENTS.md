@@ -22,7 +22,8 @@ Run frontend commands from the repo root, and Composer/Mago commands from `plugi
 npm run dev                  # dev build with sourcemaps
 npm run build                # production build (minified)
 npm run typecheck            # tsc on tsconfig.node.json + tsconfig.web.json
-npm run lint                 # ESLint on resources/js
+npm run lint                 # ESLint 10 (eslint.config.ts, lint:fix auto-fixes)
+npm run checkcode            # lint + typecheck
 
 # PHP (from plugin/)
 cd plugin

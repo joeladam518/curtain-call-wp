@@ -1,69 +1,64 @@
-import eslint from '@eslint/js';
-import tseslint from 'typescript-eslint';
-import reactPlugin from 'eslint-plugin-react';
-import reactHooksPlugin from 'eslint-plugin-react-hooks';
+/* eslint-disable @stylistic/quote-props */
+import eslintReact from '@eslint-react/eslint-plugin';
+import js from '@eslint/js';
 import stylistic from '@stylistic/eslint-plugin';
+import {defineConfig} from 'eslint/config';
+import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
+import ts from 'typescript-eslint';
 
-export default tseslint.config(
-    {
-        files: [
-            './resources/**/*.{ts,tsx}'
-        ]
-    },
+const esGlobal = globals.es2024;
+
+export default defineConfig([
     {
         ignores: [
-            '.mariadb/',
-            '.rollup.cache/ ',
-            'docker/',
-            'node_modules/',
-            '.wordpress/',
-            'public/',
-            'plugin/',
-            'vendor/',
-            'eslint.config.js'
-        ]
+            '.mariadb/**',
+            '.rollup.cache/**',
+            '.wordpress/**',
+            'dev/**',
+            'docker/**',
+            'node_modules/**',
+            'plugin/**',
+            'public/**',
+            'vendor/**',
+        ],
     },
-    eslint.configs.recommended,
-    ...tseslint.configs.recommended,
+    js.configs.recommended,
+    ...ts.configs.recommended,
     {
-        plugins: {
-            'react': reactPlugin,
-            'react-hooks': reactHooksPlugin,
-            '@stylistic': stylistic,
-        },
+        files: ['**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}'],
         languageOptions: {
+            parser: ts.parser,
             parserOptions: {
                 ecmaFeatures: {
                     jsx: true,
                 },
+                projectService: {
+                    allowDefaultProject: ['postcss.config.js'],
+                },
+                tsconfigRootDir: import.meta.dirname,
             },
             globals: {
+                ...esGlobal,
                 ...globals.browser,
             },
+            sourceType: 'module',
         },
-        settings: {
-            react: {
-                version: '18.3.1',
-            },
+        plugins: {
+            '@stylistic': stylistic,
         },
         rules: {
-            ...reactPlugin.configs.recommended.rules,
-            ...reactHooksPlugin.configs.recommended.rules,
-            'react/prop-types': 'off',
-            'react/react-in-jsx-scope': 'off', // Not needed in modern React
-            '@stylistic/array-bracket-newline': ['error', 'consistent'],
-            '@stylistic/array-bracket-spacing': ['error', 'never'],
-            '@stylistic/array-element-newline': ['error', {
-                ArrayExpression: 'consistent',
-                ArrayPattern: {minItems: 4},
-            }],
             '@stylistic/arrow-parens': ['error', 'as-needed', {
                 requireForBlockBody: true,
             }],
-            '@stylistic/arrow-spacing': ['error', {before: true, after: true}],
+            '@stylistic/arrow-spacing': ['error', {
+                before: true,
+                after: true,
+            }],
             '@stylistic/block-spacing': ['error', 'never'],
-            '@stylistic/brace-style': ['error', '1tbs', {allowSingleLine: false}],
+            '@stylistic/brace-style': ['error', '1tbs', {
+                allowSingleLine: false,
+            }],
             '@stylistic/comma-dangle': ['error', {
                 arrays: 'always-multiline',
                 enums: 'always-multiline',
@@ -73,20 +68,31 @@ export default tseslint.config(
                 objects: 'always-multiline',
                 tuples: 'always-multiline',
             }],
-            '@stylistic/comma-spacing': ['error', {before: false, after: true}],
+            '@stylistic/comma-spacing': ['error', {
+                before: false,
+                after: true,
+            }],
             '@stylistic/comma-style': ['error', 'last'],
             '@stylistic/computed-property-spacing': ['error', 'never'],
             '@stylistic/dot-location': ['error', 'property'],
             '@stylistic/eol-last': ['error', 'always'],
             '@stylistic/function-call-spacing': ['error', 'never'],
-            '@stylistic/function-paren-newline': ['error', 'multiline-arguments'],
-            '@stylistic/generator-star-spacing': ['error', {before: true, after: false}],
+            '@stylistic/generator-star-spacing': ['error', {
+                before: true,
+                after: false,
+            }],
             '@stylistic/indent': ['warn', 4, {
                 SwitchCase: 1,
             }],
             '@stylistic/jsx-quotes': ['error', 'prefer-double'],
-            '@stylistic/key-spacing': ['error', {beforeColon: false, afterColon: true}],
-            '@stylistic/keyword-spacing': ['error', {before: true, after: true}],
+            '@stylistic/key-spacing': ['error', {
+                beforeColon: false,
+                afterColon: true,
+            }],
+            '@stylistic/keyword-spacing': ['error', {
+                before: true,
+                after: true,
+            }],
             '@stylistic/linebreak-style': ['error', 'unix'],
             '@stylistic/lines-between-class-members': ['error', {
                 enforce: [
@@ -94,11 +100,30 @@ export default tseslint.config(
                     {blankLine: 'always', prev: 'method', next: 'method'},
                 ],
             }],
+            '@stylistic/list-style': ['error', {
+                singleLine: {
+                    spacing: 'never',
+                },
+                overrides: {
+                    '{}': {
+                        singleLine: {
+                            spacing: 'never',
+                        },
+                    },
+                    'ArrayPattern': {
+                        singleLine: {
+                            maxItems: 3,
+                        },
+                    },
+                },
+            }],
             '@stylistic/max-len': ['error', 120, {
                 ignorePattern: '^import',
                 ignoreUrls: true,
             }],
-            '@stylistic/max-statements-per-line': ['error', {max: 1}],
+            '@stylistic/max-statements-per-line': ['error', {
+                max: 1,
+            }],
             '@stylistic/member-delimiter-style': ['error', {
                 'multiline': {
                     'delimiter': 'semi',
@@ -123,8 +148,6 @@ export default tseslint.config(
             }],
             '@stylistic/no-trailing-spaces': 'error',
             '@stylistic/no-whitespace-before-property': 'error',
-            '@stylistic/object-curly-newline': ['error', {consistent: true}],
-            '@stylistic/object-curly-spacing': ['error', 'never'],
             '@stylistic/one-var-declaration-per-line': ['error', 'always'],
             '@stylistic/operator-linebreak': ['error', 'after', {
                 overrides: {
@@ -140,7 +163,10 @@ export default tseslint.config(
             }],
             '@stylistic/rest-spread-spacing': ['error', 'never'],
             '@stylistic/semi': ['error', 'always'],
-            '@stylistic/semi-spacing': ['error', {before: false, after: true}],
+            '@stylistic/semi-spacing': ['error', {
+                before: false,
+                after: true,
+            }],
             '@stylistic/space-before-blocks': ['error', 'always'],
             '@stylistic/space-before-function-paren': ['error', {
                 anonymous: 'never',
@@ -148,22 +174,30 @@ export default tseslint.config(
                 asyncArrow: 'always',
             }],
             '@stylistic/space-in-parens': ['error', 'never'],
-            '@stylistic/space-infix-ops': ['error', {int32Hint: true}],
+            '@stylistic/space-infix-ops': ['error', {
+                int32Hint: true,
+            }],
             '@stylistic/space-unary-ops': ['error', {
                 words: true,
                 nonwords: false,
             }],
-            '@stylistic/switch-colon-spacing': ['error', {after: true, before: false}],
+            '@stylistic/switch-colon-spacing': ['error', {
+                before: false,
+                after: true,
+            }],
             '@stylistic/template-curly-spacing': ['error', 'never'],
             '@stylistic/template-tag-spacing': ['error', 'never'],
             '@stylistic/wrap-iife': ['error', 'inside'],
-            '@stylistic/yield-star-spacing': ['error', {before: true, after: false}],
+            '@stylistic/yield-star-spacing': ['error', {
+                before: true,
+                after: false,
+            }],
             '@stylistic/type-annotation-spacing': ['error', {
-                before: false,
+                before: true,
                 after: true,
                 overrides: {
-                    arrow: {
-                        before: true,
+                    colon: {
+                        before: false,
                         after: true,
                     },
                 },
@@ -175,6 +209,7 @@ export default tseslint.config(
             '@stylistic/jsx-curly-spacing': ['error', 'never'],
             '@stylistic/jsx-equals-spacing': ['error', 'never'],
             '@stylistic/jsx-first-prop-new-line': ['error', 'multiline'],
+            '@stylistic/jsx-function-call-newline': ['error', 'multiline'],
             '@stylistic/jsx-indent-props': ['error', 4],
             '@stylistic/jsx-max-props-per-line': ['error', {
                 maximum: {
@@ -182,7 +217,19 @@ export default tseslint.config(
                     multi: 1,
                 },
             }],
-            '@stylistic/jsx-self-closing-comp': ['error', {component: true, html: true}],
+            '@stylistic/jsx-pascal-case': ['error', {
+                allowAllCaps: true,
+            }],
+            '@stylistic/jsx-self-closing-comp': ['error', {
+                component: true,
+                html: true,
+            }],
+            '@stylistic/jsx-tag-spacing': ['error', {
+                closingSlash: 'never',
+                beforeSelfClosing: 'always',
+                afterOpening: 'never',
+                beforeClosing: 'never',
+            }],
             '@stylistic/jsx-wrap-multilines': ['error', {
                 declaration: 'parens-new-line',
             }],
@@ -191,20 +238,30 @@ export default tseslint.config(
             '@typescript-eslint/no-inferrable-types': 'off',
             'curly': ['error', 'all'],
             'eqeqeq': ['error', 'always'],
-            'no-console': ['warn', {allow: ['warn', 'error']}],
-            'indent': 'off',
-            '@typescript-eslint/indent': 'off'
+            'no-console': ['warn', {
+                allow: [
+                    'warn',
+                    'error',
+                ],
+            }],
         },
     },
     {
-        files: ['./resources/**/*.tsx'],
-        rules: {
-            '@stylistic/multiline-ternary': 'off',
-        }
+        files: ['resources/js/**/*.{ts,tsx}'],
+        extends: [
+            eslintReact.configs['recommended-typescript'],
+            reactHooks.configs.flat.recommended,
+        ],
     },
     {
-        files: ['**/*.d.ts'],
-        rules:{
+        files: ['resources/js/**/*.tsx'],
+        rules: {
+            '@stylistic/multiline-ternary': 'off',
+        },
+    },
+    {
+        files: ['*.d.ts', '**/*.d.ts'],
+        rules: {
             '@typescript-eslint/consistent-type-definitions': 'off',
             '@typescript-eslint/no-unused-vars': 'off',
             '@typescript-eslint/no-empty-object-type': 'off',
@@ -212,14 +269,14 @@ export default tseslint.config(
     },
     {
         files: [
-            'postcss.config.js',
-            'tailwind.config.ts',
-            'vite.config.ts',
+            '*.config.{js,ts,mjs,cjs,mts,cts}',
+            'cp-fontawesome.ts',
+            'scripts/**/*.ts',
         ],
         languageOptions: {
             globals: {
+                ...esGlobal,
                 ...globals.node,
-                ...globals.es2022,
             },
         },
         rules: {
@@ -228,4 +285,4 @@ export default tseslint.config(
             '@typescript-eslint/no-var-requires': 'off',
         },
     },
-);
+]);
