@@ -22,6 +22,11 @@
 - xdebug.ini
 - .git/
 - .github/
+- .agents/
+- .claude/
+- AGENTS.md
+- CLAUDE.md
+- docs/
 - .idea/
 - .mariadb/
 - .vagrant/
