@@ -49,21 +49,28 @@ You can also invoke Mago from the repo root via `./scripts/mago.sh <command>` (e
 All npm commands run from the **repository root**.
 
 ```bash
-npm run dev            # Development build (unminified, sourcemaps)
-npm run build          # Production build (minified)
+npm run dev            # One-shot development build (unminified, sourcemaps)
+npm run start          # Watch mode development build
+npm run hot            # HMR dev server (React Fast Refresh + live CSS HMR on localhost:8887; requires SCRIPT_DEBUG)
+npm run build          # Production build (minified + RTL CSS + .asset.php manifests)
 npm run typecheck      # Runs tsc on both tsconfig.node.json and tsconfig.web.json
 npm run lint           # Runs ESLint 10 (eslint.config.ts); lint:fix auto-fixes
 npm run checkcode      # Runs lint + typecheck
 ```
 
-### Current build pipeline & planned migration
+### Build pipeline (`@wordpress/scripts` + Webpack)
 
-- **Current:** Rollup (`rollup.config.ts`) + Babel + `@rollup/plugin-typescript` + `rollup-plugin-postcss` +
-  `cp-fontawesome.ts`. Builds 3 React bundles (`castcrew-metaboxes`, `production-metaboxes`, `sidebar`) and 3 CSS
-  bundles (`curtain-call-wp-admin.css`, `curtain-call-wp-frontend.css`, `fontawesomefree.css`) into `plugin/assets/`.
-- **Planned (Phases 2–3):** Upgrade to **Node 26 LTS**, TypeScript 6/7, ESLint 10 (aligned with `joelhakerdotcom`), and
-  migrate from Rollup to WordPress's recommended **`@wordpress/scripts` (Webpack)** with a `webpack.config.ts` so
-  `.asset.php` dependency files are auto-generated. See [Roadmap](../roadmap.md).
+- **Config:** `webpack.config.ts` extends `@wordpress/scripts/config/webpack.config` and is executed natively on Node
+  26 by `scripts/webpack.ts` (no `ts-node` required).
+- **Outputs (`plugin/assets/`):**
+  - 3 React bundles (`admin/curtain-call-wp-castcrew-metaboxes.js`, `admin/curtain-call-wp-production-metaboxes.js`,
+    `admin/curtain-call-wp-sidebar.js`)
+  - 3 CSS bundles + RTL variants (`admin/curtain-call-wp-admin.css`, `frontend/curtain-call-wp-frontend.css`,
+    `frontend/fontawesomefree.css`) processed with `postcss-import`, `postcss-nesting`, `postcss-custom-media`,
+    `autoprefixer`, and `cssnano` (in production)
+  - Auto-generated `.asset.php` dependency and version manifests loaded in PHP via `CurtainCall\Support\Asset::manifest()`
+  - Referenced FontAwesome `.woff2` fonts extracted automatically into `plugin/assets/fonts/`
+- `webpack-remove-empty-scripts` strips empty `.js` stubs from CSS-only entries while preserving `.asset.php` manifests.
 
 ### TypeScript configuration
 

@@ -20,9 +20,8 @@
         ]
     },
     "include": [
-        "cp-fontawesome.*",
         "eslint.config.*",
-        "postcss.config.*",
-        "rollup.config.*"
+        "webpack.config.*",
+        "scripts/**/*.ts"
     ]
 }

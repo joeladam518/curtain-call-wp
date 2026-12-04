@@ -18,6 +18,7 @@
 - npm-debug.log
 - yarn-error.log
 - webpack.config.js
+- webpack.config.ts
 - webpack.mix.js
 - xdebug.ini
 - .git/
@@ -38,3 +39,7 @@
 - functions-dev.php
 - wp-config.php
 - mago.toml
+- assets/.hot
+- assets/runtime.js
+- assets/runtime.asset.php
+- *.hot-update.*

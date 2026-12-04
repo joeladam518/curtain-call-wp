@@ -69,10 +69,13 @@ phpMyAdmin runs at `http://localhost:${PHP_MYADMIN_PORT:-8080}` and Mailpit at `
 
 ```bash
 # Frontend (repo root)
-npm run dev                  # Development asset build (sourcemaps)
+npm run dev                  # One-shot development build (sourcemaps)
+npm run start                # Watch mode development build
+npm run hot                  # HMR dev server (React Fast Refresh + live CSS reload)
 npm run build                # Production asset build (minified)
 npm run typecheck            # TypeScript checks (node + web)
-npm run lint                 # ESLint
+npm run lint                 # ESLint 10 (lint:fix auto-fixes)
+npm run checkcode            # Lint + typecheck
 
 # PHP (from plugin/)
 cd plugin

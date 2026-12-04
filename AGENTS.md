@@ -19,8 +19,10 @@ Run frontend commands from the repo root, and Composer/Mago commands from `plugi
 
 ```bash
 # Frontend (repo root, Node 26+)
-npm run dev                  # dev build with sourcemaps
-npm run build                # production build (minified)
+npm run dev                  # one-shot dev build with sourcemaps (@wordpress/scripts Webpack)
+npm run start                # watch mode dev build
+npm run hot                  # HMR dev server (React Fast Refresh + CSS HMR on localhost:8887)
+npm run build                # production build (minified + RTL + .asset.php)
 npm run typecheck            # tsc on tsconfig.node.json + tsconfig.web.json
 npm run lint                 # ESLint 10 (eslint.config.ts, lint:fix auto-fixes)
 npm run checkcode            # lint + typecheck

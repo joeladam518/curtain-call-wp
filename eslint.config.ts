@@ -13,7 +13,6 @@ export default defineConfig([
     {
         ignores: [
             '.mariadb/**',
-            '.rollup.cache/**',
             '.wordpress/**',
             'dev/**',
             'docker/**',
@@ -33,9 +32,7 @@ export default defineConfig([
                 ecmaFeatures: {
                     jsx: true,
                 },
-                projectService: {
-                    allowDefaultProject: ['postcss.config.js'],
-                },
+                projectService: true,
                 tsconfigRootDir: import.meta.dirname,
             },
             globals: {
@@ -270,7 +267,6 @@ export default defineConfig([
     {
         files: [
             '*.config.{js,ts,mjs,cjs,mts,cts}',
-            'cp-fontawesome.ts',
             'scripts/**/*.ts',
         ],
         languageOptions: {

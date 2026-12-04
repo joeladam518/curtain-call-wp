@@ -38,7 +38,7 @@ plugin/
 │   ├── Models/             # Production, CastAndCrew, CurtainCallPost, CurtainCallPivot + Traits/
 │   ├── Data/               # DTOs for JS/REST serialization (ProductionData, CastCrewData, ImageData)
 │   ├── LifeCycle/          # Activator, Deactivator, Uninstaller
-│   ├── Support/            # View, Date, Str, Query utilities
+│   ├── Support/            # Asset, View, Date, Str, Query utilities
 │   └── Exceptions/         # Domain exceptions
 ├── views/                  # PHP templates rendered via CurtainCall\Support\View
 │   ├── admin/              # Settings page, settings fields, and React metabox mount points
@@ -68,8 +68,7 @@ resources/
 ├── styles/
 │   ├── shared/             # variables.css (--ccwp-* tokens), mixins.css, grid.css
 │   ├── admin/              # Admin metabox, drawer, date picker, and settings styles (entry: plugin.css)
-│   ├── frontend/           # Single & archive public styles (entry: plugin.css)
-│   └── fontawesome/        # FontAwesome entry CSS
+│   └── frontend/           # Single & archive public styles (entry: plugin.css)
 └── images/                 # Source icons/SVG assets
 ```
 

@@ -1,14 +1,13 @@
 ---
 trigger: glob
 description: "TypeScript, React (@wordpress/element), ESLint stylistic rules, and Node 26 TypeScript build/config script conventions."
-globs: "**/resources/js/**/*.ts, **/resources/js/**/*.tsx, **/eslint.config.js, **/eslint.config.ts, **/webpack.config.ts, **/rollup.config.ts, **/tsconfig*.json, **/package.json"
+globs: "**/resources/js/**/*.ts, **/resources/js/**/*.tsx, **/eslint.config.ts, **/webpack.config.ts, **/scripts/**/*.ts, **/tsconfig*.json, **/package.json"
 paths:
   - "resources/js/**/*.ts"
   - "resources/js/**/*.tsx"
-  - "eslint.config.js"
   - "eslint.config.ts"
   - "webpack.config.ts"
-  - "rollup.config.ts"
+  - "scripts/**/*.ts"
   - "tsconfig*.json"
   - "package.json"
 ---

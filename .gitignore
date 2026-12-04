@@ -2,7 +2,9 @@
 .mariadb/
 node_modules/
 vendor/
-.rollup.cache/
+
+# Local-only site migration docs (untracked)
+docs/local/
 
 # folders used in build
 /CurtainCallWP
@@ -41,6 +43,10 @@ yarn-error.log
 
 # Buid ignores
 mix-manifest.json
+plugin/assets/.hot
+plugin/assets/runtime.js
+plugin/assets/runtime.asset.php
+plugin/assets/*.hot-update.*
 
 # Text editor/ide folders
 .phpintel

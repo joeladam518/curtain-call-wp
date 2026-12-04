@@ -6,6 +6,7 @@ namespace CurtainCall\Controllers;
 
 use CurtainCall\Models\CastAndCrew;
 use CurtainCall\Models\Production;
+use CurtainCall\Support\Asset;
 use CurtainCall\Support\View;
 use Illuminate\Support\Arr;
 use WP_Post;
@@ -20,11 +21,15 @@ final class FrontendController
     public function enqueueStyles(): void
     {
         $fontawesomeSrc = ccwp_plugin_url('assets/frontend/fontawesomefree.css');
+        $fontawesomeAsset = Asset::manifest('frontend/fontawesomefree');
         $frontendSrc = ccwp_plugin_url('assets/frontend/curtain-call-wp-frontend.css');
-        $version = $this->getVersion();
+        $frontendAsset = Asset::manifest('frontend/curtain-call-wp-frontend');
 
-        wp_enqueue_style('fontawesomefree', $fontawesomeSrc, [], $version);
-        wp_enqueue_style(CCWP_PLUGIN_NAME, $frontendSrc, [], $version);
+        wp_enqueue_style('fontawesomefree', $fontawesomeSrc, [], $fontawesomeAsset['version']);
+        wp_style_add_data('fontawesomefree', 'rtl', 'replace');
+        wp_enqueue_style(CCWP_PLUGIN_NAME, $frontendSrc, [], $frontendAsset['version']);
+        wp_style_add_data(CCWP_PLUGIN_NAME, 'rtl', 'replace');
+        Asset::enqueueStyleHmr(CCWP_PLUGIN_NAME, 'frontend/curtain-call-wp-frontend');
 
         $customCss = $this->generateCustomColorCss();
         if (!empty($customCss)) {
@@ -183,15 +188,5 @@ final class FrontendController
         }
 
         return null;
-    }
-
-    /**
-     * Get the version to use for enqueued assets. Debug mode will use a random version to force reloads.
-     *
-     * @return string
-     */
-    private function getVersion(): string
-    {
-        return defined('CCWP_DEBUG') && CCWP_DEBUG === true ? (string) rand() : CCWP_PLUGIN_VERSION;
     }
 }
