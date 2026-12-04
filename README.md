@@ -59,10 +59,12 @@ See [docs/customization.md](docs/customization.md) for the full list of CSS toke
    ```
 4. Start the local Docker WordPress stack:
    ```bash
-   mkdir -p .wordpress .mariadb
+   mkdir -p .wordpress
    docker compose up -d --build
    ```
-5. Open `http://wpsite.test` to finish WordPress setup, then activate **CurtainCallWP**.
+5. Open `http://wpsite.test` — first boot automatically installs WordPress (`admin` / `password`), activates
+   **CurtainCallWP** and the dev theme, and creates the starter pages and navigation menu. *(Or run
+   `bash scripts/setup_local.sh` after step 2 to automate steps 3–4.)*
 
 phpMyAdmin runs at `http://localhost:${PHP_MYADMIN_PORT:-8080}` and Mailpit at `http://localhost:8025`.
 

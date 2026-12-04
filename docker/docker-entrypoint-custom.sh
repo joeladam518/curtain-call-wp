@@ -5,9 +5,7 @@ set -e
 docker-entrypoint.sh "$@" &
 PID=$!
 
-# Wait for wp-config.php to be created
-while [ ! -f /var/www/html/wp-config.php ]; do
-    sleep 1
-done
+# Run idempotent local WordPress bootstrap once wp-config.php and MariaDB are ready
+/usr/local/bin/wp-setup.sh &
 
 wait $PID

@@ -41,18 +41,20 @@ This guide gets CurtainCallWP running locally inside a Docker-based WordPress si
    npm run dev
    ```
 
-4. **Create bind-mount directories and boot Docker:**
+4. **Create the WordPress bind-mount directory and boot Docker:**
    ```bash
-   mkdir -p .wordpress .mariadb
+   mkdir -p .wordpress
    docker compose up -d --build
    ```
 
-5. **Finish WordPress setup:**
-   - Visit `http://wpsite.test` and complete the WordPress installer.
-   - In wp-admin, go to **Plugins** and activate **CurtainCallWP**.
-   - Optional: activate the minimal dev theme (`curtain-call`, mounted from `dev/theme/`) under **Appearance → Themes**.
+5. **Open WordPress:**
+   - The container entrypoint automatically runs `docker/wp-setup.sh` via WP-CLI on first boot: installs WordPress,
+     creates the `admin` user (`password` / `admin@example.com`), activates **CurtainCallWP** and the **Curtain Call
+     Basic** theme (`dev/theme/`), creates **Home** and **Blog** pages, and configures the **Primary** menu (**Home**,
+     **Blog**, **Productions**, **Talent**).
+   - Visit `http://wpsite.test` (admin at `http://wpsite.test/wp-admin`).
 
-You can also run `bash scripts/setup_local.sh` after creating `.env` and updating `/etc/hosts` to automate steps 3–4.
+You can also run `bash scripts/setup_local.sh` after creating `.env` and updating `/etc/hosts` to automate steps 3–5.
 
 ## Local services
 
@@ -61,16 +63,15 @@ You can also run `bash scripts/setup_local.sh` after creating `.env` and updatin
 | Service | Container | URL / Port | Purpose |
 |---|---|---|---|
 | `wpsite.test` | `wpsite_code` | `http://wpsite.test` (`APP_PORT`, default `80`) | WordPress + Apache + Composer + Xdebug |
-| `mariadb` | `wpsite_db` | `localhost:${DB_PORT:-3306}` | WordPress database (persisted in `.mariadb/`) |
+| `mariadb` | `wpsite_db` | `localhost:${DB_PORT:-3306}` | WordPress database (persisted in Docker named volume `mariadb`) |
 | `myadmin` | `wpsite_phpmyadmin` | `http://localhost:${PHP_MYADMIN_PORT:-8080}` | Web UI for inspecting tables (including `ccwp_castandcrew_production`) |
 | `mailpit` | `wpsite_mailpit` | SMTP `1025`, UI `http://localhost:8025` | Captures all outgoing WordPress emails via `dev/mu-plugins/mailpit-config.php` |
 
 ### Docker volume mounts
 
 - `./.wordpress` → `/var/www/html` (WordPress core & uploads, gitignored)
-- Plugin runtime paths (`CurtainCallWP.php`, `functions*.php`, `index.php`, `composer.*`, `CurtainCall/`, `views/`,
-  `assets/`, `languages/`, `vendor/`) → `/var/www/html/wp-content/plugins/CurtainCallWP/` (explicit mounts avoid
-  exposing dev files or recursively mounting `.wordpress/`)
+- `./` → `/var/www/html/wp-content/plugins/CurtainCallWP` (with anonymous volume masks hiding `.wordpress`,
+  `node_modules`, and `.git` inside the container)
 - `./dev/theme` → `/var/www/html/wp-content/themes/curtain-call` (basic test theme)
 - `./dev/mu-plugins` → `/var/www/html/wp-content/mu-plugins` (Mailpit SMTP hook)
 - `./xdebug.ini` → `/usr/local/etc/php/conf.d/xdebug.ini`
