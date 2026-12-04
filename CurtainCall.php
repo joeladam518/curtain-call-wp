@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * Plugin Name: CurtainCallWP
+ * Plugin Name: Curtain Call
  * Plugin URI: https://github.com/joeladam518/CurtainCallWP
  * Description: CMS for theatres looking to display their productions, casts, and crews
  * Version: 0.7.2
@@ -12,7 +12,7 @@ declare(strict_types=1);
  * Author: Joel Haker, Gregg Hilferding, David Sams
  * Author URI: https://joelhaker.com/
  * License: MIT
- * License URI: https://github.com/joeladam518/CurtainCallWP/blob/master/LICENSE
+ * License URI: https://opensource.org/licenses/MIT
  * Text Domain: curtain-call-wp
  * Domain Path: /languages
  */

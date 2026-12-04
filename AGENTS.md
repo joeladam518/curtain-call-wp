@@ -45,7 +45,7 @@ bash scripts/build.sh        # builds curtaincallwp.zip (optional version arg: s
 - Don't run `git stash`, `git checkout .`, or `git clean`. Revert only files you changed, by path.
 - Don't hand-format PHP; run Mago (`composer format`).
 - Never edit compiled files under `assets/` directly — edit `resources/` and rebuild.
-- Always keep the plugin directory slug `CurtainCallWP`, text domain `curtain-call-wp` (`CCWP_TEXT_DOMAIN`), and
+- Always keep the plugin directory slug `CurtainCallWP`, literal text domain `'curtain-call-wp'` on all i18n calls, and
   leading-underscore meta prefixes (`_ccwp_production_`, `_ccwp_cast_crew_`).
 - When adding a plugin option in `SettingsController`, also update `Deactivator::run()` and `Uninstaller::run()`.
 - When adding or changing a CPT field, update both the Gutenberg REST meta path (`InitController`) and the Classic
@@ -55,7 +55,7 @@ bash scripts/build.sh        # builds curtaincallwp.zip (optional version arg: s
 
 | Area | Location | Notes |
 |---|---|---|
-| Plugin entry | `CurtainCallWP.php` | Constants (`CCWP_PLUGIN_VERSION`, `CCWP_TEXT_DOMAIN`, `CCWP_DEBUG`), lifecycle & boot |
+| Plugin entry | `CurtainCall.php` | Constants (`CCWP_PLUGIN_VERSION`, `CCWP_TEXT_DOMAIN`, `CCWP_DEBUG`), lifecycle & boot |
 | PHP source | `CurtainCall/` | PSR-4 namespace `CurtainCall\`: `Controllers/`, `Models/`, `Data/`, `LifeCycle/`, `Support/`, `Exceptions/` |
 | PHP templates | `views/` | `admin/` (metabox mounts, settings fields) and `frontend/` (single & archive views) |
 | Frontend source | `resources/js/`, `resources/styles/` | TypeScript/React (`@wordpress/*`), PostCSS (`--ccwp-*` variables) |

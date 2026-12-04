@@ -31,9 +31,10 @@ To auto-fix formatting/lint issues:
 ## 2. Bump version (releases only)
 
 Keep the version number in sync across both files:
-1. `CurtainCallWP.php` — `Version:` plugin header **and** `CCWP_PLUGIN_VERSION` constant
-2. `package.json` — `"version"`
-3. Check `CCWP_DEBUG` in `CurtainCallWP.php` (follows `WP_DEBUG`, never hardcoded `true`)
+1. `CurtainCall.php` — `Version:` plugin header **and** `CCWP_PLUGIN_VERSION` constant
+2. `readme.txt` — `Stable tag:` header (must match `CurtainCall.php`)
+3. `package.json` — `"version"`
+4. Check `CCWP_DEBUG` in `CurtainCall.php` (follows `WP_DEBUG`, never hardcoded `true`)
 
 ## 3. Build production assets & package ZIP
 
@@ -66,8 +67,10 @@ unzip -l curtaincallwp*.zip | head -n 60
 Confirm:
 - Top-level directory inside the ZIP is `CurtainCallWP/` (required plugin slug).
 - Compiled assets exist under `CurtainCallWP/assets/admin/` and `CurtainCallWP/assets/frontend/`.
-- `CurtainCallWP/vendor/autoload.php` exists.
-- Dev-only files (`mago.toml`, `functions-dev.php`, `composer.json`, `.agents/`, `.claude/`, `resources/`, `scripts/`) are **not** included.
+- `CurtainCallWP/CurtainCall.php`, `CurtainCallWP/readme.txt`, `CurtainCallWP/LICENSE`, `CurtainCallWP/composer.json`,
+  and `CurtainCallWP/vendor/autoload.php` exist.
+- Dev-only files (`mago.toml`, `functions-dev.php`, `README.md`, `.agents/`, `.claude/`, `resources/`, `scripts/`) are
+  **not** included.
 
 ## Releases via GitHub Actions
 

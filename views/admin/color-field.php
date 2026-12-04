@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-if (!defined('ABSPATH') || !defined('CCWP_PLUGIN_PATH')) {
-    die;
+if (!defined('ABSPATH')) {
+    exit;
 }
 
 /**
@@ -31,7 +31,7 @@ if (!defined('ABSPATH') || !defined('CCWP_PLUGIN_PATH')) {
             <?php endif; ?>
             <?php if ($defaultColor !== ''): ?>
                 <span class="ccwp-default-color-hint">
-                    <?php esc_html_e('Default:', CCWP_TEXT_DOMAIN); ?>
+                    <?php esc_html_e('Default:', 'curtain-call-wp'); ?>
                     <span
                         class="ccwp-color-swatch"
                         style="background-color: <?php echo esc_attr($defaultColor); ?>;"

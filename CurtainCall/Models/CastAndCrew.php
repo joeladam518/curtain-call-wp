@@ -87,7 +87,7 @@ class CastAndCrew extends CurtainCallPost
         $heading = get_option('ccwp_heading_cast_and_crew', '');
         $trimmed = is_string($heading) ? trim($heading) : '';
 
-        return $trimmed !== '' ? $trimmed : __('Cast and Crew', CCWP_TEXT_DOMAIN);
+        return $trimmed !== '' ? $trimmed : __('Cast and Crew', 'curtain-call-wp');
     }
 
     /**
@@ -109,21 +109,21 @@ class CastAndCrew extends CurtainCallPost
     public static function getConfig(): array
     {
         return [
-            'description' => __('The Cast and Crew for your productions', CCWP_TEXT_DOMAIN),
+            'description' => __('The Cast and Crew for your productions', 'curtain-call-wp'),
             'labels' => [
-                'name' => _x('Cast and Crew', 'post type general name', CCWP_TEXT_DOMAIN),
-                'singular_name' => _x('Cast or Crew', 'post type singular name', CCWP_TEXT_DOMAIN),
-                'add_new' => _x('Add New', 'Cast or Crew', CCWP_TEXT_DOMAIN),
-                'add_new_item' => __('Add New cast or crew', CCWP_TEXT_DOMAIN),
-                'edit_item' => __('Edit cast or crew', CCWP_TEXT_DOMAIN),
-                'new_item' => __('New cast or crew', CCWP_TEXT_DOMAIN),
-                'all_items' => __('All cast and crew', CCWP_TEXT_DOMAIN),
-                'view_item' => __('View cast or crew', CCWP_TEXT_DOMAIN),
-                'search_items' => __('Search cast and crew', CCWP_TEXT_DOMAIN),
-                'not_found' => __('No cast or crew found', CCWP_TEXT_DOMAIN),
-                'not_found_in_trash' => __('No cast or crew found in the Trash', CCWP_TEXT_DOMAIN),
+                'name' => _x('Cast and Crew', 'post type general name', 'curtain-call-wp'),
+                'singular_name' => _x('Cast or Crew', 'post type singular name', 'curtain-call-wp'),
+                'add_new' => _x('Add New', 'Cast or Crew', 'curtain-call-wp'),
+                'add_new_item' => __('Add New cast or crew', 'curtain-call-wp'),
+                'edit_item' => __('Edit cast or crew', 'curtain-call-wp'),
+                'new_item' => __('New cast or crew', 'curtain-call-wp'),
+                'all_items' => __('All cast and crew', 'curtain-call-wp'),
+                'view_item' => __('View cast or crew', 'curtain-call-wp'),
+                'search_items' => __('Search cast and crew', 'curtain-call-wp'),
+                'not_found' => __('No cast or crew found', 'curtain-call-wp'),
+                'not_found_in_trash' => __('No cast or crew found in the Trash', 'curtain-call-wp'),
                 'parent_item_colon' => '',
-                'menu_name' => __('Cast and Crew', CCWP_TEXT_DOMAIN),
+                'menu_name' => __('Cast and Crew', 'curtain-call-wp'),
             ],
             'public' => true,
             'show_in_rest' => true,
@@ -155,14 +155,18 @@ class CastAndCrew extends CurtainCallPost
      */
     public static function getPosts(array $additionalArgs = []): WP_Query
     {
-        return new WP_Query(array_merge([
-            'post_type' => static::POST_TYPE,
-            'post_status' => 'publish',
-            'meta_key' => '_ccwp_cast_crew_name_last',
-            'orderby' => 'meta_value',
-            'order' => 'ASC',
-            'nopaging' => true,
-        ], $additionalArgs));
+        return new WP_Query(array_merge(
+            [
+                'post_type' => static::POST_TYPE,
+                'post_status' => 'publish',
+                // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Alphabetical ordering by last name on small theatre CPT.
+                'meta_key' => '_ccwp_cast_crew_name_last',
+                'orderby' => 'meta_value',
+                'order' => 'ASC',
+                'nopaging' => true,
+            ],
+            $additionalArgs,
+        ));
     }
 
     /**
@@ -205,13 +209,29 @@ class CastAndCrew extends CurtainCallPost
         if (isset($this->birthday)) {
             $birthday = Date::toCarbon($this->birthday);
             $birthday = $birthday ? $birthday->toFormattedDateString() : '';
-            return isset($this->hometown)
-                ? sprintf(__('Born on %1$s in %2$s.', CCWP_TEXT_DOMAIN), $birthday, $this->hometown)
-                : sprintf(__('Born on %s.', CCWP_TEXT_DOMAIN), $birthday);
+
+            if (isset($this->hometown)) {
+                return sprintf(
+                    /* translators: 1: formatted birth date, 2: hometown */
+                    __('Born on %1$s in %2$s.', 'curtain-call-wp'),
+                    $birthday,
+                    $this->hometown,
+                );
+            }
+
+            return sprintf(
+                /* translators: %s: formatted birth date */
+                __('Born on %s.', 'curtain-call-wp'),
+                $birthday,
+            );
         }
 
         if (isset($this->hometown)) {
-            return sprintf(__('Born in %s.', CCWP_TEXT_DOMAIN), $this->hometown);
+            return sprintf(
+                /* translators: %s: hometown */
+                __('Born in %s.', 'curtain-call-wp'),
+                $this->hometown,
+            );
         }
 
         return '';

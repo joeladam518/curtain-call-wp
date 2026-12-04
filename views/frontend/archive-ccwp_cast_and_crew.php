@@ -6,14 +6,14 @@ use CurtainCall\Models\CastAndCrew;
 use CurtainCall\Support\Str;
 use CurtainCall\Support\View;
 
-if (!defined('ABSPATH') || !defined('CCWP_PLUGIN_PATH')) {
-    die;
+if (!defined('ABSPATH')) {
+    exit;
 }
 
-$query = CastAndCrew::getPosts();
-$alphaIndexes = CastAndCrew::getAlphaIndexes($query);
-$currentAlphaIndex = null;
-$previousAlphaIndex = null;
+$ccwp_query = CastAndCrew::getPosts();
+$ccwp_alpha_indexes = CastAndCrew::getAlphaIndexes($ccwp_query);
+$ccwp_current_alpha_index = null;
+$ccwp_previous_alpha_index = null;
 
 View::renderHeader();
 ?>
@@ -23,68 +23,68 @@ View::renderHeader();
         <h1 class="ccwp-page-heading">
             <?php echo esc_html(CastAndCrew::getArchiveHeading()); ?>
         </h1>
-        <?php if (!$query->have_posts()): ?>
+        <?php if (!$ccwp_query->have_posts()): ?>
             <div class="ccwp-container">
-                <h2><?php esc_html_e('Sorry!', CCWP_TEXT_DOMAIN); ?></h2>
+                <h2><?php esc_html_e('Sorry!', 'curtain-call-wp'); ?></h2>
                 <p><?php esc_html_e(
                     'There are currently no cast or crew members in our directory. Please check back soon!',
-                    CCWP_TEXT_DOMAIN,
+                    'curtain-call-wp',
                 ); ?></p>
             </div>
         <?php else: ?>
             <div class="ccwp-alphabet-navigation">
-                <?php foreach (Str::alphabet() as $letter): ?>
-                    <?php if (in_array($letter, $alphaIndexes, true)): ?>
-                        <a href="#<?php echo esc_attr($letter); ?>"><?php echo esc_html($letter); ?></a>
+                <?php foreach (Str::alphabet() as $ccwp_letter): ?>
+                    <?php if (in_array($ccwp_letter, $ccwp_alpha_indexes, true)): ?>
+                        <a href="#<?php echo esc_attr($ccwp_letter); ?>"><?php echo esc_html($ccwp_letter); ?></a>
                     <?php else: ?>
-                        <span><?php echo esc_html($letter); ?></span>
+                        <span><?php echo esc_html($ccwp_letter); ?></span>
                     <?php endif; ?>
                 <?php endforeach; ?>
             </div>
 
             <div class="ccwp-container ccwp-alphabet-container">
-                <?php while ($query->have_posts()): ?>
+                <?php while ($ccwp_query->have_posts()): ?>
                     <?php
-                    $query->the_post();
-                    /** @var WP_Post $post */
-                    $post = get_post();
-                    $castcrew = CastAndCrew::make($post);
+                    $ccwp_query->the_post();
+                    /** @var WP_Post $ccwp_post */
+                    $ccwp_post = get_post();
+                    $ccwp_castcrew = CastAndCrew::make($ccwp_post);
                     ?>
-                    <?php if (isset($castcrew->name_last)): ?>
-                        <?php $currentAlphaIndex = Str::firstLetter($castcrew->name_last, 'upper'); ?>
-                        <?php if ($currentAlphaIndex !== $previousAlphaIndex): ?>
-                            <?php if ($previousAlphaIndex !== null): ?>
+                    <?php if (isset($ccwp_castcrew->name_last)): ?>
+                        <?php $ccwp_current_alpha_index = Str::firstLetter($ccwp_castcrew->name_last, 'upper'); ?>
+                        <?php if ($ccwp_current_alpha_index !== $ccwp_previous_alpha_index): ?>
+                            <?php if ($ccwp_previous_alpha_index !== null): ?>
                                 </div>
                             <?php endif; ?>
-                            <h3 class="ccwp-alphabet-header" id="<?php echo esc_attr($currentAlphaIndex); ?>">
-                                <?php echo esc_html($currentAlphaIndex); ?>
+                            <h3 class="ccwp-alphabet-header" id="<?php echo esc_attr($ccwp_current_alpha_index); ?>">
+                                <?php echo esc_html($ccwp_current_alpha_index); ?>
                             </h3>
                             <div class="ccwp-row mb-5">
                         <?php endif; ?>
 
                         <div class="castcrew-wrapper">
-                            <?php if ($castcrew->hasImage()): ?>
+                            <?php if ($ccwp_castcrew->hasImage()): ?>
                                 <div class="castcrew-headshot">
-                                    <a href="<?php $castcrew->thePermalink(); ?>">
-                                        <?php $castcrew->theImage(); ?>
+                                    <a href="<?php $ccwp_castcrew->thePermalink(); ?>">
+                                        <?php $ccwp_castcrew->theImage(); ?>
                                     </a>
                                 </div>
                             <?php endif; ?>
                             <div class="castcrew-details">
                                 <h3 class="castcrew-name">
-                                    <a href="<?php $castcrew->thePermalink(); ?>">
-                                        <?php echo esc_html($castcrew->getFullName()); ?>
+                                    <a href="<?php $ccwp_castcrew->thePermalink(); ?>">
+                                        <?php echo esc_html($ccwp_castcrew->getFullName()); ?>
                                     </a>
                                 </h3>
-                                <?php if (!empty($castcrew->self_title)): ?>
+                                <?php if (!empty($ccwp_castcrew->self_title)): ?>
                                     <h5 class="castcrew-self-title">
-                                        <?php echo esc_html($castcrew->self_title); ?>
+                                        <?php echo esc_html($ccwp_castcrew->self_title); ?>
                                     </h5>
                                 <?php endif; ?>
                             </div>
                         </div>
 
-                        <?php $previousAlphaIndex = $currentAlphaIndex; ?>
+                        <?php $ccwp_previous_alpha_index = $ccwp_current_alpha_index; ?>
                     <?php endif; ?>
                 <?php endwhile; ?>
             </div>

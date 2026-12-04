@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-if (!defined('ABSPATH') || !defined('CCWP_PLUGIN_PATH')) {
-    die;
+if (!defined('ABSPATH')) {
+    exit;
 }
 
 /**

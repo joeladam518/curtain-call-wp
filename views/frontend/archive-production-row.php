@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 use CurtainCall\Models\Production;
 
-if (!defined('ABSPATH') || !defined('CCWP_PLUGIN_PATH')) {
-    die;
+if (!defined('ABSPATH')) {
+    exit;
 }
 
 /**
@@ -13,9 +13,8 @@ if (!defined('ABSPATH') || !defined('CCWP_PLUGIN_PATH')) {
  * @var Production $production
  */
 
-// Computed for this partial
-$productionExcerpt = $production->getExcerpt();
-$ticketUrl = $production->getTicketUrl();
+$ccwp_production_excerpt = $production->getExcerpt();
+$ccwp_ticket_url = $production->getTicketUrl();
 ?>
 
 <div class="productions-directory-row">
@@ -34,9 +33,11 @@ $ticketUrl = $production->getTicketUrl();
                     <?php echo esc_html($production->name); ?>
                 </a>
             </h3>
-            <?php if ($chronological_state !== 'past' && !empty($ticketUrl)): ?>
-                <a href="<?php echo esc_url($ticketUrl); ?>" class="ccwp-btn" target="_blank" rel="noopener noreferrer">
-                    <?php esc_html_e('Get Tickets', CCWP_TEXT_DOMAIN); ?>
+            <?php if ($chronological_state !== 'past' && !empty($ccwp_ticket_url)): ?>
+                <a href="<?php echo esc_url(
+                    $ccwp_ticket_url,
+                ); ?>" class="ccwp-btn" target="_blank" rel="noopener noreferrer">
+                    <?php esc_html_e('Get Tickets', 'curtain-call-wp'); ?>
                 </a>
             <?php endif; ?>
         </div>
@@ -44,7 +45,7 @@ $ticketUrl = $production->getTicketUrl();
         <div class="ccwp-container">
             <?php if ($chronological_state === 'current'): ?>
                 <div>
-                    <span class="now-showing"><?php esc_html_e('Now Showing', CCWP_TEXT_DOMAIN); ?></span>
+                    <span class="now-showing"><?php esc_html_e('Now Showing', 'curtain-call-wp'); ?></span>
             <?php endif; ?>
 
             <span class="production-dates">
@@ -73,9 +74,9 @@ $ticketUrl = $production->getTicketUrl();
             <?php endif; ?>
         </div>
 
-        <?php if (!empty($productionExcerpt)): ?>
+        <?php if (!empty($ccwp_production_excerpt)): ?>
             <div class="production-excerpt">
-                <?php echo esc_html($productionExcerpt); ?>
+                <?php echo esc_html($ccwp_production_excerpt); ?>
             </div>
         <?php endif; ?>
     </div>

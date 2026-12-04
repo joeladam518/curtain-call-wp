@@ -21,7 +21,7 @@ final class AdminProductionMetaboxController
     {
         add_meta_box(
             'ccwp_production_details', // Unique ID
-            __('Production Details', CCWP_TEXT_DOMAIN), // Box title
+            __('Production Details', 'curtain-call-wp'), // Box title
             [$this, 'renderDetailsMetabox'], // Content callback
             Production::POST_TYPE, // Post type
             'normal', // Context: (normal, side, advanced)
@@ -33,7 +33,7 @@ final class AdminProductionMetaboxController
         if ($screen && method_exists($screen, 'is_block_editor') && !$screen->is_block_editor()) {
             add_meta_box(
                 'ccwp_add_cast_and_crew_to_production', // Unique ID
-                __('Add Cast And Crew to Production', CCWP_TEXT_DOMAIN), // Box title
+                __('Add Cast And Crew to Production', 'curtain-call-wp'), // Box title
                 [$this, 'renderAddCastCrewMetabox'], // Content callback
                 Production::POST_TYPE, // Post type
                 'normal', // Context: (normal, side, advanced)
@@ -225,12 +225,12 @@ final class AdminProductionMetaboxController
         /** @var list<array<string, mixed>> $production_cast */
         $production_cast = !empty($_POST['ccwp_add_cast_to_production']) &&
         is_array($_POST['ccwp_add_cast_to_production'])
-            ? wp_unslash($_POST['ccwp_add_cast_to_production'])
+            ? map_deep(wp_unslash($_POST['ccwp_add_cast_to_production']), 'sanitize_text_field')
             : [];
         /** @var list<array<string, mixed>> $production_crew */
         $production_crew = !empty($_POST['ccwp_add_crew_to_production']) &&
         is_array($_POST['ccwp_add_crew_to_production'])
-            ? wp_unslash($_POST['ccwp_add_crew_to_production'])
+            ? map_deep(wp_unslash($_POST['ccwp_add_crew_to_production']), 'sanitize_text_field')
             : [];
 
         $production = Production::make($post);

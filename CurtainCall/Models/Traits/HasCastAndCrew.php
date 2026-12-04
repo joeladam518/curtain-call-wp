@@ -6,9 +6,9 @@ namespace CurtainCall\Models\Traits;
 
 use CurtainCall\Models\CastAndCrew;
 use CurtainCall\Models\CurtainCallPivot;
-use CurtainCall\Support\Query;
 use Illuminate\Support\Arr;
 use Throwable;
+use WP_Post;
 use wpdb;
 
 /**
@@ -25,24 +25,47 @@ trait HasCastAndCrew
     public function getCastCrewIds(string $type = 'both'): array
     {
         $wpdb = ccwp_get_wpdb();
-        $pivotTableName = CurtainCallPivot::getTableNameWithAlias();
-        $query = Query::raw([
-            Query::select([
-                'ccwp_join.production_id',
-                'ccwp_join.cast_and_crew_id',
-                'ccwp_join.type',
-            ]),
-            "FROM `{$wpdb->posts}` AS `production_posts`",
-            'INNER JOIN ' . $pivotTableName . ' ON `production_posts`.`ID` = `ccwp_join`.`production_id`',
-            "INNER JOIN `{$wpdb->posts}` AS `castcrew_posts` ON `castcrew_posts`.`ID` = `ccwp_join`.`cast_and_crew_id`",
-            'WHERE `production_posts`.`ID` = %d',
-            Query::wherePivotType($type, 'AND'),
-        ]);
+        $pivotTable = CurtainCallPivot::getTableName();
 
-        /** @var string $sql */
-        $sql = $wpdb->prepare($query, $this->ID);
+        if ($type === 'cast' || $type === 'crew') {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin pivot table query.
+            $castcrew = $wpdb->get_results(
+                $wpdb->prepare(
+                    'SELECT `ccwp_join`.`production_id`, `ccwp_join`.`cast_and_crew_id`, `ccwp_join`.`type`
+                     FROM %i AS `production_posts`
+                     INNER JOIN %i AS `ccwp_join` ON `production_posts`.`ID` = `ccwp_join`.`production_id`
+                     INNER JOIN %i AS `castcrew_posts` ON `castcrew_posts`.`ID` = `ccwp_join`.`cast_and_crew_id`
+                     WHERE `production_posts`.`ID` = %d AND `ccwp_join`.`type` = %s',
+                    $wpdb->posts,
+                    $pivotTable,
+                    $wpdb->posts,
+                    $this->ID,
+                    $type,
+                ),
+                ARRAY_A,
+            );
+        } else {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin pivot table query.
+            $castcrew = $wpdb->get_results(
+                $wpdb->prepare(
+                    'SELECT `ccwp_join`.`production_id`, `ccwp_join`.`cast_and_crew_id`, `ccwp_join`.`type`
+                     FROM %i AS `production_posts`
+                     INNER JOIN %i AS `ccwp_join` ON `production_posts`.`ID` = `ccwp_join`.`production_id`
+                     INNER JOIN %i AS `castcrew_posts` ON `castcrew_posts`.`ID` = `ccwp_join`.`cast_and_crew_id`
+                     WHERE `production_posts`.`ID` = %d AND (`ccwp_join`.`type` = %s OR `ccwp_join`.`type` = %s)',
+                    $wpdb->posts,
+                    $pivotTable,
+                    $wpdb->posts,
+                    $this->ID,
+                    'cast',
+                    'crew',
+                ),
+                ARRAY_A,
+            );
+        }
+
         /** @var list<array<string, mixed>> $castcrew */
-        $castcrew = $wpdb->get_results($sql, ARRAY_A);
+        $castcrew = is_array($castcrew) ? $castcrew : [];
 
         if (count($castcrew) === 0) {
             return [];
@@ -55,36 +78,25 @@ trait HasCastAndCrew
 
     /**
      * @return array<int, string>
-     * @throws Throwable
-     * @global wpdb $wpdb
      */
     public function getCastCrewNames(): array
     {
-        $wpdb = ccwp_get_wpdb();
-
-        $query = Query::raw([
-            Query::select([
-                'castcrew_posts.ID',
-                'castcrew_posts.post_title',
-                'castcrew_posts.post_type',
-                'castcrew_posts.post_status',
-            ]),
-            "FROM `{$wpdb->posts}` AS `castcrew_posts`",
-            'WHERE `castcrew_posts`.`post_type` = %s',
-            'AND `castcrew_posts`.`post_status` = %s',
-            'ORDER BY `castcrew_posts`.`post_title`',
+        /** @var list<WP_Post> $posts */
+        $posts = get_posts([
+            'post_type' => CastAndCrew::POST_TYPE,
+            'post_status' => 'publish',
+            'posts_per_page' => -1,
+            'orderby' => 'title',
+            'order' => 'ASC',
         ]);
 
-        /** @var string $sql */
-        $sql = $wpdb->prepare($query, 'ccwp_cast_and_crew', 'publish');
-        /** @var list<array<string, mixed>> $names */
-        $names = $wpdb->get_results($sql, ARRAY_A);
-
-        if (count($names) === 0) {
-            return [];
+        /** @var array<int, string> $names */
+        $names = [];
+        foreach ($posts as $post) {
+            $names[$post->ID] = $post->post_title;
         }
 
-        return array_column($names, 'post_title', 'ID');
+        return $names;
     }
 
     /**
@@ -95,23 +107,58 @@ trait HasCastAndCrew
     public function getCastAndCrew(string $type = 'both'): array
     {
         $wpdb = ccwp_get_wpdb();
-        $pivotTableName = CurtainCallPivot::getTableNameWithAlias();
-        $query = Query::raw([
-            'SELECT ' . Query::selectCastAndCrew(),
-            "FROM `{$wpdb->posts}` AS `production_posts`",
-            'INNER JOIN ' . $pivotTableName . ' ON `production_posts`.`ID` = `ccwp_join`.`production_id`',
-            "INNER JOIN `{$wpdb->posts}` AS `castcrew_posts` ON `castcrew_posts`.`ID` = `ccwp_join`.`cast_and_crew_id`",
-            'WHERE `production_posts`.`ID` = %d',
-            Query::wherePivotType($type, 'AND'),
-            'ORDER BY `ccwp_join`.`custom_order` DESC, `castcrew_posts`.`post_title` ASC;',
-        ]);
+        $pivotTable = CurtainCallPivot::getTableName();
 
-        /** @var string $sql */
-        $sql = $wpdb->prepare($query, $this->ID);
-        /** @var list<array<string, mixed>> $rows */
-        $rows = $wpdb->get_results($sql, ARRAY_A);
+        if ($type === 'cast' || $type === 'crew') {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin pivot table join.
+            $rows = $wpdb->get_results(
+                $wpdb->prepare(
+                    'SELECT `castcrew_posts`.*,
+                        `ccwp_join`.`production_id` AS `ccwp_join_production_id`,
+                        `ccwp_join`.`cast_and_crew_id` AS `ccwp_join_cast_and_crew_id`,
+                        `ccwp_join`.`type` AS `ccwp_join_type`,
+                        `ccwp_join`.`role` AS `ccwp_join_role`,
+                        `ccwp_join`.`custom_order` AS `ccwp_join_custom_order`
+                     FROM %i AS `production_posts`
+                     INNER JOIN %i AS `ccwp_join` ON `production_posts`.`ID` = `ccwp_join`.`production_id`
+                     INNER JOIN %i AS `castcrew_posts` ON `castcrew_posts`.`ID` = `ccwp_join`.`cast_and_crew_id`
+                     WHERE `production_posts`.`ID` = %d AND `ccwp_join`.`type` = %s
+                     ORDER BY `ccwp_join`.`custom_order` DESC, `castcrew_posts`.`post_title` ASC',
+                    $wpdb->posts,
+                    $pivotTable,
+                    $wpdb->posts,
+                    $this->ID,
+                    $type,
+                ),
+                ARRAY_A,
+            );
+        } else {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin pivot table join.
+            $rows = $wpdb->get_results(
+                $wpdb->prepare(
+                    'SELECT `castcrew_posts`.*,
+                        `ccwp_join`.`production_id` AS `ccwp_join_production_id`,
+                        `ccwp_join`.`cast_and_crew_id` AS `ccwp_join_cast_and_crew_id`,
+                        `ccwp_join`.`type` AS `ccwp_join_type`,
+                        `ccwp_join`.`role` AS `ccwp_join_role`,
+                        `ccwp_join`.`custom_order` AS `ccwp_join_custom_order`
+                     FROM %i AS `production_posts`
+                     INNER JOIN %i AS `ccwp_join` ON `production_posts`.`ID` = `ccwp_join`.`production_id`
+                     INNER JOIN %i AS `castcrew_posts` ON `castcrew_posts`.`ID` = `ccwp_join`.`cast_and_crew_id`
+                     WHERE `production_posts`.`ID` = %d AND (`ccwp_join`.`type` = %s OR `ccwp_join`.`type` = %s)
+                     ORDER BY `ccwp_join`.`custom_order` DESC, `castcrew_posts`.`post_title` ASC',
+                    $wpdb->posts,
+                    $pivotTable,
+                    $wpdb->posts,
+                    $this->ID,
+                    'cast',
+                    'crew',
+                ),
+                ARRAY_A,
+            );
+        }
 
-        if (!$rows) {
+        if (!is_array($rows) || $rows === []) {
             return [];
         }
 
@@ -162,10 +209,8 @@ trait HasCastAndCrew
                     : null;
 
                 if (in_array($member['cast_and_crew_id'], $currentIds, true)) {
-                    // if in both $newIds and $currentIds, update
                     $this->updateCastCrew($castcrewId, $type, $role, $order);
                 } else {
-                    // if in $newIds but not in $currentIds, insert
                     $this->insertCastCrew($castcrewId, $type, $role, $order);
                 }
             }
@@ -182,9 +227,7 @@ trait HasCastAndCrew
             }
         }
 
-        // Delete the to be deleted
         if (count($toDeleteIds) > 0) {
-            // if in the current c/c array but not in the to be saved array delete
             foreach ($toDeleteIds as $castcrewId) {
                 $this->deleteCastCrew($castcrewId, $type);
             }
@@ -203,10 +246,10 @@ trait HasCastAndCrew
     {
         $wpdb = ccwp_get_wpdb();
 
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom plugin pivot table insert.
         $wpdb->insert(
             CurtainCallPivot::getTableName(),
             [
-                // Data to be inserted
                 'production_id' => $this->ID,
                 'cast_and_crew_id' => $id,
                 'type' => $type,
@@ -214,7 +257,6 @@ trait HasCastAndCrew
                 'custom_order' => $customOrder,
             ],
             [
-                // Format of data to be inserted
                 '%d',
                 '%d',
                 '%s',
@@ -238,26 +280,23 @@ trait HasCastAndCrew
     {
         $wpdb = ccwp_get_wpdb();
 
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin pivot table update.
         $wpdb->update(
             CurtainCallPivot::getTableName(),
             [
-                // Data to be updated
                 'role' => $role,
                 'custom_order' => $customOrder,
             ],
             [
-                // Where Clauses
                 'production_id' => $this->ID,
                 'cast_and_crew_id' => $id,
                 'type' => $type,
             ],
             [
-                // Format of the data to be inserted
                 '%s',
                 '%d',
             ],
             [
-                // Formatting of where clause data
                 '%d',
                 '%d',
                 '%s',
@@ -277,16 +316,15 @@ trait HasCastAndCrew
     {
         $wpdb = ccwp_get_wpdb();
 
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin pivot table delete.
         $wpdb->delete(
             CurtainCallPivot::getTableName(),
             [
-                // Where Clauses
                 'production_id' => $this->ID,
                 'cast_and_crew_id' => $id,
                 'type' => $type,
             ],
             [
-                // Format of where clauses data
                 '%d',
                 '%d',
                 '%s',

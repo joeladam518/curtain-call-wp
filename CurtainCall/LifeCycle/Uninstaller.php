@@ -9,7 +9,6 @@ use CurtainCall\Exceptions\WordpressDbInstanceNotFoundException;
 use CurtainCall\Models\CastAndCrew;
 use CurtainCall\Models\CurtainCallPivot;
 use CurtainCall\Models\Production;
-use CurtainCall\Support\Query;
 use Override;
 
 class Uninstaller implements LifeCycleHook
@@ -60,11 +59,8 @@ class Uninstaller implements LifeCycleHook
     {
         $wpdb = ccwp_get_wpdb();
 
-        $sql = $wpdb->prepare('DELETE FROM %i WHERE `post_type` = %s;', $wpdb->posts, $postType);
-
-        if (is_string($sql)) {
-            $wpdb->query($sql);
-        }
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Plugin uninstall cleanup.
+        $wpdb->query($wpdb->prepare('DELETE FROM %i WHERE `post_type` = %s', $wpdb->posts, $postType));
     }
 
     /**
@@ -75,12 +71,13 @@ class Uninstaller implements LifeCycleHook
     {
         $wpdb = ccwp_get_wpdb();
 
-        $sql = Query::raw([
-            "DELETE FROM `{$wpdb->postmeta}`",
-            "WHERE (`meta_key` LIKE '_ccwp_cast_crew_%' OR `meta_key` LIKE '_ccwp_production_%');",
-        ]);
-
-        $wpdb->query($sql);
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Plugin uninstall cleanup.
+        $wpdb->query($wpdb->prepare(
+            'DELETE FROM %i WHERE `meta_key` LIKE %s OR `meta_key` LIKE %s',
+            $wpdb->postmeta,
+            '_ccwp_cast_crew_%',
+            '_ccwp_production_%',
+        ));
     }
 
     /**
@@ -92,9 +89,8 @@ class Uninstaller implements LifeCycleHook
     {
         $wpdb = ccwp_get_wpdb();
 
-        $sql = "DROP TABLE IF EXISTS `{$table}`;";
-
-        $wpdb->query($sql);
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- Dropping custom plugin pivot table on uninstall.
+        $wpdb->query($wpdb->prepare('DROP TABLE IF EXISTS %i', $table));
     }
 
     /**
@@ -106,34 +102,23 @@ class Uninstaller implements LifeCycleHook
     {
         $wpdb = ccwp_get_wpdb();
 
-        $termsSql = $wpdb->prepare(
-            Query::raw("
-                DELETE FROM `{$wpdb->terms}`
-                WHERE `term_id` IN (
-                    SELECT *
-                    FROM (
-                        SELECT `{$wpdb->terms}`.`term_id`
-                        FROM `{$wpdb->terms}`
-                        JOIN `{$wpdb->term_taxonomy}` ON `{$wpdb->term_taxonomy}`.`term_id` = `{$wpdb->terms}`.`term_id`
-                        WHERE `{$wpdb->term_taxonomy}`.`taxonomy` = %s
-                    ) as t
-                );
-            "),
-            $taxonomy,
-        );
-
-        if (is_string($termsSql)) {
-            $wpdb->query($termsSql);
-        }
-
-        $taxonomySql = $wpdb->prepare(
-            'DELETE FROM %i WHERE `taxonomy` = %s;',
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Plugin uninstall taxonomy term cleanup.
+        $wpdb->query($wpdb->prepare(
+            'DELETE FROM %i WHERE `term_id` IN (
+                SELECT `term_id` FROM (
+                    SELECT t.`term_id`
+                    FROM %i AS t
+                    INNER JOIN %i AS tt ON tt.`term_id` = t.`term_id`
+                    WHERE tt.`taxonomy` = %s
+                ) AS matched_terms
+            )',
+            $wpdb->terms,
+            $wpdb->terms,
             $wpdb->term_taxonomy,
             $taxonomy,
-        );
+        ));
 
-        if (is_string($taxonomySql)) {
-            $wpdb->query($taxonomySql);
-        }
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Plugin uninstall taxonomy cleanup.
+        $wpdb->query($wpdb->prepare('DELETE FROM %i WHERE `taxonomy` = %s', $wpdb->term_taxonomy, $taxonomy));
     }
 }

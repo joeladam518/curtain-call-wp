@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use CurtainCall\Exceptions\WordpressDbInstanceNotFoundException;
 
-if (!defined('ABSPATH') || !defined('CCWP_PLUGIN_PATH')) {
+if (!defined('ABSPATH')) {
     if (PHP_SAPI === 'cli') {
         return;
     }

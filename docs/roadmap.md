@@ -96,15 +96,23 @@ standards and prepare it for free release on the **WordPress.org Plugin Director
     template override detection in `FrontendController::themeHasTemplate()`, verified on both `curtain-call` and
     Twenty Twenty-Five.
 
-### Phase 6 — WordPress.org Plugin Directory readiness
+### Phase 6 — WordPress.org Plugin Directory readiness *(completed)*
 
-- Add a valid WordPress.org `readme.txt` (Contributors, Tags, Requires at least, Tested up to, Requires PHP,
-  Stable tag, License, Changelog, Screenshots, FAQ).
-- Run and pass the official **WordPress Plugin Check (PCP)** tool with zero errors and zero unresolved warnings.
-- Verify license headers (MIT is GPL-compatible; document clearly for WP.org review), plugin header metadata, and
-  `ABSPATH` guards on every PHP file.
-- Verify `vendor/` production bundling and ensure all third-party libraries and fonts (FontAwesome) include
-  required licenses and comply with WordPress.org guidelines (no external CDN calls, readable source linked for
-  compiled JS/CSS).
-- Prepare WordPress.org directory assets (plugin icon, banners, screenshots) and optional SVN deploy workflow once
-  approved.
+- Added a WordPress.org-compliant `readme.txt` (Short Description, FAQ, Screenshots, Changelog, Upgrade Notice, MIT
+  license, and Source Code & Third-Party Libraries disclosures for Font Awesome Free, Illuminate Collections, and
+  Carbon).
+- Renamed the main entry file to `CurtainCall.php` and updated the plugin display header to `Curtain Call` (clearing
+  the WordPress `WP` trademark warning while keeping directory `CurtainCallWP` and text domain `curtain-call-wp` intact
+  until submission).
+- Ran the official **WordPress Plugin Check (PCP 2.2.0)** and resolved all errors and code warnings:
+  - Replaced `CCWP_TEXT_DOMAIN` constant with literal `'curtain-call-wp'` in all i18n calls and removed the deprecated
+    `load_plugin_textdomain()` call.
+  - Standardized direct-access `ABSPATH` guards across `functions.php` and all `views/**/*.php`.
+  - Refactored all database queries (`RelationsRestController`, `HasCastAndCrew`, `HasProductions`, `Migrator`,
+    `Uninstaller`) to use inline `$wpdb->prepare()` with `%i` identifiers and `get_posts()` where appropriate.
+  - Added `/* translators: */` comments, replaced `rand()` with `wp_rand()`, passed explicit `$in_footer` to
+    `wp_enqueue_script()`, escaped exception messages and metabox nonces (`wp_kses()`), sanitized `$_POST` relation
+    arrays with `map_deep()`, and prefixed frontend template globals with `$ccwp_`.
+- Updated `scripts/exclude-from.txt` (ships `readme.txt` + `composer.json` with production `vendor/`, excludes
+  `README.md` and dev files) and added `docs/wordpress-org-submission.md` covering final slug/username steps and SVN
+  icon/banner/screenshot specs.

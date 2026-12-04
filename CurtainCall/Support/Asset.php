@@ -128,6 +128,7 @@ final class Asset
             ccwp_plugin_url('assets/runtime.js'),
             $runtimeAsset['dependencies'],
             $runtimeAsset['version'],
+            true,
         );
     }
 
@@ -138,6 +139,6 @@ final class Asset
      */
     private static function fallbackVersion(): string
     {
-        return defined('CCWP_DEBUG') && CCWP_DEBUG === true ? (string) rand() : CCWP_PLUGIN_VERSION;
+        return defined('CCWP_DEBUG') && CCWP_DEBUG === true ? (string) wp_rand() : CCWP_PLUGIN_VERSION;
     }
 }

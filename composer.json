@@ -1,6 +1,7 @@
 {
     "name": "joeladam518/curtain-call-wp",
-    "type": "project",
+    "type": "wordpress-plugin",
+    "license": "MIT",
     "description": "CMS plugin for theatres looking to create productions, cast, and crew custom posts.",
     "require": {
         "php": "^8.3",

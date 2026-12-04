@@ -44,6 +44,7 @@ class View
         <div class="wp-site-blocks">
             <?php
             // @mago-ignore lint:no-unescaped-output
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Rendered by WordPress do_blocks() for block theme header template part.
             echo $headerHtml;
             ?>
         <?php
@@ -70,6 +71,7 @@ class View
         ?>
             <?php
             // @mago-ignore lint:no-unescaped-output
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Rendered by WordPress do_blocks() for block theme footer template part.
             echo $footerHtml;
             ?>
         </div>
@@ -119,7 +121,7 @@ class View
     public function compile(): string
     {
         if (!file_exists($this->templatePath())) {
-            throw new ViewNotFoundException($this->templatePath() . ' does not exist.');
+            throw new ViewNotFoundException(esc_html($this->templatePath()) . ' does not exist.');
         }
 
         try {
@@ -163,6 +165,7 @@ class View
     public function render(): void
     {
         // @mago-ignore lint:no-unescaped-output
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Compiled plugin template with escaped output inside.
         echo $this->compile();
     }
 

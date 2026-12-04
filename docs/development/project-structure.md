@@ -1,6 +1,6 @@
 # Project Structure
 
-CurtainCallWP uses the standard WordPress.org plugin root layout: the plugin entry file (`CurtainCallWP.php`),
+CurtainCallWP uses the standard WordPress.org plugin root layout: the plugin entry file (`CurtainCall.php`),
 `composer.json`, `package.json`, PHP source (`CurtainCall/`), templates (`views/`), and compiled assets (`assets/`) all
 live at the repository root. `scripts/build.sh` packages only runtime files using `scripts/exclude-from.txt`.
 
@@ -8,7 +8,7 @@ live at the repository root. `scripts/build.sh` packages only runtime files usin
 
 ```text
 curtain-call-wp/
-├── CurtainCallWP.php   # Main plugin entry file (WP plugin header, constants, boot)
+├── CurtainCall.php     # Main plugin entry file (WP plugin header, constants, boot)
 ├── functions.php       # Global helper functions (ccwp_plugin_path, ccwp_plugin_url, etc.)
 ├── functions-dev.php   # Dev-only helpers (excluded from release ZIP)
 ├── index.php           # Directory-listing guard

@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-if (!defined('ABSPATH') || !defined('CCWP_PLUGIN_PATH')) {
-    die;
+if (!defined('ABSPATH')) {
+    exit;
 }
 
 // show error/update messages
@@ -22,7 +22,7 @@ settings_errors();
         do_settings_sections('ccwp');
 
         // output save settings button
-        submit_button(__('Save Settings', CCWP_TEXT_DOMAIN));
+        submit_button(__('Save Settings', 'curtain-call-wp'));
         ?>
     </form>
 </div>
