@@ -51,7 +51,7 @@ standards and prepare it for free release on the **WordPress.org Plugin Director
 
 - Flattened `plugin/` into the repository root (standard WordPress.org plugin repo layout: `CurtainCallWP.php`,
   `composer.json`, `composer.lock`, `mago.toml`, `CurtainCall/`, `views/`, `assets/`, `vendor/` all at root) with
-  explicit Docker mounts and `.nvmrc` wired across CI and build scripts.
+  masked Docker mounts and `.nvmrc` wired across CI and build scripts.
 - Bumped minimum PHP to **8.3+** across `CurtainCallWP.php`, `composer.json`, `mago.toml`,
   `docker/Dockerfile`, and `.github/workflows/release.yml`, and added `php-stubs/wordpress-stubs` +
   `stubs/wordpress-constants.php` for Mago static analysis.

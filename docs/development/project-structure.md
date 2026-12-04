@@ -31,8 +31,7 @@ curtain-call-wp/
 ├── .agents/            # Canonical AI assistant rules, skills, and Antigravity subagents
 ├── .claude/            # Claude Code symlinks (rules, skills) and Claude-native subagents
 ├── .github/            # Composite GitHub Actions and release workflow
-├── .wordpress/         # Local WordPress core mount (gitignored)
-└── .mariadb/           # Local MariaDB data volume (gitignored)
+└── .wordpress/         # Local WordPress core mount (gitignored)
 ```
 
 ## PHP source (`CurtainCall/` & `views/`)

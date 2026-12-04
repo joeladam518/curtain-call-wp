@@ -21,7 +21,7 @@ Use this workflow to boot, run commands in, or troubleshoot the local Docker Wor
 | Mailpit | `wpsite_mailpit` | SMTP `1025`, UI `http://localhost:8025` |
 
 Mounts in `docker-compose.yml`:
-- Plugin runtime files/folders (`CurtainCallWP.php`, `functions*.php`, `index.php`, `composer.*`, `CurtainCall/`, `views/`, `assets/`, `languages/`, `vendor/`) → `/var/www/html/wp-content/plugins/CurtainCallWP/`
+- `./` → `/var/www/html/wp-content/plugins/CurtainCallWP` (anonymous volumes mask `.wordpress`, `node_modules`, `.git`)
 - `./dev/theme` → `/var/www/html/wp-content/themes/curtain-call`
 - `./dev/mu-plugins` → `/var/www/html/wp-content/mu-plugins`
 
@@ -36,12 +36,15 @@ Mounts in `docker-compose.yml`:
    npm install
    npm run dev
    ```
-4. Create bind-mount directories and start the containers:
+4. Create the WordPress bind-mount directory and start the containers:
    ```bash
-   mkdir -p .wordpress .mariadb
+   mkdir -p .wordpress
    docker compose up -d --build
    ```
-5. Open `http://wpsite.test` to finish the WordPress install, then activate **CurtainCallWP** under **Plugins**.
+5. Open `http://wpsite.test` — first boot automatically runs `docker/wp-setup.sh` (WP-CLI) to install WordPress
+   (`admin` / `password` / `admin@example.com`), activate **CurtainCallWP** and `curtain-call`, create **Home** &
+   **Blog** pages, and wire the **Primary** menu (**Home**, **Blog**, **Productions**, **Talent**). *(You can also run
+   `bash scripts/setup_local.sh` after steps 1–2.)*
 
 ## Common tasks
 
