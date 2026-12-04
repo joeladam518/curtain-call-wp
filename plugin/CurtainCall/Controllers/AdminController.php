@@ -8,6 +8,7 @@ use CurtainCall\Data\CastCrewData;
 use CurtainCall\Data\ProductionData;
 use CurtainCall\Models\CastAndCrew;
 use CurtainCall\Models\Production;
+use CurtainCall\Support\Asset;
 use CurtainCall\Support\Date;
 use CurtainCall\Support\Str;
 use Illuminate\Support\Collection;
@@ -25,9 +26,11 @@ final class AdminController
     {
         $handle = CCWP_PLUGIN_NAME . '_admin_metaboxes';
         $src = ccwp_plugin_url('assets/admin/curtain-call-wp-admin.css');
-        $version = $this->getVersion();
+        $asset = Asset::manifest('admin/curtain-call-wp-admin');
 
-        wp_enqueue_style($handle, $src, [], $version);
+        wp_enqueue_style($handle, $src, [], $asset['version']);
+        wp_style_add_data($handle, 'rtl', 'replace');
+        Asset::enqueueStyleHmr($handle, 'admin/curtain-call-wp-admin');
     }
 
     /**
@@ -61,32 +64,14 @@ final class AdminController
             return;
         }
 
-        $version = $this->getVersion();
         $sidebarHandle = CCWP_PLUGIN_NAME . '_editor_sidebar';
         $sidebarSrc = ccwp_plugin_url('assets/admin/curtain-call-wp-sidebar.js');
+        $asset = Asset::manifest('admin/curtain-call-wp-sidebar');
         wp_enqueue_script(
             $sidebarHandle,
             $sidebarSrc,
-            [
-                'react',
-                'react-dom',
-                'wp-api-fetch',
-                'wp-blocks',
-                'wp-components',
-                'wp-core-data',
-                'wp-data',
-                'wp-data-controls',
-                'wp-dom-ready',
-                'wp-edit-post',
-                'wp-editor',
-                'wp-element',
-                'wp-hooks',
-                'wp-i18n',
-                'wp-plugins',
-                'wp-primitives',
-                'wp-rich-text',
-            ],
-            $version,
+            Asset::scriptDependencies($asset['dependencies']),
+            $asset['version'],
         );
         wp_set_script_translations($sidebarHandle, CCWP_TEXT_DOMAIN);
 
@@ -142,32 +127,14 @@ final class AdminController
         /** @var WP_Post|null $post */
         $post = get_post();
 
-        $version = $this->getVersion();
         $castcrewMetaboxesHandle = CCWP_PLUGIN_NAME . '_admin_castcrew_metaboxes';
         $castcrewMetaboxesSrc = ccwp_plugin_url('assets/admin/curtain-call-wp-castcrew-metaboxes.js');
+        $asset = Asset::manifest('admin/curtain-call-wp-castcrew-metaboxes');
         wp_enqueue_script(
             $castcrewMetaboxesHandle,
             $castcrewMetaboxesSrc,
-            [
-                'react',
-                'react-dom',
-                'wp-api-fetch',
-                'wp-blocks',
-                'wp-components',
-                'wp-core-data',
-                'wp-data',
-                'wp-data-controls',
-                'wp-dom-ready',
-                'wp-edit-post',
-                'wp-editor',
-                'wp-element',
-                'wp-hooks',
-                'wp-i18n',
-                'wp-plugins',
-                'wp-primitives',
-                'wp-rich-text',
-            ],
-            $version,
+            Asset::scriptDependencies($asset['dependencies']),
+            $asset['version'],
         );
         wp_set_script_translations($castcrewMetaboxesHandle, CCWP_TEXT_DOMAIN);
 
@@ -242,32 +209,14 @@ final class AdminController
     {
         /** @var WP_Post|null $post */
         $post = get_post();
-        $version = $this->getVersion();
         $productionMetaboxesHandle = CCWP_PLUGIN_NAME . '_admin_production_metaboxes';
         $productionMetaboxesSrc = ccwp_plugin_url('assets/admin/curtain-call-wp-production-metaboxes.js');
+        $asset = Asset::manifest('admin/curtain-call-wp-production-metaboxes');
         wp_enqueue_script(
             $productionMetaboxesHandle,
             $productionMetaboxesSrc,
-            [
-                'react',
-                'react-dom',
-                'wp-api-fetch',
-                'wp-blocks',
-                'wp-components',
-                'wp-core-data',
-                'wp-data',
-                'wp-data-controls',
-                'wp-dom-ready',
-                'wp-edit-post',
-                'wp-editor',
-                'wp-element',
-                'wp-hooks',
-                'wp-i18n',
-                'wp-plugins',
-                'wp-primitives',
-                'wp-rich-text',
-            ],
-            $version,
+            Asset::scriptDependencies($asset['dependencies']),
+            $asset['version'],
         );
         wp_set_script_translations($productionMetaboxesHandle, CCWP_TEXT_DOMAIN);
 
@@ -409,15 +358,5 @@ final class AdminController
         }
 
         return null;
-    }
-
-    /**
-     * Get the version to use for enqueued assets. Debug mode will use a random version to force reloads.
-     *
-     * @return string
-     */
-    private function getVersion(): string
-    {
-        return defined('CCWP_DEBUG') && CCWP_DEBUG === true ? (string) rand() : CCWP_PLUGIN_VERSION;
     }
 }

@@ -38,13 +38,14 @@ standards and prepare it for free release on the **WordPress.org Plugin Director
   Node 26 via `--flag unstable_native_nodejs_ts_config`), paired with `@eslint-react/eslint-plugin` and
   `eslint-plugin-react-hooks`. Added `npm run lint:fix` and `npm run checkcode`.
 
-### Phase 3 — Migrate Rollup → `@wordpress/scripts` (Webpack)
+### Phase 3 — Migrate Rollup → `@wordpress/scripts` (Webpack) *(completed)*
 
-- Replace Rollup and its Babel/PostCSS/Terser plugins with `@wordpress/scripts` + `webpack.config.ts`.
-- Use built-in `@wordpress/dependency-extraction-webpack-plugin` to generate `.asset.php` files for each bundle.
-- Update `AdminController` to load dependencies and versions from `.asset.php` instead of hardcoded 18-handle arrays.
-- Preserve PostCSS (`postcss-import`, `postcss-nesting`, `postcss-custom-media`, `autoprefixer`) and FontAwesome font
-  copying.
+- Replaced Rollup and its Babel/PostCSS/Terser plugins with `@wordpress/scripts` + `webpack.config.ts`, executed
+  natively on Node 26 via `scripts/webpack.ts` (zero `ts-node` dependencies, zero `.js` config files remaining).
+- Enabled built-in `@wordpress/dependency-extraction-webpack-plugin`, `RtlCssPlugin`, and `webpack-remove-empty-scripts`
+  to emit `.asset.php` manifests, `-rtl.css` stylesheets, and hashed FontAwesome `.woff2` fonts.
+- Added `CurtainCall\Support\Asset` and updated `AdminController` and `FrontendController` to load script/style
+  dependencies and content-hash versions from `.asset.php` (eliminating hardcoded 18-handle dependency arrays).
 
 ### Phase 4 — PHP 8.3+ & WordPress best practices
 
@@ -70,6 +71,9 @@ standards and prepare it for free release on the **WordPress.org Plugin Director
 
 ### Phase 5 — Theme-agnostic frontend & expanded Options page
 
+- **Pre-change visual baseline (gitignored in `docs/local/`):** Before changing frontend CSS, inspect existing live
+  theatre deployments with Chrome DevTools and write a local migration guide under `docs/local/` (gitignored) with the
+  exact Settings page color values and Custom CSS snippet so live sites keep their exact current look after upgrading.
 - Expand `Settings → Curtain Call WP` (`SettingsController`):
   - Full set of brand color controls (link highlight, button background/text, headings, borders/accents) with defaults
     synced to `variables.css`.
