@@ -22,7 +22,7 @@ type WebpackConfiguration = Configuration & {
 };
 
 const rootDir = import.meta.dirname;
-const outDir = path.resolve(rootDir, 'plugin/assets');
+const outDir = path.resolve(rootDir, 'assets');
 const isProduction = process.env.NODE_ENV === 'production';
 const isHot = process.argv.includes('--hot') && !isProduction;
 const devServerPort = Number(process.env.WP_HMR_PORT ?? 8887);

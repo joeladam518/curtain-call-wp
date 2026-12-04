@@ -9,7 +9,21 @@ REPO_DIR="$(dirname "$SCRIPTS_DIR")"
 # Start logic
 cd "$REPO_DIR" || exit 1
 
-# source the env file for the docker compose
+# Use the Node version pinned in .nvmrc when nvm is available locally
+if [ -f "${REPO_DIR}/.nvmrc" ]; then
+    NVM_DIR="${NVM_DIR:-${HOME}/.nvm}"
+    if [ -s "${NVM_DIR}/nvm.sh" ]; then
+        # shellcheck source=/dev/null
+        source "${NVM_DIR}/nvm.sh" --no-use
+        nvm use
+    elif [ -s "/opt/homebrew/opt/nvm/nvm.sh" ]; then
+        # shellcheck source=/dev/null
+        source "/opt/homebrew/opt/nvm/nvm.sh" --no-use
+        nvm use
+    fi
+fi
+
+# source the env file for docker compose
 source "./.env"
 
 # install dependencies
@@ -26,4 +40,4 @@ npm run dev
 mkdir -p .wordpress .mariadb
 
 # build the container
-docker-compose up -d --build
+docker compose up -d --build

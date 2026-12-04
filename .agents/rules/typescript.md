@@ -31,4 +31,4 @@ paths:
 
 - Use `@wordpress/*` packages (`@wordpress/element`, `@wordpress/components`, `@wordpress/data`, `@wordpress/api-fetch`, `@wordpress/i18n`, `@wordpress/plugins`, `@wordpress/editor`) so WordPress externalizes them cleanly instead of bundling duplicate copies of React.
 - Wrap user-visible strings with `__('...', 'curtain-call-wp')` from `@wordpress/i18n`.
-- Never edit compiled files under `plugin/assets/` directly — edit source files under `resources/` and rebuild (`npm run dev` or `npm run build`).
+- Never edit compiled files under `assets/` directly — edit source files under `resources/` and rebuild (`npm run dev` or `npm run build`).

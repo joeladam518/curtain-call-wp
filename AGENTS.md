@@ -15,10 +15,10 @@ link them together so visitors can see who worked on which show.
 
 ## Commands
 
-Run frontend commands from the repo root, and Composer/Mago commands from `plugin/` (or via `./scripts/mago.sh`).
+Run all frontend (`npm`) and PHP (`composer` / Mago) commands from the repo root.
 
 ```bash
-# Frontend (repo root, Node 26+)
+# Frontend (Node 26+ via .nvmrc)
 npm run dev                  # one-shot dev build with sourcemaps (@wordpress/scripts Webpack)
 npm run start                # watch mode dev build
 npm run hot                  # HMR dev server (React Fast Refresh + CSS HMR on localhost:8887)
@@ -27,8 +27,7 @@ npm run typecheck            # tsc on tsconfig.node.json + tsconfig.web.json
 npm run lint                 # ESLint 10 (eslint.config.ts, lint:fix auto-fixes)
 npm run checkcode            # lint + typecheck
 
-# PHP (from plugin/)
-cd plugin
+# PHP (Mago, PHP 8.3+)
 composer format              # Mago auto-format (PSR-12, 4 spaces)
 composer lint                # Mago lint (lint:fix auto-fixes)
 composer analyze             # Mago static analysis (analyze:fix auto-fixes)
@@ -44,8 +43,8 @@ bash scripts/build.sh        # builds curtaincallwp.zip (optional version arg: s
 
 - Never run `git commit`, `git push`, or `git tag`. Stop after making and verifying changes — Joel commits.
 - Don't run `git stash`, `git checkout .`, or `git clean`. Revert only files you changed, by path.
-- Don't hand-format PHP; run Mago (`cd plugin && composer format`).
-- Never edit compiled files under `plugin/assets/` directly — edit `resources/` and rebuild.
+- Don't hand-format PHP; run Mago (`composer format`).
+- Never edit compiled files under `assets/` directly — edit `resources/` and rebuild.
 - Always keep the plugin directory slug `CurtainCallWP`, text domain `curtain-call-wp` (`CCWP_TEXT_DOMAIN`), and
   leading-underscore meta prefixes (`_ccwp_production_`, `_ccwp_cast_crew_`).
 - When adding a plugin option in `SettingsController`, also update `Deactivator::run()` and `Uninstaller::run()`.
@@ -56,11 +55,11 @@ bash scripts/build.sh        # builds curtaincallwp.zip (optional version arg: s
 
 | Area | Location | Notes |
 |---|---|---|
-| Plugin entry | `plugin/CurtainCallWP.php` | Constants (`CCWP_PLUGIN_VERSION`, `CCWP_TEXT_DOMAIN`, `CCWP_DEBUG`), lifecycle & boot |
-| PHP source | `plugin/CurtainCall/` | PSR-4 namespace `CurtainCall\`: `Controllers/`, `Models/`, `Data/`, `LifeCycle/`, `Support/`, `Exceptions/` |
-| PHP templates | `plugin/views/` | `admin/` (metabox mounts, settings fields) and `frontend/` (single & archive views) |
+| Plugin entry | `CurtainCallWP.php` | Constants (`CCWP_PLUGIN_VERSION`, `CCWP_TEXT_DOMAIN`, `CCWP_DEBUG`), lifecycle & boot |
+| PHP source | `CurtainCall/` | PSR-4 namespace `CurtainCall\`: `Controllers/`, `Models/`, `Data/`, `LifeCycle/`, `Support/`, `Exceptions/` |
+| PHP templates | `views/` | `admin/` (metabox mounts, settings fields) and `frontend/` (single & archive views) |
 | Frontend source | `resources/js/`, `resources/styles/` | TypeScript/React (`@wordpress/*`), PostCSS (`--ccwp-*` variables) |
-| Compiled assets | `plugin/assets/` | Generated output (`admin/`, `frontend/`, `fonts/`) — do not edit directly |
+| Compiled assets | `assets/` | Generated output (`admin/`, `frontend/`, `fonts/`) — do not edit directly |
 | Local WP dev | `docker/`, `dev/`, `docker-compose.yml` | `wpsite.test`, MariaDB, phpMyAdmin, Mailpit, Xdebug, dev theme & mu-plugins |
 | Scripts | `scripts/` | Build ZIP (`build.sh`), Mago wrapper (`mago.sh`), container exec (`plugin.sh`), cleanup scripts |
 

@@ -1,11 +1,11 @@
 ---
 trigger: glob
 description: "Gutenberg (block editor) and Classic Editor dual-compatibility rules for post meta, metaboxes, sidebar panels, and relationships."
-globs: "**/plugin/CurtainCall/Controllers/Admin*.php, **/plugin/CurtainCall/Controllers/InitController.php, **/plugin/CurtainCall/Controllers/RelationsRestController.php, **/resources/js/admin/**/*.tsx, **/resources/js/components/**/*.tsx, **/resources/js/stores/**/*.ts"
+globs: "**/CurtainCall/Controllers/Admin*.php, **/CurtainCall/Controllers/InitController.php, **/CurtainCall/Controllers/RelationsRestController.php, **/resources/js/admin/**/*.tsx, **/resources/js/components/**/*.tsx, **/resources/js/stores/**/*.ts"
 paths:
-  - "plugin/CurtainCall/Controllers/Admin*.php"
-  - "plugin/CurtainCall/Controllers/InitController.php"
-  - "plugin/CurtainCall/Controllers/RelationsRestController.php"
+  - "CurtainCall/Controllers/Admin*.php"
+  - "CurtainCall/Controllers/InitController.php"
+  - "CurtainCall/Controllers/RelationsRestController.php"
   - "resources/js/admin/**/*.tsx"
   - "resources/js/components/**/*.tsx"
   - "resources/js/stores/**/*.ts"

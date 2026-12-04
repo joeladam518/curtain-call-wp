@@ -19,7 +19,7 @@ together so visitors can browse who appeared in or worked on every show.
 ## Requirements
 
 - **WordPress:** 6.9+
-- **PHP:** 8.1+ *(targeting PHP 8.3+ to match WordPress's official recommendation — see [Roadmap](docs/roadmap.md))*
+- **PHP:** 8.3+ *(matches WordPress's official PHP recommendation)*
 
 ## Installation
 
@@ -38,7 +38,7 @@ together so visitors can browse who appeared in or worked on every show.
   Call WP**.
 - **CSS variables:** Override `--ccwp-*` tokens (colors, spacing, breakpoints) in **Appearance → Customize → Additional
   CSS** or a child theme.
-- **Theme templates:** Copy any template from `plugin/views/frontend/` (`single-ccwp_production.php`,
+- **Theme templates:** Copy any template from `views/frontend/` (`single-ccwp_production.php`,
   `archive-ccwp_production.php`, `single-ccwp_cast_and_crew.php`, `archive-ccwp_cast_and_crew.php`) into your theme to
   override the layout.
 
@@ -52,7 +52,8 @@ See [docs/customization.md](docs/customization.md) for the full list of CSS toke
 2. Add `127.0.0.1 wpsite.test` to `/etc/hosts`.
 3. Install dependencies and build dev assets:
    ```bash
-   cd plugin && composer install && cd ..
+   nvm use
+   composer install
    npm install
    npm run dev
    ```
@@ -77,8 +78,7 @@ npm run typecheck            # TypeScript checks (node + web)
 npm run lint                 # ESLint 10 (lint:fix auto-fixes)
 npm run checkcode            # Lint + typecheck
 
-# PHP (from plugin/)
-cd plugin
+# PHP
 composer format              # Mago PSR-12 formatter (4 spaces)
 composer lint                # Mago linter
 composer analyze             # Mago static analyzer

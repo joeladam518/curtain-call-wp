@@ -1,10 +1,10 @@
 ---
 trigger: glob
 description: "Theme-agnostic frontend CSS, --ccwp-* CSS custom properties, PostCSS imports, and admin vs frontend stylesheet separation."
-globs: "**/resources/styles/**/*.css, **/plugin/views/**/*.php"
+globs: "**/resources/styles/**/*.css, **/views/**/*.php"
 paths:
   - "resources/styles/**/*.css"
-  - "plugin/views/**/*.php"
+  - "views/**/*.php"
 ---
 
 # Styling & theming rules
@@ -27,5 +27,5 @@ paths:
 - **Frontend**: `resources/styles/frontend/` — entry is `resources/styles/frontend/plugin.css`.
 - **Admin**: `resources/styles/admin/` — entry is `resources/styles/admin/plugin.css`.
 - **Imports**: when you add a new CSS file, import it in the matching `plugin.css` entry file. Missing imports fail silently and produce unstyled markup.
-- Never edit compiled CSS under `plugin/assets/`. Rebuild with `npm run dev` or `npm run build`.
+- Never edit compiled CSS under `assets/`. Rebuild with `npm run dev` or `npm run build`.
 - Indentation is **4 spaces** (never tabs).

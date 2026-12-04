@@ -7,7 +7,7 @@ import config from '../webpack.config.ts';
 
 const isHot = process.argv.includes('--hot');
 const isWatch = process.argv.includes('--watch');
-const outDir = config.output?.path ?? path.resolve(import.meta.dirname, '../plugin/assets');
+const outDir = config.output?.path ?? path.resolve(import.meta.dirname, '../assets');
 const hotMarkerPath = path.join(outDir, '.hot');
 
 const removeHotMarker = (): void => {

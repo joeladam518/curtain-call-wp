@@ -30,12 +30,12 @@ Read the changed files so the matching `.agents/rules/` load, and read `AGENTS.m
 - **A new CSS file**: must be imported in `resources/styles/frontend/plugin.css` or `resources/styles/admin/plugin.css`.
 - **Frontend CSS**: theme-agnostic scoping (`.ccwp-*`), CSS custom properties (`--ccwp-*`) instead of hardcoded brand
   colors, no `!important`.
-- **Compiled assets**: never hand-edit files under `plugin/assets/`; changes belong in `resources/`.
+- **Compiled assets**: never hand-edit files under `assets/`; changes belong in `resources/`.
 - **Dual-editor safety**: Gutenberg-only code must stay on `enqueue_block_editor_assets`; Classic Editor metaboxes and
   saves must continue to work.
 - **WordPress security & hygiene**: escaped output, sanitized input, verified nonces and capabilities, prepared SQL,
   `CCWP_TEXT_DOMAIN` on i18n strings, `ABSPATH` guard on view templates, no `flush_rewrite_rules()` on `init`.
-- **Version bumps**: `plugin/CurtainCallWP.php` (header + `CCWP_PLUGIN_VERSION`) and `package.json`.
+- **Version bumps**: `CurtainCallWP.php` (header + `CCWP_PLUGIN_VERSION`) and `package.json`.
 - **AI config edits**: `.agents/` and `.claude/` kept compatible per `.agents/skills/update-agent-config/SKILL.md`.
 
 ## Severity

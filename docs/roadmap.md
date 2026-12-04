@@ -47,27 +47,30 @@ standards and prepare it for free release on the **WordPress.org Plugin Director
 - Added `CurtainCall\Support\Asset` and updated `AdminController` and `FrontendController` to load script/style
   dependencies and content-hash versions from `.asset.php` (eliminating hardcoded 18-handle dependency arrays).
 
-### Phase 4 — PHP 8.3+ & WordPress best practices
+### Phase 4 — PHP 8.3+ & WordPress best practices *(completed)*
 
-- Bump minimum PHP to **8.3+** across `plugin/CurtainCallWP.php`, `plugin/composer.json`, `plugin/mago.toml`,
-  `docker/Dockerfile`, and `.github/workflows/release.yml`.
-- Add a versioned **DB `Migrator`** (`CurtainCall\LifeCycle\Migrator`) checked on `plugins_loaded` via `ccwp_db_version`
-  (with transient lock + idempotent steps + clean `dbDelta()` DDL) so future updates to `ccwp_castandcrew_production`
-  run safely on plugin upgrades as well as fresh installs.
-- Fix known bugs and WordPress anti-patterns:
-  - Remove `flush_rewrite_rules()` calls inside `InitController` (should only run on activation/deactivation).
-  - Fix `CurtainCall::registerLocales()` passing `CCWP_PLUGIN_NAME` instead of `CCWP_TEXT_DOMAIN` (`curtain-call-wp`).
-  - Fix `RelationsRestController::getProductions()` arg mismatch (`cast_crew_id` in schema vs `cast_and_crew_id` read in
-    handler).
-  - Fix `CCWP_DEBUG` being hardcoded `true` in `plugin/CurtainCallWP.php` (respect `WP_DEBUG` or default `false`).
-  - Parameterize/prepare all remaining raw SQL in `RelationsRestController` and `Uninstaller`.
-  - Add `wp_unslash()` + strict sanitization on all `$_POST` / `$_GET` reads.
-  - Fix `scripts/setup_local.sh`, `scripts/clearcache.sh`, and `scripts/update.sh` running `composer` in repo root
-    instead of `plugin/`.
-  - Check `Production::getPosts()` and `CastAndCrew::getPosts()` including `'post'` alongside the custom post type.
-  - Check `single-ccwp_production.php` referencing undefined `$gallery` variable and hardcoded `/productions` /
-    `/cast-and-crew` breadcrumb URLs (use `home_url()` and `get_post_type_archive_link()`).
-- Verify both Gutenberg and Classic Editor flows end-to-end.
+- Flattened `plugin/` into the repository root (standard WordPress.org plugin repo layout: `CurtainCallWP.php`,
+  `composer.json`, `composer.lock`, `mago.toml`, `CurtainCall/`, `views/`, `assets/`, `vendor/` all at root) with
+  explicit Docker mounts and `.nvmrc` wired across CI and build scripts.
+- Bumped minimum PHP to **8.3+** across `CurtainCallWP.php`, `composer.json`, `mago.toml`,
+  `docker/Dockerfile`, and `.github/workflows/release.yml`, and added `php-stubs/wordpress-stubs` +
+  `stubs/wordpress-constants.php` for Mago static analysis.
+- Built `CurtainCall\LifeCycle\Migrator` (checked on `plugins_loaded` via `ccwp_db_version` with a transient lock,
+  clean `dbDelta()` DDL, and `hasColumn()` / `hasIndex()` idempotency helpers) and wired `Activator::run()` to it.
+- Fixed WordPress best practices & bugs:
+  - Removed per-request `flush_rewrite_rules()` calls from `InitController` (now flushed on activation/deactivation
+    only, with CPTs/taxonomy registered in `Activator::run()` before flushing).
+  - Fixed `CurtainCall::registerLocales()` to use `CCWP_TEXT_DOMAIN` on the `init` hook.
+  - Fixed `RelationsRestController::getProductions()` arg schema (`cast_and_crew_id`) and parameterized `IN (...)`
+    queries with `$wpdb->prepare()`.
+  - Changed `CCWP_DEBUG` to respect `WP_DEBUG` instead of being hardcoded `true`.
+  - Parameterized SQL in `Uninstaller` with `$wpdb->prepare()` (`%i` / `%s`) and allowed CLI autoloading in
+    `functions.php` / `functions-dev.php` so `vendor/bin/mago` executes cleanly.
+  - Added `wp_unslash()` + strict sanitization on `$_POST` / `$_GET` reads in metabox and admin controllers.
+  - Fixed `Production::getPosts()` and `CastAndCrew::getPosts()` to query only their own CPT.
+  - Fixed `single-ccwp_production.php` (`$gallery`, `home_url()`/`get_post_type_archive_link()`, escaping,
+    `rel="noopener noreferrer"`), `single-ccwp_cast_and_crew.php`, `archive-ccwp_cast_and_crew.php`, and helper scripts
+    (`setup_local.sh`, `clearcache.sh`, `update.sh`).
 
 ### Phase 5 — Theme-agnostic frontend & expanded Options page
 
@@ -83,12 +86,12 @@ standards and prepare it for free release on the **WordPress.org Plugin Director
 
 ### Phase 6 — WordPress.org Plugin Directory readiness
 
-- Add a valid WordPress.org `plugin/readme.txt` (Contributors, Tags, Requires at least, Tested up to, Requires PHP,
+- Add a valid WordPress.org `readme.txt` (Contributors, Tags, Requires at least, Tested up to, Requires PHP,
   Stable tag, License, Changelog, Screenshots, FAQ).
 - Run and pass the official **WordPress Plugin Check (PCP)** tool with zero errors and zero unresolved warnings.
 - Verify license headers (MIT is GPL-compatible; document clearly for WP.org review), plugin header metadata, and
   `ABSPATH` guards on every PHP file.
-- Verify `plugin/vendor/` production bundling and ensure all third-party libraries and fonts (FontAwesome) include
+- Verify `vendor/` production bundling and ensure all third-party libraries and fonts (FontAwesome) include
   required licenses and comply with WordPress.org guidelines (no external CDN calls, readable source linked for
   compiled JS/CSS).
 - Prepare WordPress.org directory assets (plugin icon, banners, screenshots) and optional SVN deploy workflow once
