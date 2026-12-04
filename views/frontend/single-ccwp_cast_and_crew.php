@@ -3,13 +3,15 @@
 declare(strict_types=1);
 
 use CurtainCall\Models\CastAndCrew;
+use CurtainCall\Models\Production;
 use CurtainCall\Support\Str;
+use CurtainCall\Support\View;
 
 if (!defined('ABSPATH') || !defined('CCWP_PLUGIN_PATH')) {
     die;
 }
 
-get_header('single');
+View::renderHeader('single');
 ?>
 
 <?php while (have_posts()): ?>
@@ -20,7 +22,7 @@ get_header('single');
     $castcrew = CastAndCrew::make($post);
     $fullName = $castcrew->getFullName();
     $birthplace = $castcrew->getBirthPlace();
-    $castCrewUrl = get_post_type_archive_link(CastAndCrew::POST_TYPE) ?: home_url('/cast-and-crew');
+    $castCrewUrl = get_post_type_archive_link(CastAndCrew::POST_TYPE) ?: home_url('/' . CastAndCrew::getRewriteSlug());
     ?>
     <div class="ccwp-main">
         <div class="ccwp-main-content-container">
@@ -30,7 +32,7 @@ get_header('single');
                 </a>
                 <span class="ccwp-breadcrumb-spacer">/</span>
                 <a class="ccwp-breadcrumb" href="<?php echo esc_url($castCrewUrl); ?>">
-                    <?php esc_html_e('Cast &amp; Crew', CCWP_TEXT_DOMAIN); ?>
+                    <?php echo esc_html(CastAndCrew::getArchiveHeading()); ?>
                 </a>
                 <span class="ccwp-breadcrumb-spacer">/</span>
                 <span class="ccwp-breadcrumb">
@@ -121,7 +123,7 @@ get_header('single');
                 <?php if (!empty($productions)): ?>
                     <section class="ccwp-section ccwp-directory-section">
                         <div class="ccwp-directory-list castcrew-production-list">
-                            <h2><?php esc_html_e('Productions', CCWP_TEXT_DOMAIN); ?></h2>
+                            <h2><?php echo esc_html(Production::getArchiveHeading()); ?></h2>
 
                             <div class="ccwp-container">
                                 <?php foreach ($productions as $production): ?>
@@ -169,4 +171,4 @@ get_header('single');
 <?php endwhile; ?>
 
 <?php
-get_footer('single');
+View::renderFooter('single');

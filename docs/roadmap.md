@@ -72,17 +72,29 @@ standards and prepare it for free release on the **WordPress.org Plugin Director
     `rel="noopener noreferrer"`), `single-ccwp_cast_and_crew.php`, `archive-ccwp_cast_and_crew.php`, and helper scripts
     (`setup_local.sh`, `clearcache.sh`, `update.sh`).
 
-### Phase 5 — Theme-agnostic frontend & expanded Options page
+### Phase 5 — Theme-agnostic frontend & expanded Options page *(completed)*
 
-- **Pre-change visual baseline (gitignored in `docs/local/`):** Before changing frontend CSS, inspect existing live
-  theatre deployments with Chrome DevTools and write a local migration guide under `docs/local/` (gitignored) with the
-  exact Settings page color values and Custom CSS snippet so live sites keep their exact current look after upgrading.
-- Expand `Settings → Curtain Call WP` (`SettingsController`):
-  - Full set of brand color controls (link highlight, button background/text, headings, borders/accents) with defaults
-    synced to `variables.css`.
-  - **Custom CSS** setting (safely sanitized, rendered via `wp_add_inline_style()` after plugin styles).
-- Audit frontend templates and stylesheets against both modern **block themes** (e.g., Twenty Twenty-Five) and classic
-  themes so layouts inherit typography/containers gracefully and stay easy to override.
+- **Pre-change visual baseline (gitignored in `docs/local/`):** Inspected live theatre deployment and captured exact
+  Settings values and Custom CSS in `docs/local/` (gitignored) for lossless upgrading.
+- **Top-level Settings page & expanded options (`SettingsController`):**
+  - Moved the settings screen from **Settings → Curtain Call WP** to its own top-level **Curtain Call WP** admin menu
+    (`admin.php?page=ccwp-settings`, `dashicons-tickets-alt`) with a quick **Settings** link on the Plugins list.
+  - Added customizable CPT page headings and URL slugs (`ccwp_heading_productions`, `ccwp_slug_productions`,
+    `ccwp_heading_cast_and_crew`, `ccwp_slug_cast_and_crew`) with collision validation and automatic deferred rewrite
+    rule flushing on save.
+  - Added semantic brand color pickers (headings/names, text, muted text, borders/dividers, section banner background
+    and text) alongside existing link/button colors, wired cleanly into `Deactivator` and `Uninstaller`.
+  - Added a syntax-highlighted **Custom CSS** editor (`ccwp_custom_css`, powered by WordPress's built-in CodeMirror),
+    safely sanitized and appended after plugin styles and `:root` tokens via `wp_add_inline_style()`.
+- **Theme-agnostic frontend & block theme compatibility:**
+  - Scoped all resets (`box-sizing`, heading pseudo-elements, responsive images) inside `.ccwp-main` so they never leak
+    into the host theme's header or footer.
+  - Replaced hardcoded black/grey colors with theme-inheriting CSS custom properties (`inherit` and
+    `color-mix(in srgb, currentColor ...)`) and block-theme-aware container widths
+    (`var(--wp--style--global--wide-size, 1240px)`), while preserving backward-compatible token aliases.
+  - Added classic + block theme header/footer rendering (`View::renderHeader()` / `View::renderFooter()`) and block
+    template override detection in `FrontendController::themeHasTemplate()`, verified on both `curtain-call` and
+    Twenty Twenty-Five.
 
 ### Phase 6 — WordPress.org Plugin Directory readiness
 

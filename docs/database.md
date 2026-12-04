@@ -91,9 +91,21 @@ All post meta uses leading-underscore keys (hidden from WordPress's raw Custom F
 |---|---|---|
 | `ccwp_db_version` | Schema version stored on activation | `Activator` / `Uninstaller` |
 | `ccwp_default_ticket_url` | Fallback "Get Tickets" URL when a production has none | `SettingsController` / `Deactivator` / `Uninstaller` |
+| `ccwp_heading_productions` | Custom page heading, `<title>`, and breadcrumb label for Productions (default `Productions`) | `SettingsController` / `Deactivator` / `Uninstaller` |
+| `ccwp_slug_productions` | Custom URL rewrite slug for Productions (default `productions`) | `SettingsController` / `Deactivator` / `Uninstaller` |
+| `ccwp_heading_cast_and_crew` | Custom page heading, `<title>`, and breadcrumb label for Cast & Crew (default `Cast and Crew`) | `SettingsController` / `Deactivator` / `Uninstaller` |
+| `ccwp_slug_cast_and_crew` | Custom URL rewrite slug for Cast & Crew (default `cast-and-crew`) | `SettingsController` / `Deactivator` / `Uninstaller` |
+| `ccwp_flush_rewrite_rules` | One-shot internal flag to flush permalinks on next `init` after slug changes | `SettingsController` / `Uninstaller` |
 | `ccwp_color_link_highlight` | Hex override for `--ccwp-link-highlight` | `SettingsController` / `Deactivator` / `Uninstaller` |
 | `ccwp_color_button_background` | Hex override for `--ccwp-button-background-color` | `SettingsController` / `Deactivator` / `Uninstaller` |
 | `ccwp_color_button_text` | Hex override for `--ccwp-button-text-color` | `SettingsController` / `Deactivator` / `Uninstaller` |
+| `ccwp_color_heading` | Hex override for `--ccwp-heading-color` | `SettingsController` / `Deactivator` / `Uninstaller` |
+| `ccwp_color_text` | Hex override for `--ccwp-text-color` | `SettingsController` / `Deactivator` / `Uninstaller` |
+| `ccwp_color_text_muted` | Hex override for `--ccwp-text-muted` | `SettingsController` / `Deactivator` / `Uninstaller` |
+| `ccwp_color_border` | Hex override for `--ccwp-border-color` | `SettingsController` / `Deactivator` / `Uninstaller` |
+| `ccwp_color_surface` | Hex override for `--ccwp-surface-color` | `SettingsController` / `Deactivator` / `Uninstaller` |
+| `ccwp_color_surface_text` | Hex override for `--ccwp-surface-text-color` | `SettingsController` / `Deactivator` / `Uninstaller` |
+| `ccwp_custom_css` | Sanitized custom CSS output after frontend styles | `SettingsController` / `Deactivator` / `Uninstaller` |
 
 ## Plugin lifecycle & migrations
 

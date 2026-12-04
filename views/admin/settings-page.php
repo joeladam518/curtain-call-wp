@@ -7,7 +7,7 @@ if (!defined('ABSPATH') || !defined('CCWP_PLUGIN_PATH')) {
 }
 
 // show error/update messages
-settings_errors('ccwp_messages');
+settings_errors();
 ?>
 
 <div class="wrap ccwp-settings-page">
@@ -22,7 +22,7 @@ settings_errors('ccwp_messages');
         do_settings_sections('ccwp');
 
         // output save settings button
-        submit_button('Save');
+        submit_button(__('Save Settings', CCWP_TEXT_DOMAIN));
         ?>
     </form>
 </div>

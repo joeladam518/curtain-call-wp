@@ -28,8 +28,8 @@ All WordPress actions and filters are wired centrally inside `CurtainCall/Curtai
 | `AdminController` | Enqueues admin CSS, Classic/Gutenberg JS bundles, localizes `CCWP_DATA`/`CCWP_SETTINGS`, auto-generates post titles on save |
 | `AdminProductionMetaboxController` | Registers & saves Production Details metabox and (Classic Editor only) Cast & Crew assignment metabox |
 | `AdminCastCrewMetaboxController` | Registers & saves Cast & Crew Details metabox and (Classic Editor only) Productions assignment metabox |
-| `SettingsController` | Registers `Settings → Curtain Call WP` page, WordPress Settings API sections/fields, and color picker assets |
-| `FrontendController` | Enqueues frontend CSS + FontAwesome + inline brand color CSS vars; loads fallback single/archive templates when the theme doesn't override them |
+| `SettingsController` | Registers top-level `Curtain Call WP` admin menu (`admin.php?page=ccwp-settings`), Plugins action link, Settings API sections/fields (links, brand colors, CodeMirror Custom CSS), and picker/editor assets |
+| `FrontendController` | Enqueues frontend CSS + FontAwesome + inline brand color CSS vars + sanitized Custom CSS; loads fallback single/archive templates when classic or block themes don't override them |
 | `RelationsRestController` | Exposes `ccwp/v1` REST endpoints for reading, attaching (upsert), and detaching Production ↔ Cast & Crew links |
 
 ## Models, traits & DTOs

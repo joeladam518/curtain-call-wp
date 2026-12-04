@@ -1,14 +1,14 @@
 ---
 name: add-plugin-setting
 description: >-
-  Add a new option to the CurtainCallWP admin settings page (Settings -> Curtain Call WP) and wire it safely through
+  Add a new option to the CurtainCallWP admin settings page (Curtain Call WP top-level menu) and wire it safely through
   WordPress Settings API, frontend output, deactivation, and uninstall cleanup. Use when adding brand colors, custom
   CSS, default URLs, or other plugin options. Not for post meta fields on Productions or Cast & Crew posts.
 ---
 
 # Add a plugin setting
 
-Settings live under **Settings → Curtain Call WP** (`options-general.php?page=ccwp-settings`, option group
+Settings live under the top-level **Curtain Call WP** admin menu (`admin.php?page=ccwp-settings`, option group
 `ccwp-settings`, page slug `ccwp`). Every option has several sync partners that must be updated together.
 
 ## Steps
@@ -53,6 +53,6 @@ Settings live under **Settings → Curtain Call WP** (`options-general.php?page=
    ```bash
    npm run dev && npm run lint && npm run typecheck
    ```
-3. In wp-admin (`http://wpsite.test/wp-admin/options-general.php?page=ccwp-settings`), save a value, reload to confirm
+3. In wp-admin (`http://wpsite.test/wp-admin/admin.php?page=ccwp-settings`), save a value, reload to confirm
    persistence, clear the value to confirm fallback to the default, and inspect the frontend page source to verify the
    rendered output/inline CSS.

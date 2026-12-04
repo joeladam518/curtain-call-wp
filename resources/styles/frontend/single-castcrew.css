@@ -1,8 +1,7 @@
-
-/* Cast & Crew Production Directory */
-body.single-ccwp_cast_and_crew  {
-    article {
-        .castcrew-profile-section {
+/* Single Cast & Crew Page */
+.single-ccwp_cast_and_crew .ccwp-main {
+    & article {
+        & .castcrew-profile-section {
             display: flex;
             flex-flow: column nowrap;
             margin-bottom: 40px;
@@ -12,13 +11,13 @@ body.single-ccwp_cast_and_crew  {
             }
         }
 
-        .castcrew-headshot {
+        & .castcrew-headshot {
             flex-basis: 250px;
             flex-shrink: 0;
             margin-right: 0;
             margin-bottom: 16px;
 
-            img {
+            & img {
                 max-height: 250px;
                 width: auto;
 
@@ -33,28 +32,28 @@ body.single-ccwp_cast_and_crew  {
             }
         }
 
-        .castcrew-profile {
-            .castcrew-title {
+        & .castcrew-profile {
+            & .castcrew-title {
                 font-size: var(--ccwp-size-6);
-                color: var(--ccwp-black);
+                color: var(--ccwp-heading-color);
             }
 
-            .castcrew-birthplace {
+            & .castcrew-birthplace {
                 font-size: var(--ccwp-size-5);
-                color: var(--ccwp-black);
+                color: var(--ccwp-text-color);
             }
 
-
-            .connect-with-castcrew {
+            & .connect-with-castcrew {
                 font-size: var(--ccwp-size-5);
                 margin: 20px 0 15px;
             }
 
-            .castcrew-website {
+            & .castcrew-website {
                 font-size: var(--ccwp-size-4);
                 margin: -10px 0 0;
 
-                a {
+                & a {
+                    color: var(--ccwp-text-color);
                     text-decoration: none;
 
                     &:hover {
@@ -64,14 +63,15 @@ body.single-ccwp_cast_and_crew  {
                 }
             }
 
-            .castcrew-social {
+            & .castcrew-social {
                 margin-top: 10px;
 
-                a {
+                & a {
+                    color: var(--ccwp-text-color);
                     text-decoration: none;
                     margin-right: 10px;
 
-                    i {
+                    & i {
                         font-size: var(--ccwp-size-6);
                     }
 
@@ -83,36 +83,36 @@ body.single-ccwp_cast_and_crew  {
             }
         }
 
-        .ccwp-directory-section {
+        & .ccwp-directory-section {
             padding: 30px 0;
-            border-top: 1px solid rgb(0 0 0 / 12%);
+            border-top: 1px solid var(--ccwp-border-color);
         }
 
-        .castcrew-production-list {
+        & .castcrew-production-list {
             margin-bottom: 20px;
 
-            h2 {
+            & h2 {
                 margin-bottom: 20px;
             }
 
-            .ccwp-container {
+            & .ccwp-container {
                 display: flex;
                 flex-flow: column nowrap;
             }
 
-            .production-wrapper {
+            & .production-wrapper {
                 display: flex;
                 flex-flow: row wrap;
                 margin-bottom: 20px;
             }
 
-            .production-poster {
+            & .production-poster {
                 flex-basis: 100%;
                 flex-shrink: 0;
                 margin-right: 0;
                 text-align: left;
 
-                img {
+                & img {
                     height: auto;
                     max-height: 250px;
                     width: auto;
@@ -130,13 +130,13 @@ body.single-ccwp_cast_and_crew  {
                 }
             }
 
-            .production-details {
+            & .production-details {
                 flex-grow: 1;
 
-                .production-name {
+                & .production-name {
                     margin-bottom: 5px;
 
-                    a {
+                    & a {
                         font-size: var(--ccwp-size-7);
                         line-height: 1.4;
                         color: var(--ccwp-production-name-color);
@@ -148,11 +148,11 @@ body.single-ccwp_cast_and_crew  {
                     }
                 }
 
-                .castcrew-role {
+                & .castcrew-role {
                     font-size: var(--ccwp-size-6);
                 }
 
-                .production-dates {
+                & .production-dates {
                     font-size: var(--ccwp-size-5);
                 }
             }

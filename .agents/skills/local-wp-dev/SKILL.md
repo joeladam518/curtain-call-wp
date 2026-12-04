@@ -73,4 +73,4 @@ Mounts in `docker-compose.yml`:
 
 1. `docker compose ps` shows `wpsite_code`, `wpsite_db`, `wpsite_phpmyadmin`, and `wpsite_mailpit` running.
 2. `http://wpsite.test` loads WordPress without PHP errors.
-3. Both **Productions** and **Cast and Crew** post types appear in wp-admin, and **Settings → Curtain Call WP** loads.
+3. **Productions**, **Cast and Crew**, and the top-level **Curtain Call WP** settings menu appear in wp-admin and load cleanly.

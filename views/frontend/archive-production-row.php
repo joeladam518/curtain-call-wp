@@ -35,7 +35,7 @@ $ticketUrl = $production->getTicketUrl();
                 </a>
             </h3>
             <?php if ($chronological_state !== 'past' && !empty($ticketUrl)): ?>
-                <a href="<?php echo esc_url($ticketUrl); ?>" class="ccwp-btn" target="_blank">
+                <a href="<?php echo esc_url($ticketUrl); ?>" class="ccwp-btn" target="_blank" rel="noopener noreferrer">
                     <?php esc_html_e('Get Tickets', CCWP_TEXT_DOMAIN); ?>
                 </a>
             <?php endif; ?>
@@ -48,10 +48,7 @@ $ticketUrl = $production->getTicketUrl();
             <?php endif; ?>
 
             <span class="production-dates">
-            <?php
-            // @mago-ignore lint:no-unescaped-output
-            echo $production->getFormattedShowDates();
-            ?>
+                <?php echo esc_html($production->getFormattedShowDates()); ?>
             </span>
 
             <?php if ($chronological_state === 'current'): ?>
