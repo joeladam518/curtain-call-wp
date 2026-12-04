@@ -101,11 +101,14 @@ standards and prepare it for free release on the **WordPress.org Plugin Director
 - Added a WordPress.org-compliant `readme.txt` (Short Description, FAQ, Screenshots, Changelog, Upgrade Notice, MIT
   license, and Source Code & Third-Party Libraries disclosures for Font Awesome Free, Illuminate Collections, and
   Carbon).
-- Renamed the main entry file to `CurtainCall.php` and updated the plugin display header to `Curtain Call` (clearing
-  the WordPress `WP` trademark warning while keeping directory `CurtainCallWP` and text domain `curtain-call-wp` intact
-  until submission).
+- Renamed the product to **Curtain Call** everywhere it's safe: plugin header, admin menu, docs, agent config,
+  `CCWP_PLUGIN_NAME` style handle, `package.json` name, and release ZIP file name (`curtaincall-<version>.zip`).
+- Switched the text domain to `curtain-call` (the expected WordPress.org slug) and renamed the compiled assets from
+  `curtain-call-wp-*` to `curtain-call-*`.
+- Kept the folder `CurtainCallWP` and entry file `CurtainCallWP.php` so hattricktheatre.com updates in place
+  without deactivating. These change together at WordPress.org submission.
 - Ran the official **WordPress Plugin Check (PCP 2.2.0)** and resolved all errors and code warnings:
-  - Replaced `CCWP_TEXT_DOMAIN` constant with literal `'curtain-call-wp'` in all i18n calls and removed the deprecated
+  - Replaced `CCWP_TEXT_DOMAIN` constant with literal text domain strings in all i18n calls and removed the deprecated
     `load_plugin_textdomain()` call.
   - Standardized direct-access `ABSPATH` guards across `functions.php` and all `views/**/*.php`.
   - Refactored all database queries (`RelationsRestController`, `HasCastAndCrew`, `HasProductions`, `Migrator`,

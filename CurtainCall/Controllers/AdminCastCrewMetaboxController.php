@@ -21,7 +21,7 @@ final class AdminCastCrewMetaboxController
     {
         add_meta_box(
             'ccwp_cast_and_cast_details', // Unique ID
-            __('Cast and Crew Details', 'curtain-call-wp'), // Box title
+            __('Cast and Crew Details', 'curtain-call'), // Box title
             [$this, 'renderDetailsMetabox'], // Content callback
             CastAndCrew::POST_TYPE, // Post type
             'normal', // Context: (normal, side, advanced)
@@ -33,7 +33,7 @@ final class AdminCastCrewMetaboxController
         if ($screen && method_exists($screen, 'is_block_editor') && !$screen->is_block_editor()) {
             add_meta_box(
                 'ccwp_add_productions_to_cast_crew', // Unique ID
-                __('Add Productions', 'curtain-call-wp'), // Box title
+                __('Add Productions', 'curtain-call'), // Box title
                 [$this, 'renderAddProductionsMetabox'], // Content callback
                 CastAndCrew::POST_TYPE, // Post type
                 'normal', // Context: (normal, side, advanced)

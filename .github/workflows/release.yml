@@ -1,4 +1,4 @@
-name: 'curtaincallwp-release'
+name: 'curtaincall-release'
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -49,5 +49,5 @@ jobs:
           prerelease: true
           name: ${{ steps.vars.outputs.tag }}
           tag_name: ${{ steps.vars.outputs.tag }}
-          files: curtaincallwp-${{ steps.vars.outputs.version }}.zip
+          files: curtaincall-${{ steps.vars.outputs.version }}.zip
           generate_release_notes: true

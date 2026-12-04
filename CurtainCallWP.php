@@ -13,7 +13,7 @@ declare(strict_types=1);
  * Author URI: https://joelhaker.com/
  * License: MIT
  * License URI: https://opensource.org/licenses/MIT
- * Text Domain: curtain-call-wp
+ * Text Domain: curtain-call
  * Domain Path: /languages
  */
 
@@ -21,10 +21,10 @@ if (!defined('ABSPATH')) {
     die;
 }
 
-define('CCWP_PLUGIN_NAME', 'CurtainCallWP');
+define('CCWP_PLUGIN_NAME', 'CurtainCall');
 define('CCWP_PLUGIN_VERSION', '0.7.2');
 define('CCWP_PLUGIN_PATH', plugin_dir_path(__FILE__));
-define('CCWP_TEXT_DOMAIN', 'curtain-call-wp');
+define('CCWP_TEXT_DOMAIN', 'curtain-call');
 define('CCWP_DEBUG', defined('WP_DEBUG') && WP_DEBUG);
 
 require_once dirname(__FILE__) . '/vendor/autoload.php';

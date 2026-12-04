@@ -1,14 +1,14 @@
 ---
 name: add-plugin-setting
 description: >-
-  Add a new option to the CurtainCallWP admin settings page (Curtain Call WP top-level menu) and wire it safely through
+  Add a new option to the Curtain Call admin settings page (Curtain Call top-level menu) and wire it safely through
   WordPress Settings API, frontend output, deactivation, and uninstall cleanup. Use when adding brand colors, custom
   CSS, default URLs, or other plugin options. Not for post meta fields on Productions or Cast & Crew posts.
 ---
 
 # Add a plugin setting
 
-Settings live under the top-level **Curtain Call WP** admin menu (`admin.php?page=ccwp-settings`, option group
+Settings live under the top-level **Curtain Call** admin menu (`admin.php?page=ccwp-settings`, option group
 `ccwp-settings`, page slug `ccwp`). Every option has several sync partners that must be updated together.
 
 ## Steps
@@ -20,7 +20,7 @@ Settings live under the top-level **Curtain Call WP** admin menu (`admin.php?pag
      `sanitize_callback`, `show_in_rest`, and `default`.
    - Call `add_settings_field(...)` pointing to an existing field renderer (`renderTextField`, `renderColorField`) or a
      new renderer method backed by a view in `views/admin/`.
-   - Use the literal text domain `'curtain-call-wp'` for all labels, descriptions, and help text.
+   - Use the literal text domain `'curtain-call'` for all labels, descriptions, and help text.
 
 2. **Add a field template (if needed)** in `views/admin/`:
    - Start with `declare(strict_types=1);` and the `ABSPATH` / `CCWP_PLUGIN_PATH` guard.

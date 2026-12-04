@@ -7,7 +7,7 @@ workspace = "."
 paths = [
     "./functions.php",
     "./functions-dev.php",
-    "./CurtainCall.php",
+    "./CurtainCallWP.php",
     "./CurtainCall/**/*.php",
     "./views/**/*.php"
 ]

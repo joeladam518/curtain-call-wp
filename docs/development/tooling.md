@@ -1,6 +1,6 @@
 # Tooling, Linting & Packaging
 
-CurtainCallWP runs both PHP tooling (`composer.json` + Mago) and frontend tooling (`package.json` + TypeScript +
+Curtain Call runs both PHP tooling (`composer.json` + Mago) and frontend tooling (`package.json` + TypeScript +
 ESLint) from the **repository root**.
 
 ## PHP: Composer & Mago
@@ -24,7 +24,7 @@ Run `composer dumpautoload` if you add or move files and autoloading gets stale.
 
 ### Mago commands & standards
 
-CurtainCallWP uses **PSR-12 with 4 spaces** (configured in `mago.toml`), **not** WordPress's tab-indented PHP
+Curtain Call uses **PSR-12 with 4 spaces** (configured in `mago.toml`), **not** WordPress's tab-indented PHP
 coding style, while still enabling Mago's WordPress linter integration (`integrations = ["WordPress"]`).
 
 ```bash
@@ -62,9 +62,9 @@ npm run checkcode      # Runs lint + typecheck
 - **Config:** `webpack.config.ts` extends `@wordpress/scripts/config/webpack.config` and is executed natively on Node
   26 by `scripts/webpack.ts` (no `ts-node` required).
 - **Outputs (`assets/`):**
-  - 3 React bundles (`admin/curtain-call-wp-castcrew-metaboxes.js`, `admin/curtain-call-wp-production-metaboxes.js`,
-    `admin/curtain-call-wp-sidebar.js`)
-  - 3 CSS bundles + RTL variants (`admin/curtain-call-wp-admin.css`, `frontend/curtain-call-wp-frontend.css`,
+  - 3 React bundles (`admin/curtain-call-castcrew-metaboxes.js`, `admin/curtain-call-production-metaboxes.js`,
+    `admin/curtain-call-sidebar.js`)
+  - 3 CSS bundles + RTL variants (`admin/curtain-call-admin.css`, `frontend/curtain-call-frontend.css`,
     `frontend/fontawesomefree.css`) processed with `postcss-import`, `postcss-nesting`, `postcss-custom-media`,
     `autoprefixer`, and `cssnano` (in production)
   - Auto-generated `.asset.php` dependency and version manifests loaded in PHP via `CurtainCall\Support\Asset::manifest()`
@@ -90,8 +90,8 @@ Type checking is split into two referenced projects in `tsconfig.json`:
 ### Local build
 
 ```bash
-bash scripts/build.sh          # Output: curtaincallwp.zip
-bash scripts/build.sh 0.8.0    # Output: curtaincallwp-0.8.0.zip
+bash scripts/build.sh          # Output: curtaincall.zip
+bash scripts/build.sh 0.8.0    # Output: curtaincall-0.8.0.zip
 ```
 
 `scripts/build.sh` runs:
@@ -107,4 +107,4 @@ bash scripts/build.sh 0.8.0    # Output: curtaincallwp-0.8.0.zip
 `.github/workflows/release.yml` runs automatically when a `v*.*.*` git tag is pushed:
 - Installs PHP and Node via `.github/actions/php_install` and `.github/actions/node_install`.
 - Runs `./scripts/build.sh` with `VERSION` set from the tag.
-- Uploads `curtaincallwp-<version>.zip` to a draft GitHub prerelease with generated release notes.
+- Uploads `curtaincall-<version>.zip` to a draft GitHub prerelease with generated release notes.

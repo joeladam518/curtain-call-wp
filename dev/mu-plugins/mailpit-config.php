@@ -19,5 +19,5 @@ add_action('phpmailer_init', function ($phpmailer) {
     $phpmailer->SMTPSecure = false;
     $phpmailer->SMTPAutoTLS = false;
     $phpmailer->From = 'wordpress@wpsite.test';
-    $phpmailer->FromName = 'CurtainCallWP Dev';
+    $phpmailer->FromName = 'Curtain Call Dev';
 });

@@ -2,11 +2,11 @@
 name: build-and-release
 description: >-
   Run all PHP and TypeScript quality checks, build production assets, bump plugin versions, and package a distributable
-  CurtainCallWP ZIP archive. Use when preparing a build, verifying code quality before commit, or cutting a release. Not
+  Curtain Call ZIP archive. Use when preparing a build, verifying code quality before commit, or cutting a release. Not
   for local Docker container troubleshooting.
 ---
 
-# Build & release CurtainCallWP
+# Build & release Curtain Call
 
 Follow this checklist to verify code quality, build production assets, and package the plugin ZIP.
 
@@ -31,20 +31,20 @@ To auto-fix formatting/lint issues:
 ## 2. Bump version (releases only)
 
 Keep the version number in sync across both files:
-1. `CurtainCall.php` — `Version:` plugin header **and** `CCWP_PLUGIN_VERSION` constant
-2. `readme.txt` — `Stable tag:` header (must match `CurtainCall.php`)
+1. `CurtainCallWP.php` — `Version:` plugin header **and** `CCWP_PLUGIN_VERSION` constant
+2. `readme.txt` — `Stable tag:` header (must match `CurtainCallWP.php`)
 3. `package.json` — `"version"`
-4. Check `CCWP_DEBUG` in `CurtainCall.php` (follows `WP_DEBUG`, never hardcoded `true`)
+4. Check `CCWP_DEBUG` in `CurtainCallWP.php` (follows `WP_DEBUG`, never hardcoded `true`)
 
 ## 3. Build production assets & package ZIP
 
 Run the packaging script from the repo root:
 
 ```bash
-# Unversioned archive: curtaincallwp.zip
+# Unversioned archive: curtaincall.zip
 bash scripts/build.sh
 
-# Versioned archive: curtaincallwp-0.8.0.zip
+# Versioned archive: curtaincall-0.8.0.zip
 bash scripts/build.sh 0.8.0
 ```
 
@@ -61,17 +61,17 @@ What `scripts/build.sh` does:
 Inspect the generated archive before releasing:
 
 ```bash
-unzip -l curtaincallwp*.zip | head -n 60
+unzip -l curtaincall*.zip | head -n 60
 ```
 
 Confirm:
 - Top-level directory inside the ZIP is `CurtainCallWP/` (required plugin slug).
 - Compiled assets exist under `CurtainCallWP/assets/admin/` and `CurtainCallWP/assets/frontend/`.
-- `CurtainCallWP/CurtainCall.php`, `CurtainCallWP/readme.txt`, `CurtainCallWP/LICENSE`, `CurtainCallWP/composer.json`,
+- `CurtainCallWP/CurtainCallWP.php`, `CurtainCallWP/readme.txt`, `CurtainCallWP/LICENSE`, `CurtainCallWP/composer.json`,
   and `CurtainCallWP/vendor/autoload.php` exist.
 - Dev-only files (`mago.toml`, `functions-dev.php`, `README.md`, `.agents/`, `.claude/`, `resources/`, `scripts/`) are
   **not** included.
 
 ## Releases via GitHub Actions
 
-Pushing a `v*.*.*` tag triggers `.github/workflows/release.yml`, which builds `curtaincallwp-<version>.zip` and creates a draft prerelease on GitHub. Never run `git tag` or `git push` yourself unless Joel explicitly asks.
+Pushing a `v*.*.*` tag triggers `.github/workflows/release.yml`, which builds `curtaincall-<version>.zip` and creates a draft prerelease on GitHub. Never run `git tag` or `git push` yourself unless Joel explicitly asks.

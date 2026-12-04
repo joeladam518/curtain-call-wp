@@ -1,7 +1,7 @@
 ---
 name: local-wp-dev
 description: >-
-  Start, inspect, debug, or reset the local Docker WordPress development environment for CurtainCallWP (wpsite.test,
+  Start, inspect, debug, or reset the local Docker WordPress development environment for Curtain Call (wpsite.test,
   MariaDB, phpMyAdmin, Mailpit, Xdebug). Use when setting up local dev, troubleshooting containers, running commands
   inside the WordPress container, or refreshing Composer/assets locally. Not for packaging production release ZIPs.
 ---
@@ -42,7 +42,7 @@ Mounts in `docker-compose.yml`:
    docker compose up -d --build
    ```
 5. Open `http://wpsite.test` — first boot automatically runs `docker/wp-setup.sh` (WP-CLI) to install WordPress
-   (`admin` / `password` / `admin@example.com`), activate **CurtainCallWP** and `curtain-call`, create **Home** &
+   (`admin` / `password` / `admin@example.com`), activate **Curtain Call** and `curtain-call`, create **Home** &
    **Blog** pages, and wire the **Primary** menu (**Home**, **Blog**, **Productions**, **Talent**). *(You can also run
    `bash scripts/setup_local.sh` after steps 1–2.)*
 
@@ -73,4 +73,4 @@ Mounts in `docker-compose.yml`:
 
 1. `docker compose ps` shows `wpsite_code`, `wpsite_db`, `wpsite_phpmyadmin`, and `wpsite_mailpit` running.
 2. `http://wpsite.test` loads WordPress without PHP errors.
-3. **Productions**, **Cast and Crew**, and the top-level **Curtain Call WP** settings menu appear in wp-admin and load cleanly.
+3. **Productions**, **Cast and Crew**, and the top-level **Curtain Call** settings menu appear in wp-admin and load cleanly.

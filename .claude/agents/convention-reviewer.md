@@ -1,6 +1,6 @@
 ---
 name: convention-reviewer
-description: Reviews a diff against CurtainCallWP's rules and hand-synced files, for what Mago, ESLint, and tsc can't see. Use on request, before a change is committed. Not for general bug hunts.
+description: Reviews a diff against Curtain Call's rules and hand-synced files, for what Mago, ESLint, and tsc can't see. Use on request, before a change is committed. Not for general bug hunts.
 tools: Read, Grep, Glob, Bash
 disallowedTools: Edit, Write, NotebookEdit, Agent
 ---
@@ -34,8 +34,8 @@ Read the changed files so the matching `.agents/rules/` load, and read `AGENTS.m
 - **Dual-editor safety**: Gutenberg-only code must stay on `enqueue_block_editor_assets`; Classic Editor metaboxes and
   saves must continue to work.
 - **WordPress security & hygiene**: escaped output, sanitized input, verified nonces and capabilities, prepared SQL,
-  literal `'curtain-call-wp'` on i18n strings, `if (!defined('ABSPATH')) { exit; }` guard on view templates, no `flush_rewrite_rules()` on every `init`.
-- **Version bumps**: `CurtainCall.php` (header + `CCWP_PLUGIN_VERSION`), `readme.txt` (`Stable tag`), and `package.json`.
+  literal `'curtain-call'` on i18n strings, `if (!defined('ABSPATH')) { exit; }` guard on view templates, no `flush_rewrite_rules()` on every `init`.
+- **Version bumps**: `CurtainCallWP.php` (header + `CCWP_PLUGIN_VERSION`), `readme.txt` (`Stable tag`), and `package.json`.
 - **AI config edits**: `.agents/` and `.claude/` kept compatible per `.agents/skills/update-agent-config/SKILL.md`.
 
 ## Severity

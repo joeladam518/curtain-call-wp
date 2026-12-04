@@ -6,13 +6,15 @@ set -Eeo pipefail
 SCRIPTS_DIR="$(cd "$(dirname "$0")" > /dev/null 2>&1 && pwd -P)"
 REPO_DIR="$(dirname "$SCRIPTS_DIR")"
 VERSION="${VERSION:-"${1:-""}"}"
+# Folder inside the ZIP must stay "CurtainCallWP" so live sites update in place.
 ZIP_DIR_NAME="CurtainCallWP"
+ZIP_FILE_BASE="curtaincall"
 ZIP_DIR="${REPO_DIR}/${ZIP_DIR_NAME}"
 
 if [ -n "$VERSION" ]; then
-    ZIP_FILE_NAME="$(echo "${ZIP_DIR_NAME}" | tr '[:upper:]' '[:lower:]')-${VERSION}.zip"
+    ZIP_FILE_NAME="${ZIP_FILE_BASE}-${VERSION}.zip"
 else
-    ZIP_FILE_NAME="$(echo "${ZIP_DIR_NAME}" | tr '[:upper:]' '[:lower:]').zip"
+    ZIP_FILE_NAME="${ZIP_FILE_BASE}.zip"
 fi
 
 # Start Logic

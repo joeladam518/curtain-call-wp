@@ -4,7 +4,6 @@ import {__} from '@wordpress/i18n';
 import CastCrewData from '../../data/CastCrewData';
 import MemberType from '../../enums/MemberType';
 import {AttachData, DetachData} from '../../stores/relations-store';
-import {TEXT_DOMAIN} from '../../utils/constants';
 
 export type ProductionRowState = {
     type: MemberType;
@@ -58,7 +57,7 @@ const CastCrewRow: FC<ProductionRowProps> = ({
                 __nextHasNoMarginBottom
                 value={state.role}
                 onChange={setRole}
-                placeholder={__('Role', TEXT_DOMAIN)}
+                placeholder={__('Role', 'curtain-call')}
             />
             <TextControl
                 __next40pxDefaultSize
@@ -66,7 +65,7 @@ const CastCrewRow: FC<ProductionRowProps> = ({
                 type="number"
                 value={state.order}
                 onChange={setOrder}
-                placeholder={__('Order', TEXT_DOMAIN)}
+                placeholder={__('Order', 'curtain-call')}
             />
             <Button
                 __next40pxDefaultSize
@@ -82,7 +81,7 @@ const CastCrewRow: FC<ProductionRowProps> = ({
                 isBusy={isBusy}
                 size="small"
             >
-                {__('Save', TEXT_DOMAIN)}
+                {__('Save', 'curtain-call')}
             </Button>
             <Button
                 __next40pxDefaultSize
@@ -96,7 +95,7 @@ const CastCrewRow: FC<ProductionRowProps> = ({
                 disabled={isBusy}
                 size="small"
             >
-                {__('Remove', TEXT_DOMAIN)}
+                {__('Remove', 'curtain-call')}
             </Button>
         </div>
     );

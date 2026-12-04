@@ -1,5 +1,5 @@
 {
-    "name": "curtaincallwp",
+    "name": "curtaincall",
     "description": "Custom Post types for productions, casts and crews",
     "version": "0.7.2",
     "type": "module",

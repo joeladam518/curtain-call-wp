@@ -9,8 +9,8 @@ docs/local/
 # folders used in build
 /CurtainCallWP
 /curtaincallwp
-/curtaincallwp.zip
-/curtaincallwp*.zip
+/curtaincall.zip
+/curtaincall*.zip
 
 # Dev data excludes
 /.wordpress/

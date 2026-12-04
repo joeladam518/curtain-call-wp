@@ -25,12 +25,12 @@ final class AdminController
     public function enqueueStyles(): void
     {
         $handle = CCWP_PLUGIN_NAME . '_admin_metaboxes';
-        $src = ccwp_plugin_url('assets/admin/curtain-call-wp-admin.css');
-        $asset = Asset::manifest('admin/curtain-call-wp-admin');
+        $src = ccwp_plugin_url('assets/admin/curtain-call-admin.css');
+        $asset = Asset::manifest('admin/curtain-call-admin');
 
         wp_enqueue_style($handle, $src, [], $asset['version']);
         wp_style_add_data($handle, 'rtl', 'replace');
-        Asset::enqueueStyleHmr($handle, 'admin/curtain-call-wp-admin');
+        Asset::enqueueStyleHmr($handle, 'admin/curtain-call-admin');
     }
 
     /**
@@ -65,8 +65,8 @@ final class AdminController
         }
 
         $sidebarHandle = CCWP_PLUGIN_NAME . '_editor_sidebar';
-        $sidebarSrc = ccwp_plugin_url('assets/admin/curtain-call-wp-sidebar.js');
-        $asset = Asset::manifest('admin/curtain-call-wp-sidebar');
+        $sidebarSrc = ccwp_plugin_url('assets/admin/curtain-call-sidebar.js');
+        $asset = Asset::manifest('admin/curtain-call-sidebar');
         wp_enqueue_script(
             $sidebarHandle,
             $sidebarSrc,
@@ -74,7 +74,7 @@ final class AdminController
             $asset['version'],
             true,
         );
-        wp_set_script_translations($sidebarHandle, 'curtain-call-wp');
+        wp_set_script_translations($sidebarHandle, CCWP_TEXT_DOMAIN);
 
         // Provide REST base and nonce to the script
         wp_localize_script($sidebarHandle, 'CCWP_SETTINGS', [
@@ -129,8 +129,8 @@ final class AdminController
         $post = get_post();
 
         $castcrewMetaboxesHandle = CCWP_PLUGIN_NAME . '_admin_castcrew_metaboxes';
-        $castcrewMetaboxesSrc = ccwp_plugin_url('assets/admin/curtain-call-wp-castcrew-metaboxes.js');
-        $asset = Asset::manifest('admin/curtain-call-wp-castcrew-metaboxes');
+        $castcrewMetaboxesSrc = ccwp_plugin_url('assets/admin/curtain-call-castcrew-metaboxes.js');
+        $asset = Asset::manifest('admin/curtain-call-castcrew-metaboxes');
         wp_enqueue_script(
             $castcrewMetaboxesHandle,
             $castcrewMetaboxesSrc,
@@ -138,7 +138,7 @@ final class AdminController
             $asset['version'],
             true,
         );
-        wp_set_script_translations($castcrewMetaboxesHandle, 'curtain-call-wp');
+        wp_set_script_translations($castcrewMetaboxesHandle, CCWP_TEXT_DOMAIN);
 
         try {
             $castCrew = $post ? CastAndCrew::make($post) : null;
@@ -212,8 +212,8 @@ final class AdminController
         /** @var WP_Post|null $post */
         $post = get_post();
         $productionMetaboxesHandle = CCWP_PLUGIN_NAME . '_admin_production_metaboxes';
-        $productionMetaboxesSrc = ccwp_plugin_url('assets/admin/curtain-call-wp-production-metaboxes.js');
-        $asset = Asset::manifest('admin/curtain-call-wp-production-metaboxes');
+        $productionMetaboxesSrc = ccwp_plugin_url('assets/admin/curtain-call-production-metaboxes.js');
+        $asset = Asset::manifest('admin/curtain-call-production-metaboxes');
         wp_enqueue_script(
             $productionMetaboxesHandle,
             $productionMetaboxesSrc,
@@ -221,7 +221,7 @@ final class AdminController
             $asset['version'],
             true,
         );
-        wp_set_script_translations($productionMetaboxesHandle, 'curtain-call-wp');
+        wp_set_script_translations($productionMetaboxesHandle, CCWP_TEXT_DOMAIN);
 
         try {
             $production = $post ? Production::make($post) : null;

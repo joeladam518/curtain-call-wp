@@ -103,7 +103,7 @@ final class CurtainCall
         add_action('admin_enqueue_scripts', [$settingsController, 'enqueueStyles'], 10, 0);
         add_action('admin_enqueue_scripts', [$settingsController, 'enqueueScripts'], 10, 0);
         add_filter(
-            'plugin_action_links_' . plugin_basename(ccwp_plugin_path('CurtainCall.php')),
+            'plugin_action_links_' . plugin_basename(ccwp_plugin_path('CurtainCallWP.php')),
             [$settingsController, 'addPluginActionLinks'],
             10,
             1,

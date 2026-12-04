@@ -54,7 +54,7 @@ class Production extends CurtainCallPost
         $heading = get_option('ccwp_heading_productions', '');
         $trimmed = is_string($heading) ? trim($heading) : '';
 
-        return $trimmed !== '' ? $trimmed : __('Productions', 'curtain-call-wp');
+        return $trimmed !== '' ? $trimmed : __('Productions', 'curtain-call');
     }
 
     /**
@@ -78,22 +78,22 @@ class Production extends CurtainCallPost
         return [
             'description' => __(
                 'Displays your theatre company\'s productions and their relevant data',
-                'curtain-call-wp',
+                'curtain-call',
             ),
             'labels' => [
-                'name' => __('Productions', 'curtain-call-wp'),
-                'singular_name' => __('Production', 'curtain-call-wp'),
-                'add_new' => __('Add New', 'curtain-call-wp'),
-                'add_new_item' => __('Add New Production', 'curtain-call-wp'),
-                'edit_item' => __('Edit Production', 'curtain-call-wp'),
-                'new_item' => __('New Production', 'curtain-call-wp'),
-                'all_items' => __('All Productions', 'curtain-call-wp'),
-                'view_item' => __('View Production', 'curtain-call-wp'),
-                'search_items' => __('Search productions', 'curtain-call-wp'),
-                'not_found' => __('No productions found', 'curtain-call-wp'),
-                'not_found_in_trash' => __('No productions found in the Trash', 'curtain-call-wp'),
+                'name' => __('Productions', 'curtain-call'),
+                'singular_name' => __('Production', 'curtain-call'),
+                'add_new' => __('Add New', 'curtain-call'),
+                'add_new_item' => __('Add New Production', 'curtain-call'),
+                'edit_item' => __('Edit Production', 'curtain-call'),
+                'new_item' => __('New Production', 'curtain-call'),
+                'all_items' => __('All Productions', 'curtain-call'),
+                'view_item' => __('View Production', 'curtain-call'),
+                'search_items' => __('Search productions', 'curtain-call'),
+                'not_found' => __('No productions found', 'curtain-call'),
+                'not_found_in_trash' => __('No productions found in the Trash', 'curtain-call'),
                 'parent_item_colon' => '',
-                'menu_name' => __('Productions', 'curtain-call-wp'),
+                'menu_name' => __('Productions', 'curtain-call'),
             ],
             'public' => true,
             'show_in_rest' => true,
@@ -127,17 +127,17 @@ class Production extends CurtainCallPost
             'hierarchical' => true,
             'show_in_rest' => true,
             'labels' => [
-                'name' => __('Seasons', 'curtain-call-wp'),
-                'singular_name' => __('Season', 'curtain-call-wp'),
-                'search_items' => __('Search Seasons', 'curtain-call-wp'),
-                'all_items' => __('All Seasons', 'curtain-call-wp'),
-                'parent_item' => __('Parent Season', 'curtain-call-wp'),
-                'parent_item_colon' => __('Parent Season:', 'curtain-call-wp'),
-                'edit_item' => __('Edit Season', 'curtain-call-wp'),
-                'update_item' => __('Update Season', 'curtain-call-wp'),
-                'add_new_item' => __('Add New Season', 'curtain-call-wp'),
-                'new_item_name' => __('New Season Title', 'curtain-call-wp'),
-                'menu_name' => __('Seasons', 'curtain-call-wp'),
+                'name' => __('Seasons', 'curtain-call'),
+                'singular_name' => __('Season', 'curtain-call'),
+                'search_items' => __('Search Seasons', 'curtain-call'),
+                'all_items' => __('All Seasons', 'curtain-call'),
+                'parent_item' => __('Parent Season', 'curtain-call'),
+                'parent_item_colon' => __('Parent Season:', 'curtain-call'),
+                'edit_item' => __('Edit Season', 'curtain-call'),
+                'update_item' => __('Update Season', 'curtain-call'),
+                'add_new_item' => __('Add New Season', 'curtain-call'),
+                'new_item_name' => __('New Season Title', 'curtain-call'),
+                'menu_name' => __('Seasons', 'curtain-call'),
             ],
             'show_ui' => true,
             'show_admin_column' => true,

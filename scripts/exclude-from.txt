@@ -11,7 +11,7 @@
 - .gitignore
 - docker-compose.yml
 - /CurtainCallWP/
-- curtaincallwp*.zip
+- curtaincall*.zip
 - composer.lock
 - package.json
 - package-lock.json

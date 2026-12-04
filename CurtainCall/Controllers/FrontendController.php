@@ -22,14 +22,14 @@ final class FrontendController
     {
         $fontawesomeSrc = ccwp_plugin_url('assets/frontend/fontawesomefree.css');
         $fontawesomeAsset = Asset::manifest('frontend/fontawesomefree');
-        $frontendSrc = ccwp_plugin_url('assets/frontend/curtain-call-wp-frontend.css');
-        $frontendAsset = Asset::manifest('frontend/curtain-call-wp-frontend');
+        $frontendSrc = ccwp_plugin_url('assets/frontend/curtain-call-frontend.css');
+        $frontendAsset = Asset::manifest('frontend/curtain-call-frontend');
 
         wp_enqueue_style('fontawesomefree', $fontawesomeSrc, [], $fontawesomeAsset['version']);
         wp_style_add_data('fontawesomefree', 'rtl', 'replace');
         wp_enqueue_style(CCWP_PLUGIN_NAME, $frontendSrc, [], $frontendAsset['version']);
         wp_style_add_data(CCWP_PLUGIN_NAME, 'rtl', 'replace');
-        Asset::enqueueStyleHmr(CCWP_PLUGIN_NAME, 'frontend/curtain-call-wp-frontend');
+        Asset::enqueueStyleHmr(CCWP_PLUGIN_NAME, 'frontend/curtain-call-frontend');
 
         $customColorCss = $this->generateCustomColorCss();
         if ($customColorCss !== '') {

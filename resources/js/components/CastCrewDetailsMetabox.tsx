@@ -2,7 +2,6 @@ import {FC, useState} from 'react';
 import {TextControl} from '@wordpress/components';
 import {__} from '@wordpress/i18n';
 import useHasPostTitle from '../hooks/useHasPostTitle';
-import {TEXT_DOMAIN} from '../utils/constants';
 import {dateToFormat} from '../utils/dates';
 import {updatePostTitle} from '../utils/post';
 import DatePickerControl from './DatePickerControl';
@@ -54,20 +53,20 @@ const CastCrewDetailsMetabox: FC<CastCrewDetailsMetaboxProps> = ({initialDetails
             <TextControl
                 __next40pxDefaultSize
                 __nextHasNoMarginBottom
-                label={__('First Name*', TEXT_DOMAIN)}
+                label={__('First Name*', 'curtain-call')}
                 value={state.name_first}
                 onChange={setFirstName}
                 name="ccwp_name_first"
                 help={__(
                     '*Required. ' +
                     "These fields are used to auto-generate the post title with the cast or crew member's full name.",
-                    TEXT_DOMAIN
+                    'curtain-call'
                 )}
             />
             <TextControl
                 __next40pxDefaultSize
                 __nextHasNoMarginBottom
-                label={__('Last Name*', TEXT_DOMAIN)}
+                label={__('Last Name*', 'curtain-call')}
                 value={state.name_last}
                 onChange={setLastName}
                 name="ccwp_name_last"
@@ -75,7 +74,7 @@ const CastCrewDetailsMetabox: FC<CastCrewDetailsMetaboxProps> = ({initialDetails
             <TextControl
                 __next40pxDefaultSize
                 __nextHasNoMarginBottom
-                label={__('Title*', TEXT_DOMAIN)}
+                label={__('Title*', 'curtain-call')}
                 value={state.self_title}
                 onChange={setTitle}
                 name="ccwp_self_title"
@@ -83,11 +82,11 @@ const CastCrewDetailsMetabox: FC<CastCrewDetailsMetaboxProps> = ({initialDetails
                     '*Required. ' +
                     'If the cast or crew member has many roles across different productions, ' +
                     'try to use the one they identify with the most. Ex. Director, Actor, Choreographer, etc.',
-                    TEXT_DOMAIN
+                    'curtain-call'
                 )}
             />
             <DatePickerControl
-                label={__('Birthday', TEXT_DOMAIN)}
+                label={__('Birthday', 'curtain-call')}
                 name="ccwp_birthday"
                 onChange={setBirthday}
                 value={state.birthday}
@@ -95,7 +94,7 @@ const CastCrewDetailsMetabox: FC<CastCrewDetailsMetaboxProps> = ({initialDetails
             <TextControl
                 __next40pxDefaultSize
                 __nextHasNoMarginBottom
-                label={__('Hometown', TEXT_DOMAIN)}
+                label={__('Hometown', 'curtain-call')}
                 value={state.hometown}
                 onChange={setHometown}
                 name="ccwp_hometown"
@@ -103,7 +102,7 @@ const CastCrewDetailsMetabox: FC<CastCrewDetailsMetaboxProps> = ({initialDetails
             <TextControl
                 __next40pxDefaultSize
                 __nextHasNoMarginBottom
-                label={__('Website Link', TEXT_DOMAIN)}
+                label={__('Website Link', 'curtain-call')}
                 value={state.website_link}
                 onChange={setWebsiteLink}
                 name="ccwp_website_link"
@@ -111,7 +110,7 @@ const CastCrewDetailsMetabox: FC<CastCrewDetailsMetaboxProps> = ({initialDetails
             <TextControl
                 __next40pxDefaultSize
                 __nextHasNoMarginBottom
-                label={__('Facebook Link', TEXT_DOMAIN)}
+                label={__('Facebook Link', 'curtain-call')}
                 value={state.facebook_link}
                 onChange={setFacebookLink}
                 name="ccwp_facebook_link"
@@ -119,7 +118,7 @@ const CastCrewDetailsMetabox: FC<CastCrewDetailsMetaboxProps> = ({initialDetails
             <TextControl
                 __next40pxDefaultSize
                 __nextHasNoMarginBottom
-                label={__('Twitter Link', TEXT_DOMAIN)}
+                label={__('Twitter Link', 'curtain-call')}
                 value={state.twitter_link}
                 onChange={setTwitterLink}
                 name="ccwp_twitter_link"
@@ -127,7 +126,7 @@ const CastCrewDetailsMetabox: FC<CastCrewDetailsMetaboxProps> = ({initialDetails
             <TextControl
                 __next40pxDefaultSize
                 __nextHasNoMarginBottom
-                label={__('Instagram Link', TEXT_DOMAIN)}
+                label={__('Instagram Link', 'curtain-call')}
                 value={state.instagram_link}
                 onChange={setInstagramLink}
                 name="ccwp_instagram_link"
@@ -135,11 +134,11 @@ const CastCrewDetailsMetabox: FC<CastCrewDetailsMetaboxProps> = ({initialDetails
             <TextControl
                 __next40pxDefaultSize
                 __nextHasNoMarginBottom
-                label={__('Fun Fact', TEXT_DOMAIN)}
+                label={__('Fun Fact', 'curtain-call')}
                 value={state.fun_fact}
                 onChange={setFunFact}
                 name="ccwp_fun_fact"
-                help={__('This should be kept to one sentence.', TEXT_DOMAIN)}
+                help={__('This should be kept to one sentence.', 'curtain-call')}
             />
         </div>
     );

@@ -68,7 +68,7 @@ final class SettingsController
     {
         add_settings_section(
             'ccwp_default_links',
-            __('Links', 'curtain-call-wp'),
+            __('Links', 'curtain-call'),
             [$this, 'renderLinksSectionHeader'],
             'ccwp',
         );
@@ -77,7 +77,7 @@ final class SettingsController
             'type' => 'string',
             'description' => __(
                 'The default tickets URL to use if no production ticket URL is defined.',
-                'curtain-call-wp',
+                'curtain-call',
             ),
             'sanitize_callback' => static fn(mixed $value): string => (
                 is_string($value)
@@ -90,7 +90,7 @@ final class SettingsController
 
         add_settings_field(
             'ccwp_default_ticket_url',
-            __('Default Tickets URL', 'curtain-call-wp'),
+            __('Default Tickets URL', 'curtain-call'),
             [$this, 'renderTextField'],
             'ccwp',
             'ccwp_default_links',
@@ -101,7 +101,7 @@ final class SettingsController
                 'input-classes' => ['regular-text', 'ltr'],
                 'input-help-text' => __(
                     'Used for the "Get Tickets" link when no specific production ticket URL is provided.',
-                    'curtain-call-wp',
+                    'curtain-call',
                 ),
             ],
         );
@@ -116,14 +116,14 @@ final class SettingsController
     {
         add_settings_section(
             'ccwp_urls',
-            __('Headings & URLs', 'curtain-call-wp'),
+            __('Headings & URLs', 'curtain-call'),
             [$this, 'renderUrlsSectionHeader'],
             'ccwp',
         );
 
         add_settings_field(
             'ccwp_subheading_productions',
-            __('Productions', 'curtain-call-wp'),
+            __('Productions', 'curtain-call'),
             [$this, 'renderSubheadingField'],
             'ccwp',
             'ccwp_urls',
@@ -136,7 +136,7 @@ final class SettingsController
             'type' => 'string',
             'description' => __(
                 'Custom heading and breadcrumb label for the Productions archive.',
-                'curtain-call-wp',
+                'curtain-call',
             ),
             'sanitize_callback' => [self::class, 'sanitizeHeading'],
             'show_in_rest' => false,
@@ -145,18 +145,18 @@ final class SettingsController
 
         add_settings_field(
             'ccwp_heading_productions',
-            __('Heading', 'curtain-call-wp'),
+            __('Heading', 'curtain-call'),
             [$this, 'renderTextField'],
             'ccwp',
             'ccwp_urls',
             [
                 'label_for' => 'ccwp_heading_productions',
                 'input-name' => 'ccwp_heading_productions',
-                'input-placeholder' => __('Productions', 'curtain-call-wp'),
+                'input-placeholder' => __('Productions', 'curtain-call'),
                 'input-classes' => ['regular-text'],
                 'input-help-text' => __(
                     'Page heading, browser title, and breadcrumb label (e.g. Gigs, Shows, Events). Leave empty to use "Productions".',
-                    'curtain-call-wp',
+                    'curtain-call',
                 ),
             ],
         );
@@ -165,7 +165,7 @@ final class SettingsController
             'type' => 'string',
             'description' => __(
                 'Custom URL slug for the Productions archive and single pages.',
-                'curtain-call-wp',
+                'curtain-call',
             ),
             'sanitize_callback' => [self::class, 'sanitizeSlug'],
             'show_in_rest' => false,
@@ -174,7 +174,7 @@ final class SettingsController
 
         add_settings_field(
             'ccwp_slug_productions',
-            __('URL Slug', 'curtain-call-wp'),
+            __('URL Slug', 'curtain-call'),
             [$this, 'renderTextField'],
             'ccwp',
             'ccwp_urls',
@@ -187,7 +187,7 @@ final class SettingsController
                     /* translators: 1: current archive URL, 2: default slug */
                     __(
                         'Current URL: %1$s (e.g. gigs, shows, events). Leave empty to use "%2$s".',
-                        'curtain-call-wp',
+                        'curtain-call',
                     ),
                     home_url('/' . Production::getRewriteSlug() . '/'),
                     Production::DEFAULT_SLUG,
@@ -197,7 +197,7 @@ final class SettingsController
 
         add_settings_field(
             'ccwp_subheading_cast_and_crew',
-            __('Cast & Crew', 'curtain-call-wp'),
+            __('Cast & Crew', 'curtain-call'),
             [$this, 'renderSubheadingField'],
             'ccwp',
             'ccwp_urls',
@@ -210,7 +210,7 @@ final class SettingsController
             'type' => 'string',
             'description' => __(
                 'Custom heading and breadcrumb label for the Cast & Crew archive.',
-                'curtain-call-wp',
+                'curtain-call',
             ),
             'sanitize_callback' => [self::class, 'sanitizeHeading'],
             'show_in_rest' => false,
@@ -219,18 +219,18 @@ final class SettingsController
 
         add_settings_field(
             'ccwp_heading_cast_and_crew',
-            __('Heading', 'curtain-call-wp'),
+            __('Heading', 'curtain-call'),
             [$this, 'renderTextField'],
             'ccwp',
             'ccwp_urls',
             [
                 'label_for' => 'ccwp_heading_cast_and_crew',
                 'input-name' => 'ccwp_heading_cast_and_crew',
-                'input-placeholder' => __('Cast and Crew', 'curtain-call-wp'),
+                'input-placeholder' => __('Cast and Crew', 'curtain-call'),
                 'input-classes' => ['regular-text'],
                 'input-help-text' => __(
                     'Page heading, browser title, and breadcrumb label (e.g. Talent, Company, Artists). Leave empty to use "Cast and Crew".',
-                    'curtain-call-wp',
+                    'curtain-call',
                 ),
             ],
         );
@@ -239,7 +239,7 @@ final class SettingsController
             'type' => 'string',
             'description' => __(
                 'Custom URL slug for the Cast & Crew archive and single pages.',
-                'curtain-call-wp',
+                'curtain-call',
             ),
             'sanitize_callback' => [self::class, 'sanitizeCastAndCrewSlug'],
             'show_in_rest' => false,
@@ -248,7 +248,7 @@ final class SettingsController
 
         add_settings_field(
             'ccwp_slug_cast_and_crew',
-            __('URL Slug', 'curtain-call-wp'),
+            __('URL Slug', 'curtain-call'),
             [$this, 'renderTextField'],
             'ccwp',
             'ccwp_urls',
@@ -261,7 +261,7 @@ final class SettingsController
                     /* translators: 1: current archive URL, 2: default slug */
                     __(
                         'Current URL: %1$s (e.g. talent, company, artists). Leave empty to use "%2$s".',
-                        'curtain-call-wp',
+                        'curtain-call',
                     ),
                     home_url('/' . CastAndCrew::getRewriteSlug() . '/'),
                     CastAndCrew::DEFAULT_SLUG,
@@ -279,97 +279,97 @@ final class SettingsController
     {
         add_settings_section(
             'ccwp_colors',
-            __('Colors', 'curtain-call-wp'),
+            __('Colors', 'curtain-call'),
             [$this, 'renderColorsSectionHeader'],
             'ccwp',
         );
 
         $colorFields = [
             'ccwp_color_link_highlight' => [
-                'label' => __('Link Highlight Color', 'curtain-call-wp'),
-                'description' => __('The color used for link highlights on hover.', 'curtain-call-wp'),
+                'label' => __('Link Highlight Color', 'curtain-call'),
+                'description' => __('The color used for link highlights on hover.', 'curtain-call'),
                 'default_picker' => '#e74c3c',
                 'help' => __(
                     'Color used for link hover states. Leave empty to use the default.',
-                    'curtain-call-wp',
+                    'curtain-call',
                 ),
             ],
             'ccwp_color_button_background' => [
-                'label' => __('Button Background Color', 'curtain-call-wp'),
-                'description' => __('The background color for buttons.', 'curtain-call-wp'),
+                'label' => __('Button Background Color', 'curtain-call'),
+                'description' => __('The background color for buttons.', 'curtain-call'),
                 'default_picker' => '#e74c3c',
                 'help' => __(
                     'Background color for "Get Tickets" buttons. Leave empty to use the default.',
-                    'curtain-call-wp',
+                    'curtain-call',
                 ),
             ],
             'ccwp_color_button_text' => [
-                'label' => __('Button Text Color', 'curtain-call-wp'),
-                'description' => __('The text color for buttons.', 'curtain-call-wp'),
+                'label' => __('Button Text Color', 'curtain-call'),
+                'description' => __('The text color for buttons.', 'curtain-call'),
                 'default_picker' => '#ffffff',
                 'help' => __(
                     'Text color for "Get Tickets" buttons. Leave empty to use the default.',
-                    'curtain-call-wp',
+                    'curtain-call',
                 ),
             ],
             'ccwp_color_heading' => [
-                'label' => __('Heading & Name Color', 'curtain-call-wp'),
+                'label' => __('Heading & Name Color', 'curtain-call'),
                 'description' => __(
                     'Color used for section headings, production titles, and cast & crew names.',
-                    'curtain-call-wp',
+                    'curtain-call',
                 ),
                 'default_picker' => '',
                 'help' => __(
                     'Applies to headings, production titles, and cast & crew names. Leave empty to inherit from your theme.',
-                    'curtain-call-wp',
+                    'curtain-call',
                 ),
             ],
             'ccwp_color_text' => [
-                'label' => __('Text Color', 'curtain-call-wp'),
-                'description' => __('Primary body text color inside Curtain Call WP templates.', 'curtain-call-wp'),
+                'label' => __('Text Color', 'curtain-call'),
+                'description' => __('Primary body text color inside Curtain Call templates.', 'curtain-call'),
                 'default_picker' => '',
                 'help' => __(
                     'Applies to dates, show times, venues, and body text. Leave empty to inherit from your theme.',
-                    'curtain-call-wp',
+                    'curtain-call',
                 ),
             ],
             'ccwp_color_text_muted' => [
-                'label' => __('Muted Text Color', 'curtain-call-wp'),
-                'description' => __('Secondary and subtle label color.', 'curtain-call-wp'),
+                'label' => __('Muted Text Color', 'curtain-call'),
+                'description' => __('Secondary and subtle label color.', 'curtain-call'),
                 'default_picker' => '',
                 'help' => __(
                     'Applies to secondary labels, subtitles, and inactive alphabet links. Leave empty to adapt automatically to your theme.',
-                    'curtain-call-wp',
+                    'curtain-call',
                 ),
             ],
             'ccwp_color_border' => [
-                'label' => __('Border & Divider Color', 'curtain-call-wp'),
-                'description' => __('Color used for horizontal dividers and section borders.', 'curtain-call-wp'),
+                'label' => __('Border & Divider Color', 'curtain-call'),
+                'description' => __('Color used for horizontal dividers and section borders.', 'curtain-call'),
                 'default_picker' => '',
                 'help' => __(
                     'Applies to section dividers on archive and single pages. Leave empty to adapt automatically to your theme.',
-                    'curtain-call-wp',
+                    'curtain-call',
                 ),
             ],
             'ccwp_color_surface' => [
-                'label' => __('Section Banner Background', 'curtain-call-wp'),
+                'label' => __('Section Banner Background', 'curtain-call'),
                 'description' => __(
                     'Background color for section banners such as Production History.',
-                    'curtain-call-wp',
+                    'curtain-call',
                 ),
                 'default_picker' => '',
                 'help' => __(
                     'Background for section banners (e.g., Production History). Leave empty to adapt automatically to your theme.',
-                    'curtain-call-wp',
+                    'curtain-call',
                 ),
             ],
             'ccwp_color_surface_text' => [
-                'label' => __('Section Banner Text', 'curtain-call-wp'),
-                'description' => __('Text color for section banners such as Production History.', 'curtain-call-wp'),
+                'label' => __('Section Banner Text', 'curtain-call'),
+                'description' => __('Text color for section banners such as Production History.', 'curtain-call'),
                 'default_picker' => '',
                 'help' => __(
                     'Text color inside section banners. Leave empty to inherit from your theme.',
-                    'curtain-call-wp',
+                    'curtain-call',
                 ),
             ],
         ];
@@ -410,7 +410,7 @@ final class SettingsController
     {
         add_settings_section(
             'ccwp_custom_css_section',
-            __('Custom CSS', 'curtain-call-wp'),
+            __('Custom CSS', 'curtain-call'),
             [$this, 'renderCustomCssSectionHeader'],
             'ccwp',
         );
@@ -418,8 +418,8 @@ final class SettingsController
         register_setting('ccwp-settings', 'ccwp_custom_css', [
             'type' => 'string',
             'description' => __(
-                'Custom CSS appended after Curtain Call WP frontend styles.',
-                'curtain-call-wp',
+                'Custom CSS appended after Curtain Call frontend styles.',
+                'curtain-call',
             ),
             'sanitize_callback' => [self::class, 'sanitizeCustomCss'],
             'show_in_rest' => false,
@@ -428,7 +428,7 @@ final class SettingsController
 
         add_settings_field(
             'ccwp_custom_css',
-            __('Additional Styles', 'curtain-call-wp'),
+            __('Additional Styles', 'curtain-call'),
             [$this, 'renderCssField'],
             'ccwp',
             'ccwp_custom_css_section',
@@ -437,7 +437,7 @@ final class SettingsController
                 'input-name' => 'ccwp_custom_css',
                 'input-help-text' => __(
                     'Loaded right after the plugin stylesheet and color variables. Target .ccwp-main or override --ccwp-* custom properties.',
-                    'curtain-call-wp',
+                    'curtain-call',
                 ),
             ],
         );
@@ -489,7 +489,7 @@ final class SettingsController
             add_settings_error(
                 'ccwp_slug_cast_and_crew',
                 'ccwp_slug_collision',
-                __('Productions and Cast & Crew cannot use the same URL slug.', 'curtain-call-wp'),
+                __('Productions and Cast & Crew cannot use the same URL slug.', 'curtain-call'),
             );
 
             $previous = get_option('ccwp_slug_cast_and_crew', '');
@@ -545,15 +545,15 @@ final class SettingsController
     }
 
     /**
-     * Register the top-level Curtain Call WP settings page
+     * Register the top-level Curtain Call settings page
      *
      * @return void
      */
     public function addPluginSettingsPage(): void
     {
         $this->pageHook = add_menu_page(
-            __('Curtain Call WP', 'curtain-call-wp'),
-            __('Curtain Call WP', 'curtain-call-wp'),
+            __('Curtain Call', 'curtain-call'),
+            __('Curtain Call', 'curtain-call'),
             'manage_options',
             'ccwp-settings',
             [$this, 'renderPluginSettingsPage'],
@@ -573,7 +573,7 @@ final class SettingsController
         $settingsLink = sprintf(
             '<a href="%s">%s</a>',
             esc_url(admin_url('admin.php?page=ccwp-settings')),
-            esc_html__('Settings', 'curtain-call-wp'),
+            esc_html__('Settings', 'curtain-call'),
         );
 
         array_unshift($links, $settingsLink);
@@ -684,7 +684,7 @@ final class SettingsController
     { ?>
         <p><?php echo esc_html(__(
             'Customize the page headings and URL slugs for your Productions and Cast & Crew archives. Permalinks update automatically when you save (update any manual custom menu links to match).',
-            'curtain-call-wp',
+            'curtain-call',
         )); ?></p>
         <?php }
 
@@ -692,15 +692,15 @@ final class SettingsController
     { ?>
         <p><?php echo esc_html(__(
             'Customize the colors used throughout the plugin\'s frontend templates. Leave any field empty to inherit your active theme\'s colors.',
-            'curtain-call-wp',
+            'curtain-call',
         )); ?></p>
         <?php }
 
     public function renderCustomCssSectionHeader(): void
     { ?>
         <p><?php echo esc_html(__(
-            'Add custom CSS to fine-tune Curtain Call WP templates without editing your theme.',
-            'curtain-call-wp',
+            'Add custom CSS to fine-tune Curtain Call templates without editing your theme.',
+            'curtain-call',
         )); ?></p>
         <?php }
 

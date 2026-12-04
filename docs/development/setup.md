@@ -1,6 +1,6 @@
 # Local Development Setup
 
-This guide gets CurtainCallWP running locally inside a Docker-based WordPress site at `http://wpsite.test`.
+This guide gets Curtain Call running locally inside a Docker-based WordPress site at `http://wpsite.test`.
 
 ## Prerequisites
 
@@ -49,7 +49,7 @@ This guide gets CurtainCallWP running locally inside a Docker-based WordPress si
 
 5. **Open WordPress:**
    - The container entrypoint automatically runs `docker/wp-setup.sh` via WP-CLI on first boot: installs WordPress,
-     creates the `admin` user (`password` / `admin@example.com`), activates **CurtainCallWP** and the **Curtain Call
+     creates the `admin` user (`password` / `admin@example.com`), activates **Curtain Call** and the **Curtain Call
      Basic** theme (`dev/theme/`), creates **Home** and **Blog** pages, and configures the **Primary** menu (**Home**,
      **Blog**, **Productions**, **Talent**).
    - Visit `http://wpsite.test` (admin at `http://wpsite.test/wp-admin`).
@@ -95,7 +95,7 @@ WordPress debug constants (`WP_DEBUG_LOG`, `WP_DEBUG_DISPLAY`, `SCRIPT_DEBUG`, `
 
 | Script | What it does |
 |---|---|
-| `scripts/build.sh [version]` | Builds production PHP + JS assets and packages `curtaincallwp.zip` (or `curtaincallwp-<version>.zip`) |
+| `scripts/build.sh [version]` | Builds production PHP + JS assets and packages `curtaincall.zip` (or `curtaincall-<version>.zip`) |
 | `scripts/plugin.sh "<cmd>"` | Runs a shell command inside the WordPress container's plugin directory |
 | `scripts/mago.sh <args>` | Runs `vendor/bin/mago` against `mago.toml` from anywhere in the repo |
 | `scripts/clear-built-assets.sh` | Empties `assets/{admin,fonts,frontend}` and recreates their `.gitignore` files |

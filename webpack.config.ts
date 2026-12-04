@@ -80,24 +80,24 @@ const config: WebpackConfiguration = {
     ...defaultConfig,
     entry: {
         // Admin React bundles
-        'admin/curtain-call-wp-castcrew-metaboxes': path.resolve(
+        'admin/curtain-call-castcrew-metaboxes': path.resolve(
             rootDir,
             'resources/js/admin/castcrew-metaboxes.tsx',
         ),
-        'admin/curtain-call-wp-production-metaboxes': path.resolve(
+        'admin/curtain-call-production-metaboxes': path.resolve(
             rootDir,
             'resources/js/admin/production-metaboxes.tsx',
         ),
-        'admin/curtain-call-wp-sidebar': path.resolve(
+        'admin/curtain-call-sidebar': path.resolve(
             rootDir,
             'resources/js/admin/sidebar.tsx',
         ),
         // Stylesheets
-        'admin/curtain-call-wp-admin': path.resolve(
+        'admin/curtain-call-admin': path.resolve(
             rootDir,
             'resources/styles/admin/plugin.css',
         ),
-        'frontend/curtain-call-wp-frontend': path.resolve(
+        'frontend/curtain-call-frontend': path.resolve(
             rootDir,
             'resources/styles/frontend/plugin.css',
         ),

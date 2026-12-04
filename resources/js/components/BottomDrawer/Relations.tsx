@@ -5,7 +5,6 @@ import CastCrewData from '../../data/CastCrewData';
 import ProductionData from '../../data/ProductionData';
 import PostType from '../../enums/PostType';
 import {AttachData, DetachData} from '../../stores/relations-store';
-import {TEXT_DOMAIN} from '../../utils/constants';
 import CastCrewRelations from './CastCrewRelations';
 import ProductionRelations from './ProductionRelations';
 
@@ -43,8 +42,8 @@ const Relations: FC<RelationsProps> = ({
             <p className="ccwp-drawer-empty-message">
                 {sprintf(
                     /* translators: %s: the type of relation (e.g., "cast", "crew", "productions") */
-                    __('No %s attached yet. Use the sidebar to attach.', TEXT_DOMAIN),
-                    (title || __('relations', TEXT_DOMAIN)).toLowerCase()
+                    __('No %s attached yet. Use the sidebar to attach.', 'curtain-call'),
+                    (title || __('relations', 'curtain-call')).toLowerCase()
                 )}
             </p>
         );
@@ -53,7 +52,7 @@ const Relations: FC<RelationsProps> = ({
     if (!postId) {
         return (
             <p className="ccwp-drawer-empty-message">
-                {__('Invalid Post Id', TEXT_DOMAIN)}
+                {__('Invalid Post Id', 'curtain-call')}
             </p>
         );
     }
@@ -86,7 +85,7 @@ const Relations: FC<RelationsProps> = ({
 
     return (
         <p className="ccwp-drawer-empty-message">
-            {__('Invalid Post Type', TEXT_DOMAIN)}
+            {__('Invalid Post Type', 'curtain-call')}
         </p>
     );
 };

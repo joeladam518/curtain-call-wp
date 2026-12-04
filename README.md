@@ -1,4 +1,4 @@
-# CurtainCallWP
+# Curtain Call
 
 A free WordPress plugin for theatre companies to showcase their **Productions** and **Cast & Crew** — and link them
 together so visitors can browse who appeared in or worked on every show.
@@ -14,7 +14,7 @@ together so visitors can browse who appeared in or worked on every show.
 - **Gutenberg & Classic Editor support:** Manage details and credits natively in the WordPress Block Editor (sidebar
   panel and bottom drawer) or in the Classic Editor via metaboxes.
 - **Theme-agnostic & customizable:** Designed to work cleanly with any WordPress classic or block theme (light or dark).
-  Customize brand colors and add Custom CSS from the **Curtain Call WP** admin menu, override `--ccwp-*` CSS custom
+  Customize brand colors and add Custom CSS from the **Curtain Call** admin menu, override `--ccwp-*` CSS custom
   properties, or drop custom templates into your theme.
 
 ## Requirements
@@ -24,18 +24,18 @@ together so visitors can browse who appeared in or worked on every show.
 
 ## Installation
 
-1. Download the latest `curtaincallwp-*.zip` from the [GitHub Releases](https://github.com/joeladam518/CurtainCallWP/releases)
+1. Download the latest `curtaincall-*.zip` from the [GitHub Releases](https://github.com/joeladam518/CurtainCallWP/releases)
    page (or build it locally with `bash scripts/build.sh`).
 2. In WordPress admin, go to **Plugins → Add New → Upload Plugin** and upload the ZIP.
-3. Activate **CurtainCallWP**.
-4. Configure defaults, brand colors, and optional Custom CSS under the **Curtain Call WP** admin menu.
+3. Activate **Curtain Call**.
+4. Configure defaults, brand colors, and optional Custom CSS under the **Curtain Call** admin menu.
 
-> **WordPress.org Plugin Directory:** CurtainCallWP is being prepared for free distribution on the official
+> **WordPress.org Plugin Directory:** Curtain Call is being prepared for free distribution on the official
 > WordPress.org Plugin Directory.
 
 ## Customization
 
-- **Settings page:** Set a fallback ticket URL, override brand colors, and add Custom CSS under the **Curtain Call WP**
+- **Settings page:** Set a fallback ticket URL, override brand colors, and add Custom CSS under the **Curtain Call**
   admin menu (`wp-admin/admin.php?page=ccwp-settings`).
 - **CSS variables:** Override `--ccwp-*` tokens (colors, spacing, breakpoints) in **Appearance → Customize → Additional
   CSS** or a child theme.
@@ -64,7 +64,7 @@ See [docs/customization.md](docs/customization.md) for the full list of CSS toke
    docker compose up -d --build
    ```
 5. Open `http://wpsite.test` — first boot automatically installs WordPress (`admin` / `password`), activates
-   **CurtainCallWP** and the dev theme, and creates the starter pages and navigation menu. *(Or run
+   **Curtain Call** and the dev theme, and creates the starter pages and navigation menu. *(Or run
    `bash scripts/setup_local.sh` after step 2 to automate steps 3–4.)*
 
 phpMyAdmin runs at `http://localhost:${PHP_MYADMIN_PORT:-8080}` and Mailpit at `http://localhost:8025`.
@@ -88,8 +88,8 @@ composer analyze             # Mago static analyzer
 composer guard               # Mago guard
 
 # Package plugin ZIP (repo root)
-bash scripts/build.sh        # Output: curtaincallwp.zip
-bash scripts/build.sh 0.8.0  # Output: curtaincallwp-0.8.0.zip
+bash scripts/build.sh        # Output: curtaincall.zip
+bash scripts/build.sh 0.8.0  # Output: curtaincall-0.8.0.zip
 ```
 
 ## Documentation

@@ -6,7 +6,6 @@ import {__} from '@wordpress/i18n';
 import {FC, useMemo, useState} from 'react';
 import MemberType from '../enums/MemberType';
 import PostType from '../enums/PostType';
-import {TEXT_DOMAIN} from '../utils/constants';
 import relationsStore, {
     type RelationsStoreSelectors,
     useDispatch as useRelationsDispatch,
@@ -127,7 +126,7 @@ const Sidebar: FC = () => {
             setTargetId('');
             setRole('');
             setOrder('');
-            setSuccessMessage(__('Successfully attached!', TEXT_DOMAIN));
+            setSuccessMessage(__('Successfully attached!', 'curtain-call'));
             setTimeout(() => setSuccessMessage(null), 3000);
         } catch (e) {
             console.error('Error attaching cast crew:', e);
@@ -135,11 +134,11 @@ const Sidebar: FC = () => {
     };
 
     const title = postType === PostType.Production
-        ? __('Attach Cast & Crew', TEXT_DOMAIN)
-        : __('Attach Productions', TEXT_DOMAIN);
+        ? __('Attach Cast & Crew', 'curtain-call')
+        : __('Attach Productions', 'curtain-call');
     const targetLabel = postType === PostType.Production
-        ? __('Cast/Crew Member', TEXT_DOMAIN)
-        : __('Production', TEXT_DOMAIN);
+        ? __('Cast/Crew Member', 'curtain-call')
+        : __('Production', 'curtain-call');
 
     return (
         <PluginDocumentSettingPanel
@@ -188,17 +187,17 @@ const Sidebar: FC = () => {
                     }}
                 >
                     <p style={{marginBottom: '16px', color: '#757575'}}>
-                        {__('Currently attached:', TEXT_DOMAIN)} <strong>{relations.length}</strong>
+                        {__('Currently attached:', 'curtain-call')} <strong>{relations.length}</strong>
                     </p>
 
                     <SelectControl<MemberType>
                         __next40pxDefaultSize
                         __nextHasNoMarginBottom
-                        label={__('Type', TEXT_DOMAIN)}
+                        label={__('Type', 'curtain-call')}
                         value={state.type}
                         options={[
-                            {label: __('Cast', TEXT_DOMAIN), value: MemberType.Cast},
-                            {label: __('Crew', TEXT_DOMAIN), value: MemberType.Crew},
+                            {label: __('Cast', 'curtain-call'), value: MemberType.Cast},
+                            {label: __('Crew', 'curtain-call'), value: MemberType.Crew},
                         ]}
                         onChange={type => setType(type as MemberType)}
                     />
@@ -208,24 +207,24 @@ const Sidebar: FC = () => {
                         __nextHasNoMarginBottom
                         label={targetLabel}
                         value={state.targetId.toString()}
-                        options={[{label: __('Select…', TEXT_DOMAIN), value: ''}, ...options]}
+                        options={[{label: __('Select…', 'curtain-call'), value: ''}, ...options]}
                         onChange={(val: string | null | undefined) => setTargetId(val || '')}
-                        help={__('Search and select to attach', TEXT_DOMAIN)}
+                        help={__('Search and select to attach', 'curtain-call')}
                     />
 
                     <TextControl
                         __next40pxDefaultSize
                         __nextHasNoMarginBottom
-                        label={__('Role', TEXT_DOMAIN)}
+                        label={__('Role', 'curtain-call')}
                         value={state.role}
                         onChange={setRole}
-                        placeholder={__('e.g. Hamlet, Director', TEXT_DOMAIN)}
+                        placeholder={__('e.g. Hamlet, Director', 'curtain-call')}
                     />
 
                     <TextControl
                         __next40pxDefaultSize
                         __nextHasNoMarginBottom
-                        label={__('Order', TEXT_DOMAIN)}
+                        label={__('Order', 'curtain-call')}
                         type="number"
                         value={state.order}
                         onChange={setOrder}
@@ -239,7 +238,7 @@ const Sidebar: FC = () => {
                         disabled={!state.targetId || isFetching}
                         style={{width: '100%'}}
                     >
-                        {__('Attach', TEXT_DOMAIN)}
+                        {__('Attach', 'curtain-call')}
                     </Button>
                 </div>
 
@@ -252,7 +251,7 @@ const Sidebar: FC = () => {
                         borderTop: '1px solid #ddd',
                     }}
                 >
-                    {__('View and edit attached items in the drawer below the editor.', TEXT_DOMAIN)}
+                    {__('View and edit attached items in the drawer below the editor.', 'curtain-call')}
                 </p>
             </div>
         </PluginDocumentSettingPanel>
