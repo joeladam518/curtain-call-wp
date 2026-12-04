@@ -3,7 +3,6 @@ import {Button, ComboboxControl} from '@wordpress/components';
 import {__} from '@wordpress/i18n';
 import MemberType from '../../enums/MemberType';
 import {ProductionCastCrew} from '../../types/metaboxes';
-import {TEXT_DOMAIN} from '../../utils/constants';
 import MetaboxLabelRow from '../MetaboxLabelRow';
 import Row from './Row';
 
@@ -127,9 +126,9 @@ const ProductionCastCrewMetabox: FC<ProductionCastCrewMetaboxProps> = ({
                     <ComboboxControl
                         __next40pxDefaultSize
                         __nextHasNoMarginBottom
-                        label={__('Add Cast', TEXT_DOMAIN)}
+                        label={__('Add Cast', 'curtain-call')}
                         value={state.selectedCastId}
-                        options={[{label: __('Select Cast', TEXT_DOMAIN), value: '0'}, ...options]}
+                        options={[{label: __('Select Cast', 'curtain-call'), value: '0'}, ...options]}
                         onChange={value => setSelectedCastId(value || '0')}
                     />
                 </div>
@@ -138,7 +137,7 @@ const ProductionCastCrewMetabox: FC<ProductionCastCrewMetaboxProps> = ({
                     variant="secondary"
                     onClick={() => addMember(MemberType.Cast)}
                 >
-                    {__('Add Cast', TEXT_DOMAIN)}
+                    {__('Add Cast', 'curtain-call')}
                 </Button>
             </div>
             {state.cast.length > 0 && (
@@ -172,9 +171,9 @@ const ProductionCastCrewMetabox: FC<ProductionCastCrewMetaboxProps> = ({
                 <ComboboxControl
                     __next40pxDefaultSize
                     __nextHasNoMarginBottom
-                    label={__('Add Crew', TEXT_DOMAIN)}
+                    label={__('Add Crew', 'curtain-call')}
                     value={state.selectedCrewId}
-                    options={[{label: __('Select Crew', TEXT_DOMAIN), value: '0'}, ...options]}
+                    options={[{label: __('Select Crew', 'curtain-call'), value: '0'}, ...options]}
                     onChange={value => setSelectedCrewId(value || '0')}
                 />
                 <Button
@@ -182,7 +181,7 @@ const ProductionCastCrewMetabox: FC<ProductionCastCrewMetaboxProps> = ({
                     variant="secondary"
                     onClick={() => addMember(MemberType.Crew)}
                 >
-                    {__('Add Crew', TEXT_DOMAIN)}
+                    {__('Add Crew', 'curtain-call')}
                 </Button>
             </div>
             {state.crew.length > 0 && (

@@ -22,7 +22,7 @@ settings_errors();
         do_settings_sections('ccwp');
 
         // output save settings button
-        submit_button(__('Save Settings', 'curtain-call-wp'));
+        submit_button(__('Save Settings', 'curtain-call'));
         ?>
     </form>
 </div>

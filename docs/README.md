@@ -1,6 +1,6 @@
-# CurtainCallWP Documentation
+# Curtain Call Documentation
 
-CurtainCallWP is a WordPress plugin for theatre companies to manage **Productions** and **Cast & Crew**, link people to
+Curtain Call is a WordPress plugin for theatre companies to manage **Productions** and **Cast & Crew**, link people to
 the shows they worked on, and customize how everything looks without being locked into a single theme.
 
 ## Guides

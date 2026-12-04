@@ -1,6 +1,6 @@
 # Project Structure
 
-CurtainCallWP uses the standard WordPress.org plugin root layout: the plugin entry file (`CurtainCall.php`),
+Curtain Call uses the standard WordPress.org plugin root layout: the plugin entry file (`CurtainCallWP.php`),
 `composer.json`, `package.json`, PHP source (`CurtainCall/`), templates (`views/`), and compiled assets (`assets/`) all
 live at the repository root. `scripts/build.sh` packages only runtime files using `scripts/exclude-from.txt`.
 
@@ -8,7 +8,7 @@ live at the repository root. `scripts/build.sh` packages only runtime files usin
 
 ```text
 curtain-call-wp/
-├── CurtainCall.php     # Main plugin entry file (WP plugin header, constants, boot)
+├── CurtainCallWP.php   # Main plugin entry file (WP plugin header, constants, boot)
 ├── functions.php       # Global helper functions (ccwp_plugin_path, ccwp_plugin_url, etc.)
 ├── functions-dev.php   # Dev-only helpers (excluded from release ZIP)
 ├── index.php           # Directory-listing guard
@@ -20,7 +20,7 @@ curtain-call-wp/
 ├── CurtainCall/        # PSR-4 PHP source (namespace CurtainCall\) — ships in ZIP
 ├── views/              # PHP templates (admin/ and frontend/) — ships in ZIP
 ├── assets/             # COMPILED JS, CSS, .asset.php, and fonts — NEVER edit directly
-├── languages/          # Translation files (text domain: curtain-call-wp) — ships in ZIP
+├── languages/          # Translation files (text domain: curtain-call) — ships in ZIP
 ├── vendor/             # Composer packages (prod build strips dev deps) — ships in ZIP
 ├── resources/          # Frontend & admin source files (TypeScript, React, CSS, images)
 ├── stubs/              # WordPress constant stubs for Mago static analysis (not shipped)

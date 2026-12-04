@@ -11,7 +11,7 @@ final class Asset
     /**
      * Load the generated WordPress asset manifest (.asset.php) for a built asset.
      *
-     * @param string $relativePath Path relative to plugin/assets/ without extension (e.g. 'admin/curtain-call-wp-sidebar')
+     * @param string $relativePath Path relative to plugin/assets/ without extension (e.g. 'admin/curtain-call-sidebar')
      * @return array{dependencies: list<string>, version: string}
      */
     public static function manifest(string $relativePath): array

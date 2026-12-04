@@ -3,7 +3,6 @@ import {__} from '@wordpress/i18n';
 import {FC} from 'react';
 import MemberType from '../../enums/MemberType';
 import {CastCrewProduction} from '../../types/metaboxes';
-import {TEXT_DOMAIN} from '../../utils/constants';
 
 type UpdateData = {
     role?: string;
@@ -72,7 +71,7 @@ const Row: FC<RowProps> = ({
                         value={production.role || ''}
                         onChange={val => onUpdate?.(production.type, production.ID, {role: val})}
                         name={`${inputName}[${production.ID}][role]`}
-                        placeholder={__('role', TEXT_DOMAIN)}
+                        placeholder={__('role', 'curtain-call')}
                     />
                 </div>
                 <div className="ccwp-col billing-col" style={{flex: '0 0 100px'}}>
@@ -87,7 +86,7 @@ const Row: FC<RowProps> = ({
                             {order: val === '' ? undefined : parseInt(val, 10)}
                         )}
                         name={`${inputName}[${production.ID}][custom_order]`}
-                        placeholder={__('order', TEXT_DOMAIN)}
+                        placeholder={__('order', 'curtain-call')}
                     />
                 </div>
                 <div className="ccwp-col action-col">
@@ -96,7 +95,7 @@ const Row: FC<RowProps> = ({
                         isDestructive
                         onClick={() => onRemove?.(production.type, production.ID)}
                     >
-                        {__('Delete', TEXT_DOMAIN)}
+                        {__('Delete', 'curtain-call')}
                     </Button>
                 </div>
             </div>

@@ -1,12 +1,12 @@
 # Architecture
 
-CurtainCallWP uses a controller-and-model PHP architecture paired with React (`@wordpress/*`) admin UIs that work in
+Curtain Call uses a controller-and-model PHP architecture paired with React (`@wordpress/*`) admin UIs that work in
 both **Gutenberg** and the **Classic Editor**.
 
 ## Bootstrap flow
 
 ```text
-CurtainCall.php
+CurtainCallWP.php
   ├── Defines constants (CCWP_PLUGIN_NAME, CCWP_PLUGIN_VERSION, CCWP_PLUGIN_PATH, CCWP_TEXT_DOMAIN, CCWP_DEBUG)
   ├── Loads vendor/autoload.php (PSR-4 CurtainCall\ + functions.php)
   ├── CurtainCall::registerLifeCycleHooks(__FILE__)  → Activator, Deactivator, Uninstaller
@@ -28,7 +28,7 @@ All WordPress actions and filters are wired centrally inside `CurtainCall/Curtai
 | `AdminController` | Enqueues admin CSS, Classic/Gutenberg JS bundles, localizes `CCWP_DATA`/`CCWP_SETTINGS`, auto-generates post titles on save |
 | `AdminProductionMetaboxController` | Registers & saves Production Details metabox and (Classic Editor only) Cast & Crew assignment metabox |
 | `AdminCastCrewMetaboxController` | Registers & saves Cast & Crew Details metabox and (Classic Editor only) Productions assignment metabox |
-| `SettingsController` | Registers top-level `Curtain Call WP` admin menu (`admin.php?page=ccwp-settings`), Plugins action link, Settings API sections/fields (links, brand colors, CodeMirror Custom CSS), and picker/editor assets |
+| `SettingsController` | Registers top-level `Curtain Call` admin menu (`admin.php?page=ccwp-settings`), Plugins action link, Settings API sections/fields (links, brand colors, CodeMirror Custom CSS), and picker/editor assets |
 | `FrontendController` | Enqueues frontend CSS + FontAwesome + inline brand color CSS vars + sanitized Custom CSS; loads fallback single/archive templates when classic or block themes don't override them |
 | `RelationsRestController` | Exposes `ccwp/v1` REST endpoints for reading, attaching (upsert), and detaching Production ↔ Cast & Crew links |
 

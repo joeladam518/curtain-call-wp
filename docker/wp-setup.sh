@@ -49,7 +49,7 @@ if ! wp_cli core is-installed > /dev/null 2>&1; then
     echo "[wp-setup] Installing WordPress at ${SITE_URL}..."
     wp_cli core install \
         --url="$SITE_URL" \
-        --title="Curtain Call WP" \
+        --title="Curtain Call" \
         --admin_user="admin" \
         --admin_password="password" \
         --admin_email="admin@example.com" \
@@ -60,9 +60,9 @@ if ! wp_cli core is-installed > /dev/null 2>&1; then
     FLUSH_NEEDED=1
 fi
 
-# 2. Ensure CurtainCallWP plugin is active
+# 2. Ensure Curtain Call plugin (CurtainCallWP folder) is active
 if ! wp_cli plugin is-active CurtainCallWP > /dev/null 2>&1; then
-    echo "[wp-setup] Activating CurtainCallWP plugin..."
+    echo "[wp-setup] Activating Curtain Call plugin..."
     wp_cli plugin activate CurtainCallWP
     FLUSH_NEEDED=1
 fi
@@ -82,7 +82,7 @@ if [ -z "$HOME_PAGE_ID" ]; then
         --post_status=publish \
         --post_title="Home" \
         --post_name="home" \
-        --post_content="<!-- wp:paragraph --><p>Welcome to the CurtainCallWP local development site.</p><!-- /wp:paragraph -->" \
+        --post_content="<!-- wp:paragraph --><p>Welcome to the Curtain Call local development site.</p><!-- /wp:paragraph -->" \
         --porcelain)
 fi
 

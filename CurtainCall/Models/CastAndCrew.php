@@ -87,7 +87,7 @@ class CastAndCrew extends CurtainCallPost
         $heading = get_option('ccwp_heading_cast_and_crew', '');
         $trimmed = is_string($heading) ? trim($heading) : '';
 
-        return $trimmed !== '' ? $trimmed : __('Cast and Crew', 'curtain-call-wp');
+        return $trimmed !== '' ? $trimmed : __('Cast and Crew', 'curtain-call');
     }
 
     /**
@@ -109,21 +109,21 @@ class CastAndCrew extends CurtainCallPost
     public static function getConfig(): array
     {
         return [
-            'description' => __('The Cast and Crew for your productions', 'curtain-call-wp'),
+            'description' => __('The Cast and Crew for your productions', 'curtain-call'),
             'labels' => [
-                'name' => _x('Cast and Crew', 'post type general name', 'curtain-call-wp'),
-                'singular_name' => _x('Cast or Crew', 'post type singular name', 'curtain-call-wp'),
-                'add_new' => _x('Add New', 'Cast or Crew', 'curtain-call-wp'),
-                'add_new_item' => __('Add New cast or crew', 'curtain-call-wp'),
-                'edit_item' => __('Edit cast or crew', 'curtain-call-wp'),
-                'new_item' => __('New cast or crew', 'curtain-call-wp'),
-                'all_items' => __('All cast and crew', 'curtain-call-wp'),
-                'view_item' => __('View cast or crew', 'curtain-call-wp'),
-                'search_items' => __('Search cast and crew', 'curtain-call-wp'),
-                'not_found' => __('No cast or crew found', 'curtain-call-wp'),
-                'not_found_in_trash' => __('No cast or crew found in the Trash', 'curtain-call-wp'),
+                'name' => _x('Cast and Crew', 'post type general name', 'curtain-call'),
+                'singular_name' => _x('Cast or Crew', 'post type singular name', 'curtain-call'),
+                'add_new' => _x('Add New', 'Cast or Crew', 'curtain-call'),
+                'add_new_item' => __('Add New cast or crew', 'curtain-call'),
+                'edit_item' => __('Edit cast or crew', 'curtain-call'),
+                'new_item' => __('New cast or crew', 'curtain-call'),
+                'all_items' => __('All cast and crew', 'curtain-call'),
+                'view_item' => __('View cast or crew', 'curtain-call'),
+                'search_items' => __('Search cast and crew', 'curtain-call'),
+                'not_found' => __('No cast or crew found', 'curtain-call'),
+                'not_found_in_trash' => __('No cast or crew found in the Trash', 'curtain-call'),
                 'parent_item_colon' => '',
-                'menu_name' => __('Cast and Crew', 'curtain-call-wp'),
+                'menu_name' => __('Cast and Crew', 'curtain-call'),
             ],
             'public' => true,
             'show_in_rest' => true,
@@ -213,7 +213,7 @@ class CastAndCrew extends CurtainCallPost
             if (isset($this->hometown)) {
                 return sprintf(
                     /* translators: 1: formatted birth date, 2: hometown */
-                    __('Born on %1$s in %2$s.', 'curtain-call-wp'),
+                    __('Born on %1$s in %2$s.', 'curtain-call'),
                     $birthday,
                     $this->hometown,
                 );
@@ -221,7 +221,7 @@ class CastAndCrew extends CurtainCallPost
 
             return sprintf(
                 /* translators: %s: formatted birth date */
-                __('Born on %s.', 'curtain-call-wp'),
+                __('Born on %s.', 'curtain-call'),
                 $birthday,
             );
         }
@@ -229,7 +229,7 @@ class CastAndCrew extends CurtainCallPost
         if (isset($this->hometown)) {
             return sprintf(
                 /* translators: %s: hometown */
-                __('Born in %s.', 'curtain-call-wp'),
+                __('Born in %s.', 'curtain-call'),
                 $this->hometown,
             );
         }

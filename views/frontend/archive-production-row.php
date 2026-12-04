@@ -37,7 +37,7 @@ $ccwp_ticket_url = $production->getTicketUrl();
                 <a href="<?php echo esc_url(
                     $ccwp_ticket_url,
                 ); ?>" class="ccwp-btn" target="_blank" rel="noopener noreferrer">
-                    <?php esc_html_e('Get Tickets', 'curtain-call-wp'); ?>
+                    <?php esc_html_e('Get Tickets', 'curtain-call'); ?>
                 </a>
             <?php endif; ?>
         </div>
@@ -45,7 +45,7 @@ $ccwp_ticket_url = $production->getTicketUrl();
         <div class="ccwp-container">
             <?php if ($chronological_state === 'current'): ?>
                 <div>
-                    <span class="now-showing"><?php esc_html_e('Now Showing', 'curtain-call-wp'); ?></span>
+                    <span class="now-showing"><?php esc_html_e('Now Showing', 'curtain-call'); ?></span>
             <?php endif; ?>
 
             <span class="production-dates">

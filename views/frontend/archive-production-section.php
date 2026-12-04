@@ -20,9 +20,9 @@ $wp_query->rewind_posts();
 <?php if ($wp_query->post_count > 0): ?>
     <div class="ccwp-section ccwp-<?php echo esc_attr($chronological_state); ?>-productions-section">
         <?php if ($chronological_state === 'future'): ?>
-            <h2><?php esc_html_e('Upcoming Shows', 'curtain-call-wp'); ?></h2>
+            <h2><?php esc_html_e('Upcoming Shows', 'curtain-call'); ?></h2>
         <?php elseif ($chronological_state === 'past'): ?>
-            <h2><?php esc_html_e('Production History', 'curtain-call-wp'); ?></h2>
+            <h2><?php esc_html_e('Production History', 'curtain-call'); ?></h2>
         <?php endif; ?>
 
         <?php

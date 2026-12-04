@@ -36,7 +36,7 @@ View::renderHeader('single');
         <div class="ccwp-main-content-container">
             <div class="ccwp-breadcrumbs">
                 <a class="ccwp-breadcrumb" href="<?php echo esc_url(home_url('/')); ?>">
-                    <?php esc_html_e('Home', 'curtain-call-wp'); ?>
+                    <?php esc_html_e('Home', 'curtain-call'); ?>
                 </a>
                 <span class="ccwp-breadcrumb-spacer">/</span>
                 <a class="ccwp-breadcrumb" href="<?php echo esc_url($ccwp_productions_url); ?>">
@@ -66,7 +66,7 @@ View::renderHeader('single');
                                 <div class="show-dates-container">
                                     <?php if ($ccwp_production->isCurrent()): ?>
                                         <div class="now-showing-label">
-                                            <?php esc_html_e('Now Showing', 'curtain-call-wp'); ?>
+                                            <?php esc_html_e('Now Showing', 'curtain-call'); ?>
                                         </div>
                                     <?php endif; ?>
                                     <div class="ccwp-row">
@@ -80,7 +80,7 @@ View::renderHeader('single');
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                             >
-                                                <?php esc_html_e('Get Tickets', 'curtain-call-wp'); ?>
+                                                <?php esc_html_e('Get Tickets', 'curtain-call'); ?>
                                             </a>
                                         <?php endif; ?>
                                     </div>

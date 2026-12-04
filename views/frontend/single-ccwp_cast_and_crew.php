@@ -30,7 +30,7 @@ View::renderHeader('single');
         <div class="ccwp-main-content-container">
             <div class="ccwp-breadcrumbs">
                 <a class="ccwp-breadcrumb" href="<?php echo esc_url(home_url('/')); ?>">
-                    <?php esc_html_e('Home', 'curtain-call-wp'); ?>
+                    <?php esc_html_e('Home', 'curtain-call'); ?>
                 </a>
                 <span class="ccwp-breadcrumb-spacer">/</span>
                 <a class="ccwp-breadcrumb" href="<?php echo esc_url($ccwp_cast_crew_url); ?>">
@@ -80,7 +80,7 @@ View::renderHeader('single');
                         <?php if (isset($ccwp_castcrew->website_link) || $ccwp_castcrew->hasSocialMedia()): ?>
                             <h4 class="connect-with-castcrew"><?php echo esc_html(sprintf(
                                 /* translators: %s: cast or crew member's first name */
-                                __('Connect with %s!', 'curtain-call-wp'),
+                                __('Connect with %s!', 'curtain-call'),
                                 $ccwp_castcrew->name_first,
                             )); ?></h4>
                         <?php endif; ?>

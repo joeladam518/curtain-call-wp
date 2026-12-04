@@ -1,6 +1,6 @@
 # Database Design
 
-CurtainCallWP stores content using WordPress's native post/meta/taxonomy tables and adds **one custom pivot table** to
+Curtain Call stores content using WordPress's native post/meta/taxonomy tables and adds **one custom pivot table** to
 model the many-to-many relationship between Productions and Cast & Crew (with role, type, and billing order).
 
 ## Entity relationship

@@ -3,7 +3,6 @@ import {Button, ComboboxControl, SelectControl, TextControl} from '@wordpress/co
 import {__} from '@wordpress/i18n';
 import MemberType from '../../enums/MemberType';
 import {CastCrewProduction} from '../../types/metaboxes';
-import {TEXT_DOMAIN} from '../../utils/constants';
 import MetaboxLabelRow from '../MetaboxLabelRow';
 import Row from './Row';
 
@@ -139,34 +138,34 @@ const CastCrewProductionsMetabox: FC<CastCrewProductionsMetaboxProps> = ({
                 <ComboboxControl
                     __next40pxDefaultSize
                     __nextHasNoMarginBottom
-                    label={__('Production', TEXT_DOMAIN)}
+                    label={__('Production', 'curtain-call')}
                     value={state.selectedProductionId}
-                    options={[{label: __('Select Production', TEXT_DOMAIN), value: '0'}, ...options]}
+                    options={[{label: __('Select Production', 'curtain-call'), value: '0'}, ...options]}
                     onChange={value => setSelectedProductionId(value || '0')}
                 />
                 <SelectControl<MemberType>
                     __next40pxDefaultSize
                     __nextHasNoMarginBottom
-                    label={__('Type', TEXT_DOMAIN)}
+                    label={__('Type', 'curtain-call')}
                     value={state.selectedType}
                     options={[
-                        {label: __('Cast', TEXT_DOMAIN), value: MemberType.Cast},
-                        {label: __('Crew', TEXT_DOMAIN), value: MemberType.Crew},
+                        {label: __('Cast', 'curtain-call'), value: MemberType.Cast},
+                        {label: __('Crew', 'curtain-call'), value: MemberType.Crew},
                     ]}
                     onChange={value => setSelectedType(value as MemberType)}
                 />
                 <TextControl
                     __next40pxDefaultSize
                     __nextHasNoMarginBottom
-                    label={__('Role', TEXT_DOMAIN)}
+                    label={__('Role', 'curtain-call')}
                     value={state.role}
                     onChange={value => setRole(value)}
-                    placeholder={__('e.g. Hamlet, Director', TEXT_DOMAIN)}
+                    placeholder={__('e.g. Hamlet, Director', 'curtain-call')}
                 />
                 <TextControl
                     __next40pxDefaultSize
                     __nextHasNoMarginBottom
-                    label={__('Order', TEXT_DOMAIN)}
+                    label={__('Order', 'curtain-call')}
                     type="number"
                     value={state.order}
                     onChange={value => setOrder(parseInt(value, 10) || 0)}
@@ -177,7 +176,7 @@ const CastCrewProductionsMetabox: FC<CastCrewProductionsMetaboxProps> = ({
                     variant="secondary"
                     onClick={() => addProduction()}
                 >
-                    {__('Add Production', TEXT_DOMAIN)}
+                    {__('Add Production', 'curtain-call')}
                 </Button>
             </div>
 

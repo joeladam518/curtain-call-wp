@@ -1,12 +1,12 @@
 # Customization & Theming
 
-CurtainCallWP is **theme-agnostic**: it adapts to both classic themes and modern WordPress block themes (light or dark)
+Curtain Call is **theme-agnostic**: it adapts to both classic themes and modern WordPress block themes (light or dark)
 out of the box, while giving theatre companies three layers of customization — from zero-code color pickers up to full
 template overrides.
 
-## Layer 1: Plugin Settings (`Curtain Call WP` admin menu)
+## Layer 1: Plugin Settings (`Curtain Call` admin menu)
 
-Under the top-level **Curtain Call WP** menu in wp-admin (`wp-admin/admin.php?page=ccwp-settings`), site admins can
+Under the top-level **Curtain Call** menu in wp-admin (`wp-admin/admin.php?page=ccwp-settings`), site admins can
 configure:
 
 - **Links**
@@ -40,7 +40,7 @@ All spacing, breakpoints, layout containers, z-index layers, and semantic colors
 `resources/styles/shared/variables.css`. All frontend resets (`box-sizing`, heading pseudo-elements, responsive images)
 are scoped strictly inside `.ccwp-main` so they never bleed into your theme's header or footer.
 
-You can override any token in **Curtain Call WP → Custom CSS**, **Appearance → Customize → Additional CSS**, or your
+You can override any token in **Curtain Call → Custom CSS**, **Appearance → Customize → Additional CSS**, or your
 child theme stylesheet:
 
 ```css

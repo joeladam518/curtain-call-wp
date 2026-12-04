@@ -31,7 +31,7 @@ if (!defined('ABSPATH')) {
             <?php endif; ?>
             <?php if ($defaultColor !== ''): ?>
                 <span class="ccwp-default-color-hint">
-                    <?php esc_html_e('Default:', 'curtain-call-wp'); ?>
+                    <?php esc_html_e('Default:', 'curtain-call'); ?>
                     <span
                         class="ccwp-color-swatch"
                         style="background-color: <?php echo esc_attr($defaultColor); ?>;"

@@ -17,10 +17,10 @@ View::renderHeader();
         <h1 class="ccwp-page-heading"><?php echo esc_html(Production::getArchiveHeading()); ?></h1>
         <?php if (!have_posts()): ?>
             <div class="ccwp-container">
-                <h2><?php esc_html_e('Sorry!', 'curtain-call-wp'); ?></h2>
+                <h2><?php esc_html_e('Sorry!', 'curtain-call'); ?></h2>
                 <p><?php esc_html_e(
                     'There are currently no productions in our directory. Please check back soon!',
-                    'curtain-call-wp',
+                    'curtain-call',
                 ); ?></p>
             </div>
         <?php else: ?>

@@ -1,7 +1,7 @@
 ---
 name: db-migration
 description: >-
-  Safely create or update CurtainCallWP's custom WordPress database table ({prefix}ccwp_castandcrew_production) using
+  Safely create or update Curtain Call's custom WordPress database table ({prefix}ccwp_castandcrew_production) using
   versioned, idempotent migrations and dbDelta(). Use when adding/renaming/dropping columns, adding keys or indexes,
   backfilling pivot data, or setting up the plugin's DB migrator. Not for WordPress post meta or wp_options changes.
 ---
@@ -11,7 +11,7 @@ description: >-
 WordPress's `register_activation_hook()` **does not run when a plugin is updated** — it only runs on manual activation.
 Because of that, every schema change needs a versioned upgrade path driven by `ccwp_db_version` in `wp_options`.
 
-## How CurtainCallWP runs migrations
+## How Curtain Call runs migrations
 
 1. **Schema version constant:** Track the database schema version separately from `CCWP_PLUGIN_VERSION` (e.g.,
    `Migrator::DB_VERSION`) so normal code releases don't re-run schema work.
@@ -96,7 +96,7 @@ Always test **both** scenarios locally in Docker (`http://wpsite.test`):
    - Reload again and verify the migration does **not** re-run (no errors in `wp-content/debug.log`).
 2. **Fresh install path:**
    - Drop the table and delete `ccwp_db_version` (or deactivate/re-activate on a clean DB).
-   - Activate CurtainCallWP and verify `SHOW CREATE TABLE` matches the exact same schema as the upgraded table.
+   - Activate Curtain Call and verify `SHOW CREATE TABLE` matches the exact same schema as the upgraded table.
 3. **Run code quality checks:**
    ```bash
    composer lint && composer analyze

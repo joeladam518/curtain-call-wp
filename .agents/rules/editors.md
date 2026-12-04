@@ -13,7 +13,7 @@ paths:
 
 # Gutenberg & Classic Editor compatibility
 
-CurtainCallWP must stay modern for the WordPress block editor (Gutenberg) **and** remain backward compatible with the Classic Editor (and older editor setups) as much as possible.
+Curtain Call must stay modern for the WordPress block editor (Gutenberg) **and** remain backward compatible with the Classic Editor (and older editor setups) as much as possible.
 
 ## How the two editors work here
 

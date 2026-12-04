@@ -25,10 +25,10 @@ View::renderHeader();
         </h1>
         <?php if (!$ccwp_query->have_posts()): ?>
             <div class="ccwp-container">
-                <h2><?php esc_html_e('Sorry!', 'curtain-call-wp'); ?></h2>
+                <h2><?php esc_html_e('Sorry!', 'curtain-call'); ?></h2>
                 <p><?php esc_html_e(
                     'There are currently no cast or crew members in our directory. Please check back soon!',
-                    'curtain-call-wp',
+                    'curtain-call',
                 ); ?></p>
             </div>
         <?php else: ?>
