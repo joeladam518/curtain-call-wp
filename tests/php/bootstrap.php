@@ -11,7 +11,7 @@ if (!defined('CCWP_PLUGIN_NAME')) {
 }
 
 if (!defined('CCWP_PLUGIN_VERSION')) {
-    define('CCWP_PLUGIN_VERSION', '0.8.0');
+    define('CCWP_PLUGIN_VERSION', '0.8.1');
 }
 
 if (!defined('CCWP_PLUGIN_PATH')) {
