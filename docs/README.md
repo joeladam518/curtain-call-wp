@@ -22,9 +22,3 @@ the shows they worked on, and customize how everything looks without being locke
   `ccwp_castandcrew_production` pivot table.
 - **[Customization & Theming](customization.md)** — Settings page branding options, `--ccwp-*` CSS custom properties,
   custom CSS, and theme template overrides.
-- **[WordPress.org Submission Checklist](wordpress-org-submission.md)** — pre-submission slug/username steps, Plugin
-  Check verification command, and required SVN icon/banner/screenshot specs.
-- **[Modernization Roadmap](roadmap.md)** — completed modernization phases (Node 26, TypeScript 6, `@wordpress/scripts`
-  Webpack, PHP 8.3+, theme-agnostic frontend, WordPress.org readiness).
-- **[Admin Editor UX & Testing Plan](admin-ux-and-testing-plan.md)** — planned Gutenberg + Classic Editor UX overhaul,
-  control fixes, and `tests/js/` (Jest + Testing Library) + `tests/php/` (PHPUnit) test setup.

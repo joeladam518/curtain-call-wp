@@ -102,7 +102,6 @@ Full developer and architecture docs live in [`docs/`](docs/README.md):
 - [Architecture](docs/architecture.md)
 - [Database Design](docs/database.md)
 - [Customization & Theming](docs/customization.md)
-- [Modernization Roadmap](docs/roadmap.md)
 
 ## License
 

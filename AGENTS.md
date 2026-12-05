@@ -75,4 +75,4 @@ bash scripts/build.sh        # builds curtaincall.zip (optional version arg: scr
 - **Subagent**: `convention-reviewer` checks a diff for hand-synced partners and rules linters can't see (paired in
   `.agents/agents/` and `.claude/agents/`).
 - **Docs**: `docs/README.md` indexes `docs/development/` (`setup.md`, `project-structure.md`, `tooling.md`),
-  `docs/architecture.md`, `docs/database.md`, `docs/customization.md`, and `docs/roadmap.md`.
+  `docs/architecture.md`, `docs/database.md`, and `docs/customization.md`.
