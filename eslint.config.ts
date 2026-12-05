@@ -22,6 +22,7 @@ export default defineConfig([
             'node_modules/**',
             'public/**',
             'stubs/**',
+            'tests/php/**',
             'vendor/**',
             'views/**',
         ],
@@ -248,16 +249,32 @@ export default defineConfig([
         },
     },
     {
-        files: ['resources/js/**/*.{ts,tsx}'],
+        files: [
+            'resources/js/**/*.{ts,tsx}',
+            'tests/js/**/*.{ts,tsx}',
+        ],
         extends: [
             eslintReact.configs['recommended-typescript'],
             reactHooks.configs.flat.recommended,
         ],
     },
     {
-        files: ['resources/js/**/*.tsx'],
+        files: [
+            'resources/js/**/*.tsx',
+            'tests/js/**/*.tsx',
+        ],
         rules: {
             '@stylistic/multiline-ternary': 'off',
+        },
+    },
+    {
+        files: ['tests/js/**/*.{ts,tsx}'],
+        languageOptions: {
+            globals: {
+                ...esGlobal,
+                ...globals.browser,
+                ...globals.jest,
+            },
         },
     },
     {

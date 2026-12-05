@@ -54,3 +54,7 @@
 - *.js.map
 - *.css.map
 - assets/**/.gitignore
+- tests/
+- jest.config.*
+- phpunit.xml*
+- .phpunit.result.cache

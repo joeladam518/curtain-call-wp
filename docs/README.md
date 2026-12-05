@@ -26,3 +26,5 @@ the shows they worked on, and customize how everything looks without being locke
   Check verification command, and required SVN icon/banner/screenshot specs.
 - **[Modernization Roadmap](roadmap.md)** — completed modernization phases (Node 26, TypeScript 6, `@wordpress/scripts`
   Webpack, PHP 8.3+, theme-agnostic frontend, WordPress.org readiness).
+- **[Admin Editor UX & Testing Plan](admin-ux-and-testing-plan.md)** — planned Gutenberg + Classic Editor UX overhaul,
+  control fixes, and `tests/js/` (Jest + Testing Library) + `tests/php/` (PHPUnit) test setup.

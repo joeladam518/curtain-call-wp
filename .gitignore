@@ -71,3 +71,6 @@ assets/*.hot-update.*
 .AppleDouble
 .LSOverride
 __MACOSX
+
+# Test caches
+.phpunit.result.cache

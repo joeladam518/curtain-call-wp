@@ -1,208 +1,88 @@
-import {FC, useState} from 'react';
-import {Button, ComboboxControl, SelectControl, TextControl} from '@wordpress/components';
-import {__} from '@wordpress/i18n';
+import {type FC, useCallback, useState} from 'react';
 import MemberType from '../../enums/MemberType';
-import {CastCrewProduction} from '../../types/metaboxes';
-import MetaboxLabelRow from '../MetaboxLabelRow';
-import Row from './Row';
-
-type UpdateData = {
-    role?: string;
-    order?: number;
-};
-
-export type MetaboxState = {
-    cast: CastCrewProduction[];
-    crew: CastCrewProduction[];
-    selectedProductionId: string;
-    selectedType: MemberType;
-    role: string;
-    order: number;
-};
+import {type CastCrewProduction} from '../../types/metaboxes';
+import {extractDateYear} from '../../utils/auto-title';
+import RelationsPanel from '../RelationsPanel';
+import {
+    type RelationAttachPayload,
+    type RelationItem,
+    type RelationOption,
+    type RelationRemovePayload,
+    type RelationUpdatePayload,
+} from '../RelationsPanel/types';
 
 export type CastCrewProductionsMetaboxProps = {
     castCrewId: number | null;
-    options: ({label: string; value: string})[];
+    options: RelationOption[];
     productions: CastCrewProduction[];
 };
 
-const CastCrewProductionsMetabox: FC<CastCrewProductionsMetaboxProps> = ({
-    castCrewId,
-    options = [],
-    productions: initialProductions,
-}) => {
-    const [state, setMetaboxState] = useState<MetaboxState>({
-        cast: initialProductions?.filter(p => p.type === MemberType.Cast) as CastCrewProduction[] ?? [],
-        crew: initialProductions?.filter(p => p.type === MemberType.Crew) as CastCrewProduction[] ?? [],
-        selectedProductionId: '0',
-        selectedType: MemberType.Cast,
-        role: '',
-        order: 0,
-    });
-
-    const setCast = (cast: CastCrewProduction<MemberType.Cast>[]) => setMetaboxState(
-        current => ({...current, cast})
-    );
-    const addCast = (cast: CastCrewProduction<MemberType.Cast>) => setMetaboxState((current) => {
-        const castProductions = [...current.cast];
-        castProductions.push(cast);
-        return {...current, cast: castProductions};
-    });
-    const setCrew = (crew: CastCrewProduction<MemberType.Crew>[]) => setMetaboxState(
-        current => ({...current, crew})
-    );
-    const addCrew = (crew: CastCrewProduction<MemberType.Crew>) => setMetaboxState((current) => {
-        const crewProductions = [...current.crew];
-        crewProductions.push(crew);
-        return {...current, crew: crewProductions};
-    });
-    const setSelectedProductionId = (id: string) => setMetaboxState(current => ({
-        ...current,
-        selectedProductionId: id,
+function toRelationItems(productions: CastCrewProduction[]): RelationItem[] {
+    return productions.map(prod => ({
+        id: Number(prod.ID),
+        name: prod.name || `#${prod.ID}`,
+        subtitle: extractDateYear(prod.dateStart) ?? null,
+        type: prod.type || MemberType.Cast,
+        role: prod.role ?? '',
+        order: Number(prod.order) || 0,
+        thumbnailUrl: prod.thumbnailUrl ?? null,
+        editUrl: prod.editUrl ?? null,
     }));
-    const setSelectedType = (type: MemberType) => setMetaboxState(current => ({...current, selectedType: type}));
-    const setRole = (role: string) => setMetaboxState(current => ({...current, role}));
-    const setOrder = (order: number) => setMetaboxState(current => ({...current, order}));
+}
 
-    const addProduction = () => {
-        const id = parseInt(state.selectedProductionId, 10);
+const CastCrewProductionsMetabox: FC<CastCrewProductionsMetaboxProps> = ({
+    options,
+    productions,
+}) => {
+    const [items, setItems] = useState<RelationItem[]>(() => toRelationItems(productions));
 
-        if (!id) {
-            return;
-        }
+    const handleAttach = useCallback((payload: RelationAttachPayload) => {
+        const optionLabel = options.find(opt => opt.value === String(payload.id))?.label ?? `#${payload.id}`;
 
-        const option = options.find(production => production.value === state.selectedProductionId);
-
-        if (!option) {
-            return;
-        }
-
-        const newProduction: CastCrewProduction = {
-            ID: id,
-            dateEnd: null,
-            dateStart: null,
-            name: option.label,
-            order: state.order,
-            role: state.role || null,
-            type: state.selectedType,
-        };
-
-        if (state.selectedType === MemberType.Cast) {
-            addCast(newProduction as CastCrewProduction<MemberType.Cast>);
-        } else if (state.selectedType === MemberType.Crew) {
-            addCrew(newProduction as CastCrewProduction<MemberType.Crew>);
-        }
-
-        // Reset form fields
-        setMetaboxState(current => ({
+        setItems(current => [
             ...current,
-            selectedProductionId: '0',
-            role: '',
-            order: 0,
+            {
+                id: payload.id,
+                name: optionLabel,
+                type: payload.type,
+                role: payload.role,
+                order: payload.order,
+            },
+        ]);
+    }, [options]);
+
+    const handleUpdate = useCallback((payload: RelationUpdatePayload) => {
+        const matchType = payload.previousType ?? payload.type;
+
+        setItems(current => current.map((item) => {
+            if (item.id === payload.id && item.type === matchType) {
+                return {
+                    ...item,
+                    type: payload.type,
+                    role: payload.role,
+                    order: payload.order,
+                };
+            }
+
+            return item;
         }));
-    };
+    }, []);
 
-    const removeProduction = (type: MemberType, id: number | string) => {
-        if (type === MemberType.Cast) {
-            setCast(state.cast.filter(p => p.ID !== id) as CastCrewProduction<MemberType.Cast>[]);
-        } else if (type === MemberType.Crew) {
-            setCrew(state.crew.filter(p => p.ID !== id) as CastCrewProduction<MemberType.Crew>[]);
-        }
-    };
-
-    const updateProduction = (type: MemberType, id: number | string, data: UpdateData) => {
-        const updateFn = (productions: CastCrewProduction[]) => productions.map(p => p.ID === id ? {...p, ...data} : p);
-        if (type === MemberType.Cast) {
-            const newCast = updateFn(state.cast) as CastCrewProduction<MemberType.Cast>[];
-            setCast(newCast);
-        } else if (type === MemberType.Crew) {
-            const newCrew = updateFn(state.crew) as CastCrewProduction<MemberType.Crew>[];
-            setCrew(newCrew);
-        }
-    };
+    const handleRemove = useCallback((payload: RelationRemovePayload) => {
+        setItems(current => current.filter(item => !(item.id === payload.id && item.type === payload.type)));
+    }, []);
 
     return (
         <div className="ccwp-react-metabox">
-            {/* Add Production Form */}
-            <div
-                className="ccwp-production-castcrew-select-wrap"
-                style={{
-                    display: 'grid',
-                    gridAutoFlow: 'column',
-                    alignItems: 'end',
-                    gridTemplateColumns: '2fr 1fr 2fr 1fr 1fr',
-                    gap: '10px',
-                    marginBottom: '20px',
-                }}
-            >
-                <ComboboxControl
-                    __next40pxDefaultSize
-                    __nextHasNoMarginBottom
-                    label={__('Production', 'curtain-call')}
-                    value={state.selectedProductionId}
-                    options={[{label: __('Select Production', 'curtain-call'), value: '0'}, ...options]}
-                    onChange={value => setSelectedProductionId(value || '0')}
-                />
-                <SelectControl<MemberType>
-                    __next40pxDefaultSize
-                    __nextHasNoMarginBottom
-                    label={__('Type', 'curtain-call')}
-                    value={state.selectedType}
-                    options={[
-                        {label: __('Cast', 'curtain-call'), value: MemberType.Cast},
-                        {label: __('Crew', 'curtain-call'), value: MemberType.Crew},
-                    ]}
-                    onChange={value => setSelectedType(value as MemberType)}
-                />
-                <TextControl
-                    __next40pxDefaultSize
-                    __nextHasNoMarginBottom
-                    label={__('Role', 'curtain-call')}
-                    value={state.role}
-                    onChange={value => setRole(value)}
-                    placeholder={__('e.g. Hamlet, Director', 'curtain-call')}
-                />
-                <TextControl
-                    __next40pxDefaultSize
-                    __nextHasNoMarginBottom
-                    label={__('Order', 'curtain-call')}
-                    type="number"
-                    value={state.order}
-                    onChange={value => setOrder(parseInt(value, 10) || 0)}
-                    placeholder="0"
-                />
-                <Button
-                    __next40pxDefaultSize
-                    variant="secondary"
-                    onClick={() => addProduction()}
-                >
-                    {__('Add Production', 'curtain-call')}
-                </Button>
-            </div>
-
-            <div id="ccwp-cast-crew-cast-wrap">
-                {(state.cast.length > 0 || state.crew.length > 0) && (
-                    <MetaboxLabelRow type />
-                )}
-                {state.cast.map((production: CastCrewProduction, index: number) => (
-                    <Row
-                        key={`add_cast_row_${production.ID}_${index}`}
-                        castCrewId={castCrewId}
-                        production={production}
-                        onUpdate={updateProduction}
-                        onRemove={removeProduction}
-                    />
-                ))}
-                {state.crew.map((production: CastCrewProduction, index: number) => (
-                    <Row
-                        key={`add_crew_row_${production.ID}_${index}`}
-                        castCrewId={castCrewId}
-                        production={production}
-                        onUpdate={updateProduction}
-                        onRemove={removeProduction}
-                    />
-                ))}
-            </div>
+            <RelationsPanel
+                mode="cast_crew"
+                persistence="form"
+                items={items}
+                options={options}
+                onAttach={handleAttach}
+                onUpdate={handleUpdate}
+                onRemove={handleRemove}
+            />
         </div>
     );
 };

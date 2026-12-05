@@ -19,27 +19,51 @@ final class AdminCastCrewMetaboxController
      */
     public function addMetaboxes(): void
     {
+        // Only register Classic Editor metaboxes; Gutenberg uses the unified Curtain Call Workspace.
+        $screen = get_current_screen();
+        if ($screen && method_exists($screen, 'is_block_editor') && $screen->is_block_editor()) {
+            return;
+        }
+
         add_meta_box(
-            'ccwp_cast_and_cast_details', // Unique ID
-            __('Cast and Crew Details', 'curtain-call'), // Box title
-            [$this, 'renderDetailsMetabox'], // Content callback
-            CastAndCrew::POST_TYPE, // Post type
-            'normal', // Context: (normal, side, advanced)
-            'high', // Priority: (high, low)
+            'ccwp_cast_and_cast_details',
+            __('Cast & Crew Details', 'curtain-call'),
+            [$this, 'renderDetailsMetabox'],
+            CastAndCrew::POST_TYPE,
+            'ccwp_after_title',
+            'high',
         );
 
-        // Only show the productions metabox in classic editor
-        $screen = get_current_screen();
-        if ($screen && method_exists($screen, 'is_block_editor') && !$screen->is_block_editor()) {
-            add_meta_box(
-                'ccwp_add_productions_to_cast_crew', // Unique ID
-                __('Add Productions', 'curtain-call'), // Box title
-                [$this, 'renderAddProductionsMetabox'], // Content callback
-                CastAndCrew::POST_TYPE, // Post type
-                'normal', // Context: (normal, side, advanced)
-                'high', // Priority: (high, low)
-            );
+        add_meta_box(
+            'ccwp_add_productions_to_cast_crew',
+            __('Productions', 'curtain-call'),
+            [$this, 'renderAddProductionsMetabox'],
+            CastAndCrew::POST_TYPE,
+            'normal',
+            'high',
+        );
+    }
+
+    /**
+     * Render the Details metabox directly above the Classic Editor content area.
+     *
+     * @param WP_Post $post
+     * @return void
+     */
+    public function renderAfterTitleMetaboxes(WP_Post $post): void
+    {
+        if ($post->post_type !== CastAndCrew::POST_TYPE) {
+            return;
         }
+
+        $screen = get_current_screen();
+        if (!$screen || method_exists($screen, 'is_block_editor') && $screen->is_block_editor()) {
+            return;
+        }
+
+        echo '<div id="ccwp-after-title-metaboxes" class="ccwp-after-title-metaboxes">';
+        do_meta_boxes($screen, 'ccwp_after_title', $post);
+        echo '</div>';
     }
 
     /**

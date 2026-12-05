@@ -5,7 +5,8 @@
 /* components */
 @import './metaboxes.css';
 @import './date-picker-control.css';
-@import './bottom-drawer.css';
+@import './relations-panel.css';
+@import './workspace.css';
 
 /* pages */
 @import './settings-page.css';

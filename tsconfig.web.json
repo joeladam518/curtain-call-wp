@@ -27,7 +27,10 @@
     "include": [
         "resources/js/**/*.ts",
         "resources/js/**/*.tsx",
-        "resources/js/**/*.d.ts"
+        "resources/js/**/*.d.ts",
+        "tests/js/**/*.ts",
+        "tests/js/**/*.tsx",
+        "tests/js/**/*.d.ts"
     ],
     "exclude": [
         "node_modules",

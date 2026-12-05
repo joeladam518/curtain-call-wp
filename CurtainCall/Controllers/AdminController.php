@@ -24,22 +24,35 @@ final class AdminController
      */
     public function enqueueStyles(): void
     {
+        if (!$this->isCurtainCallScreen()) {
+            return;
+        }
+
         $handle = CCWP_PLUGIN_NAME . '_admin_metaboxes';
         $src = ccwp_plugin_url('assets/admin/curtain-call-admin.css');
         $asset = Asset::manifest('admin/curtain-call-admin');
 
-        wp_enqueue_style($handle, $src, [], $asset['version']);
+        wp_enqueue_style($handle, $src, ['wp-components'], $asset['version']);
         wp_style_add_data($handle, 'rtl', 'replace');
         Asset::enqueueStyleHmr($handle, 'admin/curtain-call-admin');
     }
 
     /**
-     * Register the JavaScript for the admin area.
+     * Register the JavaScript for the Classic Editor admin area.
      *
      * @return void
      */
     public function enqueueScripts(): void
     {
+        $screen = get_current_screen();
+        if (!$screen || $screen->base !== 'post') {
+            return;
+        }
+
+        if (method_exists($screen, 'is_block_editor') && $screen->is_block_editor()) {
+            return;
+        }
+
         $postType = $this->getPostType();
 
         switch ($postType) {
@@ -76,10 +89,11 @@ final class AdminController
         );
         wp_set_script_translations($sidebarHandle, CCWP_TEXT_DOMAIN);
 
-        // Provide REST base and nonce to the script
+        // Provide REST base, nonce, and default settings to the block editor script
         wp_localize_script($sidebarHandle, 'CCWP_SETTINGS', [
             'root' => esc_url_raw(rest_url()),
             'nonce' => wp_create_nonce('wp_rest'),
+            'defaultTicketUrl' => $this->getDefaultTicketUrl(),
         ]);
     }
 
@@ -172,10 +186,16 @@ final class AdminController
             /** @var array<int, array{label: string, value: string}> $options */
             $options = collect($posts)
                 ->map(static fn(WP_Post $post) => Production::make($post))
-                ->map(static fn(Production $production) => [
-                    'label' => $production->name,
-                    'value' => (string) $production->ID,
-                ])
+                ->map(static function (Production $production): array {
+                    $baseName = $production->name ?: $production->post_title;
+                    $year = $production->date_start ? Date::reformat($production->date_start, 'Y') : null;
+                    $label = $year ? "{$baseName} ({$year})" : $baseName;
+
+                    return [
+                        'label' => $label,
+                        'value' => (string) $production->ID,
+                    ];
+                })
                 ->sortBy('label')
                 ->values()
                 ->all();
@@ -274,6 +294,7 @@ final class AdminController
             'options' => $options,
             'cast' => $members['cast'] ?? [],
             'crew' => $members['crew'] ?? [],
+            'defaultTicketUrl' => $this->getDefaultTicketUrl(),
         ]);
     }
 
@@ -289,15 +310,23 @@ final class AdminController
         $titleParts = [];
 
         if (isset($postArr['ccwp_name_first']) && is_string($postArr['ccwp_name_first'])) {
-            $titleParts[] = sanitize_text_field(wp_unslash($postArr['ccwp_name_first']));
+            $firstName = trim(sanitize_text_field(wp_unslash($postArr['ccwp_name_first'])));
+            if ($firstName !== '') {
+                $titleParts[] = $firstName;
+            }
         }
 
         if (isset($postArr['ccwp_name_last']) && is_string($postArr['ccwp_name_last'])) {
-            $titleParts[] = sanitize_text_field(wp_unslash($postArr['ccwp_name_last']));
+            $lastName = trim(sanitize_text_field(wp_unslash($postArr['ccwp_name_last'])));
+            if ($lastName !== '') {
+                $titleParts[] = $lastName;
+            }
         }
 
+        $postId = isset($postArr['ID']) && is_scalar($postArr['ID']) ? (string) $postArr['ID'] : '0';
+
         return empty($titleParts)
-            ? "Untitled Curtain Call Cast/Crew - {$postArr['ID']}"
+            ? "Untitled Curtain Call Cast/Crew - {$postId}"
             : Str::stripExtraSpaces(implode(' ', $titleParts));
     }
 
@@ -313,19 +342,54 @@ final class AdminController
         $titleParts = [];
 
         if (isset($postArr['ccwp_production_name']) && is_string($postArr['ccwp_production_name'])) {
-            $titleParts[] = sanitize_text_field(wp_unslash($postArr['ccwp_production_name']));
-            if (isset($postArr['ccwp_date_start']) && is_string($postArr['ccwp_date_start'])) {
-                $dateStart = Date::toCarbon(sanitize_text_field(wp_unslash($postArr['ccwp_date_start'])));
-                if ($dateStart) {
-                    $titleParts[] = '-';
-                    $titleParts[] = $dateStart->format('Y');
+            $productionName = trim(sanitize_text_field(wp_unslash($postArr['ccwp_production_name'])));
+            if ($productionName !== '') {
+                $titleParts[] = $productionName;
+                if (isset($postArr['ccwp_date_start']) && is_string($postArr['ccwp_date_start'])) {
+                    $dateStart = Date::toCarbon(sanitize_text_field(wp_unslash($postArr['ccwp_date_start'])));
+                    if ($dateStart) {
+                        $titleParts[] = '-';
+                        $titleParts[] = $dateStart->format('Y');
+                    }
                 }
             }
         }
 
+        $postId = isset($postArr['ID']) && is_scalar($postArr['ID']) ? (string) $postArr['ID'] : '0';
+
         return empty($titleParts)
-            ? "Untitled Curtain Call Production - {$postArr['ID']}"
+            ? "Untitled Curtain Call Production - {$postId}"
             : Str::stripExtraSpaces(implode(' ', $titleParts));
+    }
+
+    /**
+     * Determine whether the current admin screen belongs to Curtain Call.
+     *
+     * @return bool
+     */
+    private function isCurtainCallScreen(): bool
+    {
+        $screen = get_current_screen();
+
+        if ($screen && $screen->id === 'toplevel_page_ccwp-settings') {
+            return true;
+        }
+
+        $postType = $this->getPostType();
+
+        return $postType === Production::POST_TYPE || $postType === CastAndCrew::POST_TYPE;
+    }
+
+    /**
+     * Read the configured default ticket URL option.
+     *
+     * @return string
+     */
+    private function getDefaultTicketUrl(): string
+    {
+        $url = get_option('ccwp_default_ticket_url', '');
+
+        return is_string($url) ? $url : '';
     }
 
     /**

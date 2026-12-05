@@ -16,6 +16,8 @@ final class ProductionData extends Data
         public readonly ?string $type,
         public readonly ?string $role,
         public readonly ?int $order = 0,
+        public readonly ?string $thumbnailUrl = null,
+        public readonly ?string $editUrl = null,
     ) {
     }
 
@@ -34,6 +36,10 @@ final class ProductionData extends Data
         /** @var string|null $role */
         $role = $data['role'] ?? null;
         $order = (int) ($data['order'] ?? $data['custom_order'] ?? $data['customOrder'] ?? 0);
+        /** @var string|null $thumbnailUrl */
+        $thumbnailUrl = $data['thumbnailUrl'] ?? $data['thumbnail_url'] ?? null;
+        /** @var string|null $editUrl */
+        $editUrl = $data['editUrl'] ?? $data['edit_url'] ?? null;
 
         return new self(
             id: $id,
@@ -43,11 +49,16 @@ final class ProductionData extends Data
             type: is_string($type) ? $type : null,
             role: $role,
             order: $order,
+            thumbnailUrl: is_string($thumbnailUrl) && $thumbnailUrl !== '' ? $thumbnailUrl : null,
+            editUrl: is_string($editUrl) && $editUrl !== '' ? $editUrl : null,
         );
     }
 
     public static function fromProduction(Production $production): self
     {
+        $thumbnailUrl = $production->getImageData('thumbnail')?->src;
+        $editUrl = get_edit_post_link($production->ID, 'raw') ?: null;
+
         return new self(
             id: $production->ID,
             name: $production->name ?: $production->post_title ?: 'Untitled Production',
@@ -56,6 +67,8 @@ final class ProductionData extends Data
             type: $production->getJoinType(),
             role: $production->getJoinRole(),
             order: $production->getJoinOrder(),
+            thumbnailUrl: $thumbnailUrl,
+            editUrl: is_string($editUrl) ? $editUrl : null,
         );
     }
 
@@ -69,6 +82,8 @@ final class ProductionData extends Data
             'type' => $this->type,
             'role' => $this->role,
             'order' => $this->order,
+            'thumbnailUrl' => $this->thumbnailUrl,
+            'editUrl' => $this->editUrl,
         ];
     }
 }

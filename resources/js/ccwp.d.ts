@@ -9,9 +9,12 @@ declare global {
             cast?: ProductionCastCrew<MemberType.Cast>[];
             crew?: ProductionCastCrew<MemberType.Crew>[];
             productions?: CastCrewProduction[];
+            defaultTicketUrl?: string;
         } | null | undefined;
         CCWP_SETTINGS?: {
+            root?: string;
             nonce: string;
+            defaultTicketUrl?: string;
         } | null | undefined;
     }
 }

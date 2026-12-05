@@ -1,7 +1,7 @@
 import {createRoot} from '@wordpress/element';
 import ProductionDetailsMetabox from '../components/ProductionDetailsMetabox';
 import ProductionCastCrewMetabox from '../components/ProductionCastCrewMetabox';
-import {ProductionDetails} from '../types/metaboxes';
+import {type ProductionDetails} from '../types/metaboxes';
 
 document.addEventListener('DOMContentLoaded', () => {
     const productionDetailsRoot = document.getElementById('ccwp-production-details-react-root');
@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
         root?.render(
             <ProductionDetailsMetabox
                 initialDetails={window?.CCWP_DATA?.initialDetails as ProductionDetails | undefined}
+                defaultTicketUrl={window?.CCWP_DATA?.defaultTicketUrl ?? ''}
             />
         );
     }

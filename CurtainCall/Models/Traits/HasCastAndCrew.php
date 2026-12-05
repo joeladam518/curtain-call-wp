@@ -6,7 +6,6 @@ namespace CurtainCall\Models\Traits;
 
 use CurtainCall\Models\CastAndCrew;
 use CurtainCall\Models\CurtainCallPivot;
-use Illuminate\Support\Arr;
 use Throwable;
 use WP_Post;
 use wpdb;
@@ -71,9 +70,18 @@ trait HasCastAndCrew
             return [];
         }
 
-        $ids = Arr::map($castcrew, static fn(array $member) => $member['cast_and_crew_id'] ?? null);
+        /** @var list<int> $ids */
+        $ids = [];
+        foreach ($castcrew as $member) {
+            $id = isset($member['cast_and_crew_id']) && is_numeric($member['cast_and_crew_id'])
+                ? (int) $member['cast_and_crew_id']
+                : 0;
+            if ($id > 0) {
+                $ids[] = $id;
+            }
+        }
 
-        return array_unique(array_filter($ids));
+        return array_values(array_unique($ids));
     }
 
     /**
@@ -183,54 +191,44 @@ trait HasCastAndCrew
     {
         $currentIds = $this->getCastCrewIds($type);
 
+        /** @var array<int, array<string, mixed>> $normalizedMembers */
+        $normalizedMembers = [];
+        foreach ($castcrew as $member) {
+            $rawId = $member['cast_and_crew_id'] ?? null;
+            $castcrewId = is_numeric($rawId) ? (int) $rawId : 0;
+
+            if ($castcrewId <= 0) {
+                continue;
+            }
+
+            $normalizedMembers[$castcrewId] = $member;
+        }
+
         /** @var list<int> $newIds */
-        $newIds = [];
-        if (!empty($castcrew)) {
-            $newIds = Arr::map($castcrew, static fn(array $member) => $member['cast_and_crew_id'] ?? null);
-            $newIds = array_filter($newIds);
-        }
+        $newIds = array_keys($normalizedMembers);
 
-        // insert / update the production's castcrew
-        if (count($newIds) > 0) {
-            foreach ($castcrew as $member) {
-                $castcrewId = is_numeric($member['cast_and_crew_id'])
-                    ? (int) $member['cast_and_crew_id']
-                    : null;
+        // Insert / update the production's cast/crew
+        foreach ($normalizedMembers as $castcrewId => $member) {
+            $role = isset($member['role']) && is_string($member['role'])
+                ? sanitize_text_field($member['role'])
+                : null;
+            $order = isset($member['custom_order']) && is_numeric($member['custom_order'])
+                ? (int) $member['custom_order']
+                : null;
 
-                if (!$castcrewId) {
-                    continue;
-                }
-
-                $role = isset($member['role']) && is_string($member['role'])
-                    ? sanitize_text_field($member['role'])
-                    : null;
-                $order = isset($member['custom_order']) && is_numeric($member['custom_order'])
-                    ? (int) $member['custom_order']
-                    : null;
-
-                if (in_array($member['cast_and_crew_id'], $currentIds, true)) {
-                    $this->updateCastCrew($castcrewId, $type, $role, $order);
-                } else {
-                    $this->insertCastCrew($castcrewId, $type, $role, $order);
-                }
-            }
-        }
-
-        // Determine the production's castcrew to be deleted
-        /** @var list<int> $toDeleteIds */
-        $toDeleteIds = [];
-        if (!empty($currentIds)) {
-            if (empty($newIds)) {
-                $toDeleteIds = $currentIds;
+            if (in_array($castcrewId, $currentIds, true)) {
+                $this->updateCastCrew($castcrewId, $type, $role, $order);
             } else {
-                $toDeleteIds = array_values(array_diff($currentIds, $newIds));
+                $this->insertCastCrew($castcrewId, $type, $role, $order);
             }
         }
 
-        if (count($toDeleteIds) > 0) {
-            foreach ($toDeleteIds as $castcrewId) {
-                $this->deleteCastCrew($castcrewId, $type);
-            }
+        // Determine the production's cast/crew to be deleted
+        /** @var list<int> $toDeleteIds */
+        $toDeleteIds = array_values(array_diff($currentIds, $newIds));
+
+        foreach ($toDeleteIds as $castcrewId) {
+            $this->deleteCastCrew($castcrewId, $type);
         }
     }
 

@@ -29,6 +29,7 @@ final class RelationsRestController extends RestController
                     'cast_and_crew_id' => ['type' => 'integer', 'required' => true],
                     'production_id' => ['type' => 'integer', 'required' => true],
                     'type' => ['type' => 'string', 'required' => true, 'enum' => ['cast', 'crew']],
+                    'previous_type' => ['type' => 'string', 'required' => false, 'enum' => ['cast', 'crew']],
                     'role' => ['type' => 'string', 'required' => false],
                     'custom_order' => ['type' => 'integer', 'required' => false],
                 ],
@@ -40,6 +41,7 @@ final class RelationsRestController extends RestController
                 'args' => [
                     'production_id' => ['type' => 'integer', 'required' => true],
                     'cast_and_crew_id' => ['type' => 'integer', 'required' => true],
+                    'type' => ['type' => 'string', 'required' => false, 'enum' => ['cast', 'crew']],
                 ],
             ],
         ]);
@@ -231,10 +233,16 @@ final class RelationsRestController extends RestController
         $productionId = (int) $request->get_param('production_id');
         $castcrewId = (int) $request->get_param('cast_and_crew_id');
         $type = (string) $request->get_param('type');
+        $previousTypeParam = $request->get_param('previous_type');
+        $previousType = is_string($previousTypeParam) && $previousTypeParam !== '' ? $previousTypeParam : null;
         $role = (string) ($request->get_param('role') ?? '');
         $order = $request->get_param('custom_order');
 
-        if (!$productionId || !$castcrewId || !in_array($type, ['cast', 'crew'], true)) {
+        if ($productionId <= 0 || $castcrewId <= 0 || !in_array($type, ['cast', 'crew'], true)) {
+            return new WP_Error('ccwp_invalid_params', 'Invalid parameters', ['status' => 400]);
+        }
+
+        if ($previousType !== null && !in_array($previousType, ['cast', 'crew'], true)) {
             return new WP_Error('ccwp_invalid_params', 'Invalid parameters', ['status' => 400]);
         }
 
@@ -243,11 +251,11 @@ final class RelationsRestController extends RestController
             'cast_and_crew_id' => $castcrewId,
             'type' => $type,
             'role' => sanitize_text_field($role),
-            'custom_order' => is_null($order) ? null : (int) $order,
+            'custom_order' => is_null($order) || $order === '' ? null : (int) $order,
         ];
 
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin pivot table upsert check.
-        $existing = $wpdb->get_var(
+        $existingTarget = (int) $wpdb->get_var(
             $wpdb->prepare(
                 'SELECT COUNT(*) FROM %i WHERE `production_id` = %d AND `cast_and_crew_id` = %d AND `type` = %s',
                 $table,
@@ -257,7 +265,22 @@ final class RelationsRestController extends RestController
             ),
         );
 
-        if ((int) $existing > 0) {
+        if ($previousType !== null && $previousType !== $type) {
+            self::switchRelationType(
+                $wpdb,
+                $table,
+                $data,
+                $productionId,
+                $castcrewId,
+                $type,
+                $previousType,
+                $existingTarget,
+            );
+
+            return new WP_REST_Response(['ok' => true], 200);
+        }
+
+        if ($existingTarget > 0) {
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin pivot table update.
             $wpdb->update($table, $data, [
                 'production_id' => $productionId,
@@ -270,6 +293,72 @@ final class RelationsRestController extends RestController
         }
 
         return new WP_REST_Response(['ok' => true], 200);
+    }
+
+    /**
+     * Move an existing relation from one type (cast/crew) to the other without leaving duplicates.
+     *
+     * @param \wpdb $wpdb
+     * @param string $table
+     * @param array<string, int|string|null> $data
+     * @param int $productionId
+     * @param int $castcrewId
+     * @param string $type
+     * @param string $previousType
+     * @param int $existingTarget
+     * @return void
+     */
+    private static function switchRelationType(
+        \wpdb $wpdb,
+        string $table,
+        array $data,
+        int $productionId,
+        int $castcrewId,
+        string $type,
+        string $previousType,
+        int $existingTarget,
+    ): void {
+        if ($existingTarget > 0) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin pivot table update.
+            $wpdb->update($table, $data, [
+                'production_id' => $productionId,
+                'cast_and_crew_id' => $castcrewId,
+                'type' => $type,
+            ]);
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin pivot table delete.
+            $wpdb->delete($table, [
+                'production_id' => $productionId,
+                'cast_and_crew_id' => $castcrewId,
+                'type' => $previousType,
+            ]);
+
+            return;
+        }
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin pivot table check for previous type row.
+        $existingPrevious = (int) $wpdb->get_var(
+            $wpdb->prepare(
+                'SELECT COUNT(*) FROM %i WHERE `production_id` = %d AND `cast_and_crew_id` = %d AND `type` = %s',
+                $table,
+                $productionId,
+                $castcrewId,
+                $previousType,
+            ),
+        );
+
+        if ($existingPrevious > 0) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin pivot table type update.
+            $wpdb->update($table, $data, [
+                'production_id' => $productionId,
+                'cast_and_crew_id' => $castcrewId,
+                'type' => $previousType,
+            ]);
+
+            return;
+        }
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom plugin pivot table insert.
+        $wpdb->insert($table, $data);
     }
 
     /**

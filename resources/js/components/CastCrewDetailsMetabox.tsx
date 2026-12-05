@@ -1,144 +1,82 @@
-import {FC, useState} from 'react';
-import {TextControl} from '@wordpress/components';
-import {__} from '@wordpress/i18n';
-import useHasPostTitle from '../hooks/useHasPostTitle';
+import {type FC, useCallback, useEffect, useRef, useState} from 'react';
+import {type CastCrewDetails} from '../types/metaboxes';
+import {buildCastCrewTitle} from '../utils/auto-title';
 import {dateToFormat} from '../utils/dates';
-import {updatePostTitle} from '../utils/post';
-import DatePickerControl from './DatePickerControl';
-import {CastCrewDetails} from '../types/metaboxes';
+import CastCrewDetailsForm, {type CastCrewDetailsValues} from './CastCrewDetailsForm';
 
 export type CastCrewDetailsMetaboxProps = {
     initialDetails?: CastCrewDetails | null | undefined;
 };
 
+function syncClassicTitleInput(title: string): void {
+    const titleInput = document.getElementById('title') as HTMLInputElement | null;
+    if (!titleInput) {
+        return;
+    }
+
+    titleInput.value = title;
+    const promptLabel = document.getElementById('title-prompt-text');
+    if (promptLabel) {
+        promptLabel.classList.toggle('screen-reader-text', title.trim() !== '');
+    }
+}
+
 const CastCrewDetailsMetabox: FC<CastCrewDetailsMetaboxProps> = ({initialDetails}) => {
-    const hasPostTitle = useHasPostTitle();
-    const [state, setState] = useState<CastCrewDetails>({
-        ID: initialDetails?.ID || 0,
+    const [values, setValues] = useState<CastCrewDetailsValues>(() => ({
         name_first: initialDetails?.name_first || '',
         name_last: initialDetails?.name_last || '',
         self_title: initialDetails?.self_title || '',
         birthday: dateToFormat(initialDetails?.birthday, {input: 'yyyy-MM-dd', output: 'MM/dd/yyyy'}) || '',
         hometown: initialDetails?.hometown || '',
+        fun_fact: initialDetails?.fun_fact || '',
         website_link: initialDetails?.website_link || '',
+        instagram_link: initialDetails?.instagram_link || '',
         facebook_link: initialDetails?.facebook_link || '',
         twitter_link: initialDetails?.twitter_link || '',
-        instagram_link: initialDetails?.instagram_link || '',
-        fun_fact: initialDetails?.fun_fact || '',
-    });
+    }));
 
-    const setFirstName = (value: string) => {
-        setState(current => ({...current, name_first: value}));
-        if (!hasPostTitle) {
-            updatePostTitle(`${value || ''} ${state.name_last || ''}`.trim());
+    const autoFillTitleRef = useRef<boolean>(false);
+
+    useEffect(() => {
+        const titleInput = document.getElementById('title') as HTMLInputElement | null;
+        if (!titleInput) {
+            return;
         }
-    };
-    const setLastName = (value: string) => {
-        setState(current => ({...current, name_last: value}));
-        if (!hasPostTitle) {
-            updatePostTitle(`${state.name_first || ''} ${value || ''}`.trim());
+
+        autoFillTitleRef.current = titleInput.value.trim() === '';
+
+        const handleManualTitleInput = () => {
+            autoFillTitleRef.current = titleInput.value.trim() === '';
+        };
+
+        titleInput.addEventListener('input', handleManualTitleInput);
+
+        return () => {
+            titleInput.removeEventListener('input', handleManualTitleInput);
+        };
+    }, []);
+
+    const handleChange = useCallback((
+        nextValues: CastCrewDetailsValues,
+        changedField: keyof CastCrewDetailsValues
+    ) => {
+        setValues(nextValues);
+
+        if (
+            autoFillTitleRef.current &&
+            (changedField === 'name_first' || changedField === 'name_last')
+        ) {
+            const nextTitle = buildCastCrewTitle(nextValues.name_first, nextValues.name_last);
+            syncClassicTitleInput(nextTitle);
         }
-    };
-    const setTitle = (value: string) => setState(current => ({...current, self_title: value}));
-    const setBirthday = (value: string) => setState(current => ({...current, birthday: value}));
-    const setHometown = (value: string) => setState(current => ({...current, hometown: value}));
-    const setWebsiteLink = (value: string) => setState(current => ({...current, website_link: value}));
-    const setFacebookLink = (value: string) => setState(current => ({...current, facebook_link: value}));
-    const setTwitterLink = (value: string) => setState(current => ({...current, twitter_link: value}));
-    const setInstagramLink = (value: string) => setState(current => ({...current, instagram_link: value}));
-    const setFunFact = (value: string) => setState(current => ({...current, fun_fact: value}));
+    }, []);
 
     return (
         <div className="ccwp-react-metabox">
-            <TextControl
-                __next40pxDefaultSize
-                __nextHasNoMarginBottom
-                label={__('First Name*', 'curtain-call')}
-                value={state.name_first}
-                onChange={setFirstName}
-                name="ccwp_name_first"
-                help={__(
-                    '*Required. ' +
-                    "These fields are used to auto-generate the post title with the cast or crew member's full name.",
-                    'curtain-call'
-                )}
-            />
-            <TextControl
-                __next40pxDefaultSize
-                __nextHasNoMarginBottom
-                label={__('Last Name*', 'curtain-call')}
-                value={state.name_last}
-                onChange={setLastName}
-                name="ccwp_name_last"
-            />
-            <TextControl
-                __next40pxDefaultSize
-                __nextHasNoMarginBottom
-                label={__('Title*', 'curtain-call')}
-                value={state.self_title}
-                onChange={setTitle}
-                name="ccwp_self_title"
-                help={__(
-                    '*Required. ' +
-                    'If the cast or crew member has many roles across different productions, ' +
-                    'try to use the one they identify with the most. Ex. Director, Actor, Choreographer, etc.',
-                    'curtain-call'
-                )}
-            />
-            <DatePickerControl
-                label={__('Birthday', 'curtain-call')}
-                name="ccwp_birthday"
-                onChange={setBirthday}
-                value={state.birthday}
-            />
-            <TextControl
-                __next40pxDefaultSize
-                __nextHasNoMarginBottom
-                label={__('Hometown', 'curtain-call')}
-                value={state.hometown}
-                onChange={setHometown}
-                name="ccwp_hometown"
-            />
-            <TextControl
-                __next40pxDefaultSize
-                __nextHasNoMarginBottom
-                label={__('Website Link', 'curtain-call')}
-                value={state.website_link}
-                onChange={setWebsiteLink}
-                name="ccwp_website_link"
-            />
-            <TextControl
-                __next40pxDefaultSize
-                __nextHasNoMarginBottom
-                label={__('Facebook Link', 'curtain-call')}
-                value={state.facebook_link}
-                onChange={setFacebookLink}
-                name="ccwp_facebook_link"
-            />
-            <TextControl
-                __next40pxDefaultSize
-                __nextHasNoMarginBottom
-                label={__('Twitter Link', 'curtain-call')}
-                value={state.twitter_link}
-                onChange={setTwitterLink}
-                name="ccwp_twitter_link"
-            />
-            <TextControl
-                __next40pxDefaultSize
-                __nextHasNoMarginBottom
-                label={__('Instagram Link', 'curtain-call')}
-                value={state.instagram_link}
-                onChange={setInstagramLink}
-                name="ccwp_instagram_link"
-            />
-            <TextControl
-                __next40pxDefaultSize
-                __nextHasNoMarginBottom
-                label={__('Fun Fact', 'curtain-call')}
-                value={state.fun_fact}
-                onChange={setFunFact}
-                name="ccwp_fun_fact"
-                help={__('This should be kept to one sentence.', 'curtain-call')}
+            <CastCrewDetailsForm
+                values={values}
+                onChange={handleChange}
+                renderHiddenInputs={true}
             />
         </div>
     );

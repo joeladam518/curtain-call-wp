@@ -1,0 +1,262 @@
+.ccwp-relations-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    & .components-notice {
+        margin: 0;
+    }
+}
+
+.ccwp-relations-add-bar {
+    display: grid;
+    grid-template-columns: minmax(200px, 2fr) minmax(110px, 0.8fr) minmax(160px, 1.5fr) 90px auto;
+    gap: 12px;
+    align-items: end;
+    padding: 14px 16px;
+    background: #f6f7f7;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+}
+
+.ccwp-relations-add-field {
+    min-width: 0;
+}
+
+.ccwp-relations-add-action {
+    display: flex;
+    align-items: flex-end;
+
+    & .components-button {
+        height: 40px;
+        padding-inline: 16px;
+        justify-content: center;
+    }
+}
+
+.ccwp-relations-add-error {
+    margin-top: -8px;
+}
+
+.ccwp-relations-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 28px 16px;
+    color: #50575e;
+}
+
+.ccwp-relations-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ccwp-relations-section-heading {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.ccwp-relations-empty {
+    margin: 0;
+    padding: 14px 16px;
+    background: #f9f9fa;
+    border: 1px dashed #c3c4c7;
+    border-radius: 4px;
+    color: #646970;
+    font-size: 13px;
+}
+
+.ccwp-relations-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.ccwp-relations-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+
+    & thead th {
+        text-align: left;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #50575e;
+        background: #f6f7f7;
+        padding: 10px 12px;
+        border-bottom: 1px solid #dcdcde;
+    }
+
+    & tbody tr {
+        border-bottom: 1px solid #f0f0f1;
+        transition: background-color 0.12s ease;
+    }
+
+    & tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    & tbody tr:hover {
+        background: #f9f9fa;
+    }
+}
+
+.ccwp-relations-row.is-pending {
+    opacity: 0.65;
+}
+
+.ccwp-relations-cell {
+    padding: 8px 12px;
+    vertical-align: middle;
+}
+
+.ccwp-relations-cell--name {
+    min-width: 180px;
+}
+
+.ccwp-relations-cell--type {
+    width: 115px;
+    min-width: 105px;
+}
+
+.ccwp-relations-cell--role {
+    min-width: 170px;
+}
+
+.ccwp-relations-cell--order {
+    width: 145px;
+    min-width: 130px;
+}
+
+.ccwp-relations-cell--actions {
+    width: 1%;
+    white-space: nowrap;
+}
+
+.ccwp-relations-entity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ccwp-relations-thumb {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #e2e4e7;
+    border: 1px solid #dcdcde;
+}
+
+.ccwp-relations-thumb--placeholder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: #50575e;
+    background: #f0f0f1;
+}
+
+.ccwp-relations-entity-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.ccwp-relations-entity-link {
+    font-weight: 500;
+    color: #2271b1;
+    text-decoration: none;
+
+    &:hover {
+        color: #135e96;
+        text-decoration: underline;
+    }
+}
+
+.ccwp-relations-entity-name {
+    font-weight: 500;
+    color: #1d2327;
+}
+
+.ccwp-relations-entity-subtitle {
+    font-size: 12px;
+    color: #646970;
+}
+
+.ccwp-relations-order-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    & .components-base-control {
+        width: 72px;
+    }
+}
+
+.ccwp-relations-reorder-buttons {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+
+    & .components-button {
+        min-width: 28px;
+        height: 28px;
+        padding: 0;
+    }
+}
+
+.ccwp-relations-row-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    & .components-spinner {
+        margin: 0;
+    }
+}
+
+.ccwp-relations-saved-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #007017;
+
+    & svg {
+        width: 16px;
+        height: 16px;
+        fill: currentcolor;
+    }
+}
+
+.ccwp-relations-inline-error {
+    display: block;
+    margin-top: 4px;
+}
+
+@media (max-width: 960px) {
+    .ccwp-relations-add-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ccwp-relations-add-field--select,
+    .ccwp-relations-add-action {
+        grid-column: 1 / -1;
+    }
+
+    .ccwp-relations-add-action .components-button {
+        width: 100%;
+    }
+}

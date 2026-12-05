@@ -26,12 +26,16 @@ export type CastCrewDetails = {
 
 export type ProductionCastCrew<Type extends MemberType = MemberType> = {
     ID: number;
-    firstName: string;
-    lastName: string;
+    nameFirst?: string | null;
+    nameLast?: string | null;
+    firstName?: string | null;
+    lastName?: string | null;
     fullName: string;
     order: number;
-    role: string;
+    role: string | null;
     type: Type;
+    thumbnailUrl?: string | null;
+    editUrl?: string | null;
 };
 
 export type CastCrewProduction<Type extends MemberType = MemberType> = {
@@ -42,4 +46,6 @@ export type CastCrewProduction<Type extends MemberType = MemberType> = {
     order: number;
     role: string | null;
     type: Type;
+    thumbnailUrl?: string | null;
+    editUrl?: string | null;
 };

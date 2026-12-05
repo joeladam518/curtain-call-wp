@@ -6,7 +6,6 @@ namespace CurtainCall\Models\Traits;
 
 use CurtainCall\Models\CurtainCallPivot;
 use CurtainCall\Models\Production;
-use Illuminate\Support\Arr;
 use Throwable;
 use WP_Post;
 use wpdb;
@@ -71,10 +70,18 @@ trait HasProductions
             return [];
         }
 
-        $ids = Arr::map($productions, static fn(array $production) => $production['production_id'] ?? null);
+        /** @var list<int> $ids */
+        $ids = [];
+        foreach ($productions as $production) {
+            $id = isset($production['production_id']) && is_numeric($production['production_id'])
+                ? (int) $production['production_id']
+                : 0;
+            if ($id > 0) {
+                $ids[] = $id;
+            }
+        }
 
-        /** @var list<int> */
-        return array_values(array_unique(array_filter($ids)));
+        return array_values(array_unique($ids));
     }
 
     /**
@@ -153,52 +160,42 @@ trait HasProductions
     {
         $currentIds = $this->getProductionIds($type);
 
-        /** @var list<int> $newIds */
-        $newIds = [];
-        if (!empty($productions)) {
-            $newIds = Arr::map($productions, static fn(array $production) => $production['production_id'] ?? null);
-            $newIds = array_filter($newIds);
+        /** @var array<int, array<string, mixed>> $normalizedProductions */
+        $normalizedProductions = [];
+        foreach ($productions as $production) {
+            $rawId = $production['production_id'] ?? null;
+            $productionId = is_numeric($rawId) ? (int) $rawId : 0;
+
+            if ($productionId <= 0) {
+                continue;
+            }
+
+            $normalizedProductions[$productionId] = $production;
         }
 
-        if (count($newIds) > 0) {
-            foreach ($productions as $production) {
-                $productionId = is_numeric($production['production_id'])
-                    ? (int) $production['production_id']
-                    : null;
+        /** @var list<int> $newIds */
+        $newIds = array_keys($normalizedProductions);
 
-                if (!$productionId) {
-                    continue;
-                }
+        foreach ($normalizedProductions as $productionId => $production) {
+            $role = isset($production['role']) && is_string($production['role'])
+                ? sanitize_text_field($production['role'])
+                : null;
+            $order = isset($production['custom_order']) && is_numeric($production['custom_order'])
+                ? (int) $production['custom_order']
+                : null;
 
-                $role = isset($production['role']) && is_string($production['role'])
-                    ? sanitize_text_field($production['role'])
-                    : null;
-                $order = isset($production['custom_order']) && is_numeric($production['custom_order'])
-                    ? (int) $production['custom_order']
-                    : null;
-
-                if (in_array($production['production_id'], $currentIds, true)) {
-                    $this->updateProduction($productionId, $type, $role, $order);
-                } else {
-                    $this->insertProduction($productionId, $type, $role, $order);
-                }
+            if (in_array($productionId, $currentIds, true)) {
+                $this->updateProduction($productionId, $type, $role, $order);
+            } else {
+                $this->insertProduction($productionId, $type, $role, $order);
             }
         }
 
         /** @var list<int> $toDeleteIds */
-        $toDeleteIds = [];
-        if (!empty($currentIds)) {
-            if (empty($newIds)) {
-                $toDeleteIds = $currentIds;
-            } else {
-                $toDeleteIds = array_values(array_diff($currentIds, $newIds));
-            }
-        }
+        $toDeleteIds = array_values(array_diff($currentIds, $newIds));
 
-        if (count($toDeleteIds) > 0) {
-            foreach ($toDeleteIds as $productionId) {
-                $this->deleteProduction($productionId, $type);
-            }
+        foreach ($toDeleteIds as $productionId) {
+            $this->deleteProduction($productionId, $type);
         }
     }
 

@@ -1,125 +1,87 @@
-import {FC, useState} from 'react';
-import {TextControl} from '@wordpress/components';
-import {__} from '@wordpress/i18n';
-import useHasPostTitle from '../hooks/useHasPostTitle';
+import {type FC, useCallback, useEffect, useRef, useState} from 'react';
+import {type ProductionDetails} from '../types/metaboxes';
+import {buildProductionTitle} from '../utils/auto-title';
 import {dateToFormat} from '../utils/dates';
-import {updatePostTitle} from '../utils/post';
-import DatePickerControl from './DatePickerControl';
-import {ProductionDetails} from '../types/metaboxes';
-import {format} from 'date-fns';
-
-const getYear = (start: string | null | undefined, end: string | null | undefined): string | undefined => {
-    const date = start || end || undefined;
-    try {
-        return date ? (format(date, 'yyyy') || undefined) : undefined;
-    } catch {
-        return undefined;
-    }
-};
-
-const formatYear = (year: string | undefined): string => {
-    return year ? `- ${year}` : '';
-};
+import ProductionDetailsForm, {type ProductionDetailsValues} from './ProductionDetailsForm';
 
 export type ProductionDetailsMetaboxProps = {
     initialDetails?: ProductionDetails | undefined;
+    defaultTicketUrl?: string;
 };
 
-const ProductionDetailsMetabox: FC<ProductionDetailsMetaboxProps> = ({initialDetails}) => {
-    const hasPostTitle = useHasPostTitle();
-    const [state, setState] = useState({
-        name: initialDetails?.name || '',
-        startDate: dateToFormat(initialDetails?.date_start, {input: 'yyyy-MM-dd', output: 'MM/dd/yyyy'}) || '',
-        endDate: dateToFormat(initialDetails?.date_end, {input: 'yyyy-MM-dd', output: 'MM/dd/yyyy'}) || '',
-        showTimes: initialDetails?.show_times || '',
-        ticketUrl: initialDetails?.ticket_url || '',
-        venue: initialDetails?.venue || '',
-    });
+function syncClassicTitleInput(title: string): void {
+    const titleInput = document.getElementById('title') as HTMLInputElement | null;
+    if (!titleInput) {
+        return;
+    }
 
-    const setName = (value: string) => {
-        setState(current => ({...current, name: value}));
-        if (!hasPostTitle) {
-            const year = formatYear(getYear(state.startDate, state.endDate));
-            updatePostTitle(`${value || ''} ${year}`.trim());
+    titleInput.value = title;
+    const promptLabel = document.getElementById('title-prompt-text');
+    if (promptLabel) {
+        promptLabel.classList.toggle('screen-reader-text', title.trim() !== '');
+    }
+}
+
+const ProductionDetailsMetabox: FC<ProductionDetailsMetaboxProps> = ({
+    initialDetails,
+    defaultTicketUrl = '',
+}) => {
+    const [values, setValues] = useState<ProductionDetailsValues>(() => ({
+        name: initialDetails?.name || '',
+        date_start: dateToFormat(initialDetails?.date_start, {input: 'yyyy-MM-dd', output: 'MM/dd/yyyy'}) || '',
+        date_end: dateToFormat(initialDetails?.date_end, {input: 'yyyy-MM-dd', output: 'MM/dd/yyyy'}) || '',
+        show_times: initialDetails?.show_times || '',
+        ticket_url: initialDetails?.ticket_url || '',
+        venue: initialDetails?.venue || '',
+    }));
+
+    const autoFillTitleRef = useRef<boolean>(false);
+
+    useEffect(() => {
+        const titleInput = document.getElementById('title') as HTMLInputElement | null;
+        if (!titleInput) {
+            return;
         }
-    };
-    const setStartDate = (value: string) => {
-        setState(current => ({...current, startDate: value}));
-        if (!hasPostTitle) {
-            const year = formatYear(getYear(value, state.endDate));
-            updatePostTitle(`${state.name || ''} ${year}`.trim());
+
+        autoFillTitleRef.current = titleInput.value.trim() === '';
+
+        const handleManualTitleInput = () => {
+            autoFillTitleRef.current = titleInput.value.trim() === '';
+        };
+
+        titleInput.addEventListener('input', handleManualTitleInput);
+
+        return () => {
+            titleInput.removeEventListener('input', handleManualTitleInput);
+        };
+    }, []);
+
+    const handleChange = useCallback((
+        nextValues: ProductionDetailsValues,
+        changedField: keyof ProductionDetailsValues
+    ) => {
+        setValues(nextValues);
+
+        if (
+            autoFillTitleRef.current &&
+            (changedField === 'name' || changedField === 'date_start' || changedField === 'date_end')
+        ) {
+            const nextTitle = buildProductionTitle(
+                nextValues.name,
+                nextValues.date_start,
+                nextValues.date_end
+            );
+            syncClassicTitleInput(nextTitle);
         }
-    };
-    const setEndDate = (value: string) => {
-        setState(current => ({...current, endDate: value}));
-        if (!hasPostTitle) {
-            const year = formatYear(getYear(state.startDate, value));
-            updatePostTitle(`${state.name || ''} ${year}`.trim());
-        }
-    };
-    const setShowTimes = (value: string) => setState(current => ({...current, showTimes: value}));
-    const setTicketUrl = (value: string) => setState(current => ({...current, ticketUrl: value}));
-    const setVenue = (value: string) => setState(current => ({...current, venue: value}));
+    }, []);
 
     return (
         <div className="ccwp-react-metabox">
-            <TextControl
-                __next40pxDefaultSize
-                __nextHasNoMarginBottom
-                label={__('Production Name', 'curtain-call')}
-                value={state.name}
-                onChange={setName}
-                name="ccwp_production_name"
-                help={__("*Required. The production's name could be different than the post's title.", 'curtain-call')}
-            />
-            <div
-                style={{
-                    display: 'flex',
-                    flexFlow: 'row nowrap',
-                    justifyContent: 'flex-start',
-                    alignItems: 'flex-start',
-                    gap: '100px',
-                }}
-            >
-                <DatePickerControl
-                    label={__('Production Dates - Opening*', 'curtain-call')}
-                    name="ccwp_date_start"
-                    onChange={setStartDate}
-                    value={state.startDate}
-                />
-                <DatePickerControl
-                    label={__('Production Dates - Closing*', 'curtain-call')}
-                    name="ccwp_date_end"
-                    onChange={setEndDate}
-                    value={state.endDate}
-                />
-            </div>
-            <TextControl
-                __next40pxDefaultSize
-                __nextHasNoMarginBottom
-                label={__('Show Times', 'curtain-call')}
-                value={state.showTimes}
-                onChange={setShowTimes}
-                name="ccwp_show_times"
-                help={__('Example: Thurs-Fri 7:30pm - Sat & Sun 3:30pm & 8pm', 'curtain-call')}
-            />
-            <TextControl
-                __next40pxDefaultSize
-                __nextHasNoMarginBottom
-                label={__('URL for Online Ticket Sales', 'curtain-call')}
-                value={state.ticketUrl}
-                onChange={setTicketUrl}
-                name="ccwp_ticket_url"
-                help={__('The "Default Tickets Url" will be used if no value is provided here.', 'curtain-call')}
-            />
-            <TextControl
-                __next40pxDefaultSize
-                __nextHasNoMarginBottom
-                label={__('Venue', 'curtain-call')}
-                value={state.venue}
-                onChange={setVenue}
-                name="ccwp_venue"
-                help={__('Where the show was performed.', 'curtain-call')}
+            <ProductionDetailsForm
+                values={values}
+                onChange={handleChange}
+                defaultTicketUrl={defaultTicketUrl}
+                renderHiddenInputs={true}
             />
         </div>
     );

@@ -16,6 +16,8 @@ final class CastCrewData extends Data
         public readonly ?string $role,
         public readonly ?string $type,
         public readonly ?int $order = 0,
+        public readonly ?string $thumbnailUrl = null,
+        public readonly ?string $editUrl = null,
     ) {
     }
 
@@ -38,6 +40,10 @@ final class CastCrewData extends Data
         /** @var string|null $type */
         $type = $data['type'] ?? null;
         $order = (int) ($data['order'] ?? $data['custom_order'] ?? $data['customOrder'] ?? 0);
+        /** @var string|null $thumbnailUrl */
+        $thumbnailUrl = $data['thumbnailUrl'] ?? $data['thumbnail_url'] ?? null;
+        /** @var string|null $editUrl */
+        $editUrl = $data['editUrl'] ?? $data['edit_url'] ?? null;
 
         return new self(
             id: $id,
@@ -47,11 +53,16 @@ final class CastCrewData extends Data
             role: $role,
             type: $type,
             order: $order,
+            thumbnailUrl: is_string($thumbnailUrl) && $thumbnailUrl !== '' ? $thumbnailUrl : null,
+            editUrl: is_string($editUrl) && $editUrl !== '' ? $editUrl : null,
         );
     }
 
     public static function fromCastCrew(CastAndCrew $castCrew): self
     {
+        $thumbnailUrl = $castCrew->getImageData('thumbnail')?->src;
+        $editUrl = get_edit_post_link($castCrew->ID, 'raw') ?: null;
+
         return new self(
             id: $castCrew->ID,
             firstName: $castCrew->name_first ?: null,
@@ -60,6 +71,8 @@ final class CastCrewData extends Data
             role: $castCrew->getJoinRole(),
             type: $castCrew->getJoinType(),
             order: $castCrew->getJoinOrder(),
+            thumbnailUrl: $thumbnailUrl,
+            editUrl: is_string($editUrl) ? $editUrl : null,
         );
     }
 
@@ -73,6 +86,8 @@ final class CastCrewData extends Data
             'role' => $this->role,
             'type' => $this->type,
             'order' => $this->order,
+            'thumbnailUrl' => $this->thumbnailUrl,
+            'editUrl' => $this->editUrl,
         ];
     }
 }

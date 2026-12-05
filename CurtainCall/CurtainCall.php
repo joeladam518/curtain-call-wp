@@ -111,11 +111,13 @@ final class CurtainCall
 
         $adminCastCrewMetaboxController = new AdminCastCrewMetaboxController();
         add_action('add_meta_boxes', [$adminCastCrewMetaboxController, 'addMetaboxes'], 10, 0);
+        add_action('edit_form_after_title', [$adminCastCrewMetaboxController, 'renderAfterTitleMetaboxes'], 10, 1);
         add_action('save_post_ccwp_cast_and_crew', [$adminCastCrewMetaboxController, 'saveDetailsMeta'], 10, 3);
         add_action('save_post_ccwp_cast_and_crew', [$adminCastCrewMetaboxController, 'saveAddProductions'], 10, 3);
 
         $adminProductionMetaboxController = new AdminProductionMetaboxController();
         add_action('add_meta_boxes', [$adminProductionMetaboxController, 'addMetaboxes'], 10, 0);
+        add_action('edit_form_after_title', [$adminProductionMetaboxController, 'renderAfterTitleMetaboxes'], 10, 1);
         add_action('save_post_ccwp_production', [$adminProductionMetaboxController, 'saveDetailsMeta'], 10, 3);
         add_action('save_post_ccwp_production', [$adminProductionMetaboxController, 'saveAddCastCrew'], 10, 3);
 
