@@ -40,9 +40,9 @@ services:
     volumes:
       - 'wordpress:/var/www/html'
       - '.:/var/www/html/wp-content/plugins/CurtainCallWP'
-      - '/var/www/html/wp-content/plugins/CurtainCallWP/.wordpress'
-      - '/var/www/html/wp-content/plugins/CurtainCallWP/node_modules'
-      - '/var/www/html/wp-content/plugins/CurtainCallWP/.git'
+      - '/var/www/html/wp-content/plugins/CurtainCallWP/.wordpress' # exclude
+      - '/var/www/html/wp-content/plugins/CurtainCallWP/node_modules' # exclude
+      - '/var/www/html/wp-content/plugins/CurtainCallWP/.git' # exclude
       - './dev/theme:/var/www/html/wp-content/themes/curtain-call'
       - './dev/mu-plugins:/var/www/html/wp-content/mu-plugins'
       - './xdebug.ini:/usr/local/etc/php/conf.d/xdebug.ini'

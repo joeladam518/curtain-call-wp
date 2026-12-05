@@ -43,9 +43,11 @@ if ! wp_cli db check > /dev/null 2>&1; then
 fi
 
 FLUSH_NEEDED=0
+FRESH_INSTALL=0
 
 # 1. Install WordPress if not installed yet
 if ! wp_cli core is-installed > /dev/null 2>&1; then
+    FRESH_INSTALL=1
     echo "[wp-setup] Installing WordPress at ${SITE_URL}..."
     wp_cli core install \
         --url="$SITE_URL" \
@@ -60,15 +62,15 @@ if ! wp_cli core is-installed > /dev/null 2>&1; then
     FLUSH_NEEDED=1
 fi
 
-# 2. Ensure Curtain Call plugin (CurtainCallWP folder) is active
-if ! wp_cli plugin is-active CurtainCallWP > /dev/null 2>&1; then
+# 2. Ensure Curtain Call plugin (CurtainCallWP folder) is active when installed
+if wp_cli plugin is-installed CurtainCallWP > /dev/null 2>&1 && ! wp_cli plugin is-active CurtainCallWP > /dev/null 2>&1; then
     echo "[wp-setup] Activating Curtain Call plugin..."
     wp_cli plugin activate CurtainCallWP
     FLUSH_NEEDED=1
 fi
 
-# 3. Ensure Curtain Call Basic theme is active
-if ! wp_cli theme is-active curtain-call > /dev/null 2>&1; then
+# 3. Activate Curtain Call Basic theme on fresh installs (preserve custom/imported themes on restart)
+if [ "$FRESH_INSTALL" = "1" ] && ! wp_cli theme is-active curtain-call > /dev/null 2>&1; then
     echo "[wp-setup] Activating Curtain Call Basic theme..."
     wp_cli theme activate curtain-call
 fi
