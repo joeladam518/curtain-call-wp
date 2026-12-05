@@ -2,6 +2,7 @@ import {CastCrewEntity} from '../types/cast-and-crew';
 
 export type CastCrewDataProps = {
     birthday?: string | null;
+    editUrl?: string | null;
     facebookLink?: string | null;
     firstName?: string | null;
     fullName?: string | null;
@@ -13,6 +14,7 @@ export type CastCrewDataProps = {
     memberType?: string | null;
     order?: string | number | null;
     role?: string | null;
+    thumbnailUrl?: string | null;
     title?: string | null;
     twitterLink?: string | null;
     websiteLink?: string | null;
@@ -20,6 +22,7 @@ export type CastCrewDataProps = {
 
 export default class CastCrewData {
     public birthday: string | null;
+    public editUrl: string | null;
     public facebookLink: string | null;
     public firstName: string | null;
     public fullName: string | null;
@@ -31,6 +34,7 @@ export default class CastCrewData {
     public memberType: string | null;
     public order: number | null;
     public role: string | null;
+    public thumbnailUrl: string | null;
     public twitterLink: string | null;
     public websiteLink: string | null;
 
@@ -48,25 +52,30 @@ export default class CastCrewData {
         this.memberType = props.memberType ?? null;
         this.role = props.role ?? null;
         this.order = typeof props.order === 'number' || typeof props.order === 'string'
-            ? (parseInt(props.order as string, 10) || 0)
+            ? (parseInt(String(props.order), 10) || 0)
             : null;
 
         this.facebookLink = props.facebookLink ?? null;
         this.instagramLink = props.instagramLink ?? null;
         this.twitterLink = props.twitterLink ?? null;
         this.websiteLink = props.websiteLink ?? null;
+
+        this.thumbnailUrl = props.thumbnailUrl ?? null;
+        this.editUrl = props.editUrl ?? null;
     }
 
     public static fromRecord(record: Record<string, unknown>): CastCrewData {
         const birthday = record?.birthday as string | null | undefined;
-        const facebookLink = record?.facebook_link as string | null | undefined;
-        const firstName = record?.firstName as string | null | undefined;
+        const editUrl = (record?.editUrl || record?.edit_url) as string | null | undefined;
+        const facebookLink = (record?.facebookLink || record?.facebook_link) as string | null | undefined;
+        const firstName = (record?.firstName || record?.nameFirst) as string | null | undefined;
         const fullName = record?.fullName as string | null | undefined;
         const funFact = record?.funFact as string | null | undefined;
         const hometown = record?.hometown as string | null | undefined;
         const id = (record?.id || record?.ID) as string | number | null | undefined;
         const instagramLink = record?.instagramLink as string | null | undefined;
-        const lastName = record?.lastName as string | null | undefined;
+        const lastName = (record?.lastName || record?.nameLast) as string | null | undefined;
+        const thumbnailUrl = (record?.thumbnailUrl || record?.thumbnail_url) as string | null | undefined;
         const twitterLink = record?.twitterLink as string | null | undefined;
         const memberType = record?.memberType as string | null | undefined;
         const type = record?.type as string | null | undefined;
@@ -76,6 +85,7 @@ export default class CastCrewData {
 
         return new CastCrewData({
             birthday: birthday || null,
+            editUrl: editUrl || null,
             facebookLink: facebookLink || null,
             firstName: firstName || null,
             fullName: fullName || `${firstName || ''} ${lastName || ''}`.trim() || null,
@@ -87,6 +97,7 @@ export default class CastCrewData {
             memberType: memberType || type || null,
             order: record?.order as string | number | null | undefined,
             role: record?.role as string | null | undefined,
+            thumbnailUrl: thumbnailUrl || null,
             title: selfTitle || title || null,
             twitterLink: twitterLink || null,
             websiteLink: websiteLink || null,

@@ -1,7 +1,7 @@
 import {createRoot} from '@wordpress/element';
 import CastCrewProductionsMetabox from '../components/CastCrewProductionsMetabox';
 import CastCrewDetailsMetabox from '../components/CastCrewDetailsMetabox';
-import {CastCrewDetails} from '../types/metaboxes';
+import {type CastCrewDetails} from '../types/metaboxes';
 
 document.addEventListener('DOMContentLoaded', () => {
     const castCrewDetailsRoot = document.getElementById('ccwp-cast-crew-details-react-root');

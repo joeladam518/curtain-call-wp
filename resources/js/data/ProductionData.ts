@@ -1,29 +1,33 @@
 import {ProductionEntity} from '../types/production';
 
 type ProductionDataProps = {
+    editUrl?: string | null;
     endDate?: string | null;
     id?: string | number | null;
+    memberType?: string | null;
     name?: string | null;
+    order?: string | number | null;
+    role?: string | null;
     showTimes?: string | null;
     startDate?: string | null;
+    thumbnailUrl?: string | null;
     ticketUrl?: string | null;
     venue?: string | null;
-    memberType?: string | null;
-    role?: string | null;
-    order?: string | number | null;
 };
 
 export default class ProductionData {
+    public editUrl: string | null;
     public endDate: string | null;
     public id: string | number | null;
+    public memberType: string | null;
     public name: string | null;
+    public order: number | null;
+    public role: string | null;
     public showTimes: string | null;
     public startDate: string | null;
+    public thumbnailUrl: string | null;
     public ticketUrl: string | null;
     public venue: string | null;
-    public memberType: string | null;
-    public role: string | null;
-    public order: number | null;
 
     constructor(props: ProductionDataProps) {
         this.id = props.id ?? null;
@@ -36,16 +40,20 @@ export default class ProductionData {
         this.memberType = props.memberType ?? null;
         this.role = props.role ?? null;
         this.order = typeof props.order === 'number' || typeof props.order === 'string'
-            ? (parseInt(props.order as string, 10) || 0)
+            ? (parseInt(String(props.order), 10) || 0)
             : null;
+        this.thumbnailUrl = props.thumbnailUrl ?? null;
+        this.editUrl = props.editUrl ?? null;
     }
 
     public static fromRecord(record: Record<string, unknown>): ProductionData {
-        const endDate = record?.endDate as string | null | undefined;
+        const editUrl = (record?.editUrl || record?.edit_url) as string | null | undefined;
+        const endDate = (record?.endDate || record?.dateEnd) as string | null | undefined;
         const id = (record?.id || record?.ID) as string | number | null | undefined;
         const name = record?.name as string | null | undefined;
         const showTimes = record?.showTimes as string | null | undefined;
-        const startDate = record?.startDate as string | null | undefined;
+        const startDate = (record?.startDate || record?.dateStart) as string | null | undefined;
+        const thumbnailUrl = (record?.thumbnailUrl || record?.thumbnail_url) as string | null | undefined;
         const ticketUrl = record?.ticketUrl as string | null | undefined;
         const venue = record?.venue as string | null | undefined;
         const memberType = record?.memberType as string | null | undefined;
@@ -54,16 +62,18 @@ export default class ProductionData {
         const order = record?.order as string | number | null | undefined;
 
         return new ProductionData({
+            editUrl: editUrl || null,
             endDate: endDate || null,
             id: id || null,
+            memberType: memberType || type || null,
             name: name || null,
+            order: order ?? null,
+            role: role || null,
             showTimes: showTimes || null,
             startDate: startDate || null,
+            thumbnailUrl: thumbnailUrl || null,
             ticketUrl: ticketUrl || null,
             venue: venue || null,
-            memberType: memberType || type || null,
-            role: role || null,
-            order: order || null,
         });
     }
 

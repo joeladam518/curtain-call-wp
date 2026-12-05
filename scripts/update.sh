@@ -8,7 +8,6 @@ REPO_DIR="$(dirname "$SCRIPTS_DIR")"
 cd "$REPO_DIR" || exit 1
 
 # Install dependencies
-# "composer install" will run composer install inside the plugin directory as well
 composer install
 npm install
 

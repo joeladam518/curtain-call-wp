@@ -1,7 +1,55 @@
 .ccwp-date-picker-control {
-    width: auto;
+    width: 100%;
+
+    & .components-base-control__label {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+    }
+
+    & .ccwp-date-picker-input-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+
+    & .ccwp-date-picker-input {
+        width: 100%;
+        padding-right: 64px;
+        min-height: 40px;
+        box-sizing: border-box;
+    }
+
+    & .ccwp-date-picker-actions {
+        position: absolute;
+        right: 4px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+    }
+
+    & .ccwp-date-picker-clear,
+    & .ccwp-date-picker-toggle {
+        min-width: 28px;
+        height: 28px;
+        padding: 0;
+        color: #50575e;
+    }
+
+    & .ccwp-date-picker-clear:hover,
+    & .ccwp-date-picker-toggle:hover {
+        color: #1d2327;
+    }
+
+    &.has-error .ccwp-date-picker-input {
+        border-color: #d63638;
+        box-shadow: 0 0 0 1px #d63638;
+    }
 }
 
 .ccwp-date-picker-container {
-    padding: 10px;
+    padding: 12px;
 }

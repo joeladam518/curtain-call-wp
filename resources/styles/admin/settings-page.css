@@ -1,15 +1,75 @@
 .ccwp-settings-page {
+    .ccwp-settings-subheading-row {
+        & th,
+        & td {
+            padding-top: 20px;
+            padding-bottom: 4px;
+        }
+
+        & th {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1d2327;
+        }
+
+        &:first-child {
+            & th,
+            & td {
+                padding-top: 8px;
+            }
+        }
+    }
+
+    .ccwp-default-color-hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin-left: 4px;
+        white-space: nowrap;
+
+        & code {
+            font-size: 12px;
+            padding: 1px 4px;
+        }
+    }
+
+    .ccwp-color-swatch {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border-radius: 2px;
+        border: 1px solid rgb(0 0 0 / 25%);
+        flex-shrink: 0;
+    }
+
     .ccwp-form-help-text {
         font-size: 13px;
         line-height: 1.5;
         margin: 7px 0 16px;
-        color: rgb(0 0 0 / 50%);
+        color: #646970;
 
         & p {
             margin-top: 0;
             margin-left: 1px;
             margin-right: 1px;
             margin-bottom: 0;
+        }
+    }
+
+    .ccwp-css-field-wrap {
+        max-width: 780px;
+
+        & .ccwp-custom-css-editor {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            tab-size: 4;
+        }
+
+        & .CodeMirror {
+            border: 1px solid #8c8f94;
+            border-radius: 4px;
+            height: 280px;
         }
     }
 }

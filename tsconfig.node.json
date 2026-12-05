@@ -1,25 +1,28 @@
 {
     "$schema": "https://json.schemastore.org/tsconfig",
     "compilerOptions": {
-        "allowSyntheticDefaultImports": true,
         "allowImportingTsExtensions": true,
         "composite": true,
-        "lib": ["esnext"],
+        "lib": ["ESNext"],
         "module": "ESNext",
         "moduleResolution": "bundler",
-        "baseUrl": ".",
+        "noEmit": true,
         "paths": {
-            "@js": ["./resources/js"],
-            "@styles": ["./resources/styles"],
-            "@images": ["./resources/images"]
+            "@js/*": ["./resources/js/*"],
+            "@styles/*": ["./resources/styles/*"],
+            "@images/*": ["./resources/images/*"]
         },
+        "skipLibCheck": true,
+        "strict": true,
         "target": "ESNext",
         "types": [
-            "node",
+            "node"
         ]
     },
     "include": [
-        "cp-fontawesome.*",
-        "rollup.config.*",
+        "eslint.config.*",
+        "jest.config.*",
+        "webpack.config.*",
+        "scripts/**/*.ts"
     ]
 }

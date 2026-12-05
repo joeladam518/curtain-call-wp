@@ -1,13 +1,13 @@
 #!/bin/bash
 
-# Script to clear built assets from plugin/assets directory
+# Script to clear built assets from assets directory
 # This removes all built assets and sets up .gitignore files
 
 set -Eeo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
-ASSETS_DIR="$PROJECT_ROOT/plugin/assets"
+ASSETS_DIR="$PROJECT_ROOT/assets"
 
 echo "Clearing built assets..."
 
@@ -41,12 +41,12 @@ for dir in "${KEEP_DIRS[@]}"; do
 EOF
 done
 
-# Remove any other files or directories in plugin/assets
-echo "Removing other files/directories from plugin/assets..."
+# Remove any other files or directories in assets
+echo "Removing other files/directories from assets..."
 cd "$ASSETS_DIR"
 for item in *; do
-    # Skip if it's one of the directories we want to keep
-    if [[ ! " ${KEEP_DIRS[*]} " =~ " ${item} " ]]; then
+    # Skip if it's one of the directories we want to keep or index.php
+    if [[ ! " ${KEEP_DIRS[*]} index.php " =~ " ${item} " ]]; then
         echo "Removing: $item"
         rm -rf "$item"
     fi

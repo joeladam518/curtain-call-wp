@@ -1,0 +1,24 @@
+# Curtain Call Documentation
+
+Curtain Call is a WordPress plugin for theatre companies to manage **Productions** and **Cast & Crew**, link people to
+the shows they worked on, and customize how everything looks without being locked into a single theme.
+
+## Guides
+
+### Development (`docs/development/`)
+
+- **[Local Setup](development/setup.md)** — prerequisites, Docker WordPress stack (`wpsite.test`), `.env`, phpMyAdmin,
+  Mailpit, Xdebug, and helper scripts.
+- **[Project Structure](development/project-structure.md)** — what every folder in the repository does, and which
+  directories are source vs. compiled output.
+- **[Tooling & Packaging](development/tooling.md)** — Composer, Mago (PHP lint/format/analysis), Node/npm, ESLint,
+  TypeScript, and building distributable plugin ZIPs.
+
+### Technical Reference
+
+- **[Architecture](architecture.md)** — plugin bootstrap, Controllers, Models & Traits, DTOs, Views, REST API, and how
+  Gutenberg + Classic Editor stay compatible.
+- **[Database Design](database.md)** — custom post types, taxonomy, post meta keys, options, lifecycle hooks, and the
+  `ccwp_castandcrew_production` pivot table.
+- **[Customization & Theming](customization.md)** — Settings page branding options, `--ccwp-*` CSS custom properties,
+  custom CSS, and theme template overrides.

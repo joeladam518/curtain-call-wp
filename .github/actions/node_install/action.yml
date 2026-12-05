@@ -1,11 +1,11 @@
 ---
 name: 'Install Node'
-description: 'Install Node'
+description: 'Install Node from .nvmrc'
 inputs:
-  node-version:
-    description: 'Node version'
+  node-version-file:
+    description: 'Path to the file containing the Node version'
     required: false
-    default: '22'
+    default: '.nvmrc'
 
 runs:
   using: composite
@@ -13,7 +13,7 @@ runs:
     - name: Setup node
       uses: actions/setup-node@v6
       with:
-        node-version: ${{ inputs.node-version }}
+        node-version-file: ${{ inputs.node-version-file }}
         cache: 'npm'
 
     - name: Install dependencies

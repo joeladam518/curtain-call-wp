@@ -1,6 +1,6 @@
 /* Productions Directory */
-body.post-type-archive-ccwp_production {
-    .productions-directory-row {
+.post-type-archive-ccwp_production .ccwp-main {
+    & .productions-directory-row {
         display: flex;
         flex-flow: column nowrap;
         margin-bottom: 45px;
@@ -10,7 +10,7 @@ body.post-type-archive-ccwp_production {
         }
     }
 
-    .production-poster {
+    & .production-poster {
         flex-grow: 1;
         flex-shrink: 0;
         flex-basis: 100%;
@@ -32,7 +32,7 @@ body.post-type-archive-ccwp_production {
         }
     }
 
-    .production-details {
+    & .production-details {
         flex-basis: 50%;
         flex-grow: 1;
         flex-shrink: 0;
@@ -46,16 +46,16 @@ body.post-type-archive-ccwp_production {
             display: flex;
             flex-flow: row wrap;
             align-items: center;
+            gap: 12px 20px;
             margin-bottom: 10px;
         }
 
         & .production-name {
             margin-top: 0;
             margin-block-start: 0;
-            margin-right: 20px;
             margin-bottom: 0;
 
-            a {
+            & a {
                 font-size: var(--ccwp-size-7);
                 line-height: 1.4;
                 color: var(--ccwp-production-name-color);
@@ -71,20 +71,21 @@ body.post-type-archive-ccwp_production {
             display: block;
             font-size: 1.2em;
             font-weight: bold;
-            color: var(--ccwp-black);
+            color: var(--ccwp-text-color);
         }
 
         & .production-times {
             display: block;
-            color: var(--ccwp-black);
+            color: var(--ccwp-text-color);
         }
 
         & .production-venue {
-            color: var(--ccwp-black);
+            display: block;
+            color: var(--ccwp-text-color);
         }
     }
 
-    .ccwp-current-productions-section {
+    & .ccwp-current-productions-section {
         margin-bottom: 75px;
 
         & .production-poster {
@@ -96,30 +97,31 @@ body.post-type-archive-ccwp_production {
         }
     }
 
-    .ccwp-future-productions-section {
+    & .ccwp-future-productions-section {
         margin-bottom: 75px;
 
         & > h2 {
-            color: var(--ccwp-black);
+            color: var(--ccwp-heading-color);
             text-align: left;
             padding-bottom: 20px;
-            border-bottom: 1px solid rgb(0 0 0 / 10%);
+            border-bottom: 1px solid var(--ccwp-border-color);
             margin-bottom: 35px;
         }
     }
 
-    .ccwp-past-productions-section {
+    & .ccwp-past-productions-section {
         margin-bottom: 75px;
 
         & > h2 {
-            background-color: rgb(132 132 132 / 60%);
-            color: var(--ccwp-white);
+            background-color: var(--ccwp-surface-color);
+            color: var(--ccwp-surface-text-color);
             text-align: center;
-            padding: 20px 0;
-            margin: 0 -16px 50px;
+            padding: 16px 20px;
+            border-radius: 4px;
+            margin: 0 0 36px;
 
             @media (--ccwp-from-sm) {
-                margin: 0 -16px 25px;
+                margin: 0 0 28px;
             }
         }
     }

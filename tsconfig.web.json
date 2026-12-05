@@ -1,40 +1,42 @@
 {
     "$schema": "https://json.schemastore.org/tsconfig",
     "compilerOptions": {
-        "target": "ES2020",
-        "lib": ["DOM", "DOM.Iterable", "ES2020"],
-        "module": "ESNext",
-        "jsx": "preserve",
-        "jsxImportSource": "react",
-        "strict": true,
-        "noImplicitAny": true,
+        "composite": true,
         "declaration": false,
         "declarationMap": false,
-        "moduleResolution": "bundler",
-        "composite": true,
-        "resolveJsonModule": true,
         "esModuleInterop": true,
-        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
         "isolatedModules": true,
+        "jsx": "preserve",
+        "jsxImportSource": "react",
+        "lib": ["ESNext", "DOM", "DOM.Iterable"],
+        "module": "ESNext",
+        "moduleResolution": "bundler",
         "noEmit": true,
-        "baseUrl": ".",
+        "noImplicitAny": true,
         "paths": {
-            "@js": ["./resources/js"],
-            "@styles": ["./resources/styles"],
-            "@images": ["./resources/images"]
+            "@js/*": ["./resources/js/*"],
+            "@styles/*": ["./resources/styles/*"],
+            "@images/*": ["./resources/images/*"]
         },
-        "forceConsistentCasingInFileNames": true
+        "resolveJsonModule": true,
+        "skipLibCheck": true,
+        "strict": true,
+        "target": "ESNext"
     },
     "include": [
         "resources/js/**/*.ts",
         "resources/js/**/*.tsx",
-        "resources/js/**/*.d.ts"
+        "resources/js/**/*.d.ts",
+        "tests/js/**/*.ts",
+        "tests/js/**/*.tsx",
+        "tests/js/**/*.d.ts"
     ],
     "exclude": [
         "node_modules",
-        "plugin",
+        "assets",
         "public",
         ".wordpress",
-        "vendor",
+        "vendor"
     ]
 }

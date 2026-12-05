@@ -2,18 +2,21 @@
 .mariadb/
 node_modules/
 vendor/
-.rollup.cache/
+
+# Local-only site migration docs (untracked)
+docs/local/
 
 # folders used in build
 /CurtainCallWP
 /curtaincallwp
-/curtaincallwp.zip
-/curtaincallwp*.zip
+/curtaincall.zip
+/curtaincall*.zip
 
 # Dev data excludes
 /.wordpress/
 !/.wordpress/.gitkeep
 !/.wordpress/.gitignore
+/dev/backup/
 
 # environment
 .env
@@ -41,6 +44,10 @@ yarn-error.log
 
 # Buid ignores
 mix-manifest.json
+assets/.hot
+assets/runtime.js
+assets/runtime.asset.php
+assets/*.hot-update.*
 
 # Text editor/ide folders
 .phpintel
@@ -64,3 +71,6 @@ mix-manifest.json
 .AppleDouble
 .LSOverride
 __MACOSX
+
+# Test caches
+.phpunit.result.cache
