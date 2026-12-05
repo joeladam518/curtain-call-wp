@@ -4,7 +4,7 @@ Tags: theatre, theater, productions, cast, crew
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 0.7.2
+Stable tag: 0.8.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -19,7 +19,7 @@ Showcase your theatre company's productions, cast, and crew — and link them to
 * **Productions Directory:** Automatically organizes shows into **Now Showing**, **Upcoming Shows**, and **Production History** based on start and end dates, complete with posters, smart date ranges, show times, venues, Seasons taxonomy, and **Get Tickets** buttons.
 * **Cast & Crew Directory:** Alphabetical A–Z directory with jump navigation, headshots, bios, titles, hometowns, fun facts, social links, and a complete list of linked production credits for every person.
 * **Many-to-Many Credits:** Attach cast and crew members to productions with character names or crew positions, credit type (`cast` or `crew`), and custom billing order. One person can hold multiple credits on the same show.
-* **Block Editor & Classic Editor Support:** Edit details and credits natively in Gutenberg (sidebar panel and credits drawer) or in the Classic Editor via metaboxes.
+* **Block Editor & Classic Editor Support:** Edit details and credits natively in Gutenberg (collapsible Curtain Call Workspace at the bottom of the editor with toolbar toggle) or in the Classic Editor via metaboxes.
 * **Theme-Agnostic & Brandable:** Adapts automatically to both classic themes and modern WordPress block themes (light or dark). Customize page headings, URL slugs (e.g., `/gigs` or `/talent`), brand colors, and Custom CSS from the **Curtain Call** admin menu — or override templates in your theme.
 
 = Source Code & Third-Party Libraries =
@@ -68,15 +68,18 @@ Deactivating the plugin preserves all productions, cast & crew entries, credits,
 
 == Changelog ==
 
-= 0.7.2 =
+= 0.8.0 =
+* Renamed plugin to **Curtain Call** (`curtain-call` text domain) while preserving the `CurtainCallWP` directory slug for seamless in-place updates.
+* Overhauled the admin editor UX for both Gutenberg (unified bottom collapsible **Curtain Call Workspace** with Details + Cast & Crew / Productions tabs and toolbar toggle) and Classic Editor (Details above the editor, upgraded Relationships metabox, zero `wp-editor` leakage, and `wp-components` stylesheet support).
+* Fixed duplicate pivot rows on Classic Editor save, atomic `Cast ↔ Crew` switching in the REST API, `DatePickerControl` closing/clearing/validation bugs, auto-title stale closures, and table flashing during relationship edits.
 * Modernized frontend styling to be theme-agnostic across light, dark, classic, and block themes.
-* Moved plugin settings to a dedicated top-level Curtain Call admin menu with Plugins-list shortcut link.
+* Moved plugin settings to a dedicated top-level **Curtain Call** admin menu with Plugins-list shortcut link.
 * Added customizable page headings and URL slugs for Productions and Cast & Crew with automatic permalink flushing.
 * Added semantic brand color pickers (with default color swatches) and a CodeMirror Custom CSS editor.
-* Added versioned database migrations (`Migrator`), PHP 8.3+ support, and `@wordpress/scripts` production builds with RTL styles.
+* Added versioned database migrations (`Migrator`), PHP 8.3+ support, `@wordpress/scripts` production builds with RTL styles, and Jest + PHPUnit automated test suites.
 * Improved security, sanitization, escaping, and WordPress.org Plugin Check compliance.
 
 == Upgrade Notice ==
 
-= 0.7.2 =
-Plugin settings moved to the top-level Curtain Call menu and frontend colors now inherit your active theme by default. Review your color settings after upgrading if your site relied on the previous fixed light-theme colors.
+= 0.8.0 =
+Curtain Call 0.8.0 requires PHP 8.3+ and WordPress 6.9+. Plugin settings moved to the top-level Curtain Call menu, the editor UX has been overhauled for both Gutenberg and Classic Editor, and frontend colors now inherit your active theme by default. Review your color settings after upgrading if your site relied on the previous fixed light-theme colors.
