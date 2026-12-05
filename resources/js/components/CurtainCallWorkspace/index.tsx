@@ -604,43 +604,45 @@ const CurtainCallWorkspace: FC = () => {
 
             {isExpanded && (
                 <div className="ccwp-workspace-body" role="tabpanel">
-                    {activeTab === 'details'
-                        ? (
-                            isProduction
-                                ? (
-                                    <ProductionDetailsForm
-                                        values={productionValues}
-                                        onChange={handleProductionDetailsChange}
-                                        defaultTicketUrl={window.CCWP_SETTINGS?.defaultTicketUrl ?? ''}
-                                        renderHiddenInputs={false}
-                                    />
-                                )
-                                : (
-                                    <CastCrewDetailsForm
-                                        values={castCrewValues}
-                                        onChange={handleCastCrewDetailsChange}
-                                        renderHiddenInputs={false}
-                                    />
-                                )
-                        )
-                        : (
-                            <RelationsPanel
-                                mode={isProduction ? 'production' : 'cast_crew'}
-                                persistence="rest"
-                                items={relationItems}
-                                options={relationOptions}
-                                isLoading={isLoadingRelations}
-                                isAttaching={isAttaching}
-                                isUnsavedPost={isUnsavedPost}
-                                error={relationsError}
-                                pendingKeys={pendingKeys}
-                                getRowPendingKey={getRowPendingKey}
-                                onAttach={handleAttachRelation}
-                                onUpdate={handleUpdateRelation}
-                                onRemove={handleRemoveRelation}
-                                onReorder={isProduction ? handleReorderRelations : undefined}
-                            />
-                        )}
+                    <div className="ccwp-workspace-body-inner">
+                        {activeTab === 'details'
+                            ? (
+                                isProduction
+                                    ? (
+                                        <ProductionDetailsForm
+                                            values={productionValues}
+                                            onChange={handleProductionDetailsChange}
+                                            defaultTicketUrl={window.CCWP_SETTINGS?.defaultTicketUrl ?? ''}
+                                            renderHiddenInputs={false}
+                                        />
+                                    )
+                                    : (
+                                        <CastCrewDetailsForm
+                                            values={castCrewValues}
+                                            onChange={handleCastCrewDetailsChange}
+                                            renderHiddenInputs={false}
+                                        />
+                                    )
+                            )
+                            : (
+                                <RelationsPanel
+                                    mode={isProduction ? 'production' : 'cast_crew'}
+                                    persistence="rest"
+                                    items={relationItems}
+                                    options={relationOptions}
+                                    isLoading={isLoadingRelations}
+                                    isAttaching={isAttaching}
+                                    isUnsavedPost={isUnsavedPost}
+                                    error={relationsError}
+                                    pendingKeys={pendingKeys}
+                                    getRowPendingKey={getRowPendingKey}
+                                    onAttach={handleAttachRelation}
+                                    onUpdate={handleUpdateRelation}
+                                    onRemove={handleRemoveRelation}
+                                    onReorder={isProduction ? handleReorderRelations : undefined}
+                                />
+                            )}
+                    </div>
                 </div>
             )}
         </section>

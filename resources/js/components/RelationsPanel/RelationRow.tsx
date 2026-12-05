@@ -252,7 +252,7 @@ const RelationRow: FC<RelationRowProps> = ({
                     {persistence === 'rest' && (
                         <Button
                             type="button"
-                            variant="primary"
+                            variant={isDirty ? 'primary' : 'secondary'}
                             size="small"
                             disabled={!isDirty || isPending}
                             onClick={() => void handleSave()}
