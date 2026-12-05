@@ -16,6 +16,7 @@ docs/local/
 /.wordpress/
 !/.wordpress/.gitkeep
 !/.wordpress/.gitignore
+/dev/backup/
 
 # environment
 .env
