@@ -4,7 +4,7 @@ Tags: theatre, theater, productions, cast, crew
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 0.8.1
+Stable tag: 0.8.2
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -67,6 +67,11 @@ Deactivating the plugin preserves all productions, cast & crew entries, credits,
 5. Curtain Call admin settings page with Headings & URLs, brand color pickers, and Custom CSS editor.
 
 == Changelog ==
+
+= 0.8.2 =
+* Fixed `[gallery]` shortcodes rendering raw `<style>` CSS text on single Production pages and prevented `wp_kses_post()` from stripping valid block/embed output in post content.
+* Fixed `theContentWithoutGallery()` to properly strip `[gallery ...]` shortcodes with attributes and `core/gallery` blocks so production galleries don't render twice.
+* Cached `getGallery()` per model instance so checking and rendering a production gallery only invokes `get_post_gallery()` once.
 
 = 0.8.1 =
 * Fixed Gutenberg Curtain Call Workspace scrolling so the panel acts as the sole containing scroll region without letting the editor canvas scroll past it or rendering a mid-page scrollbar.

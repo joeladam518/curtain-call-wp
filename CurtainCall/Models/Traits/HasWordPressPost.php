@@ -13,6 +13,7 @@ trait HasWordPressPost
     /** @var list<string> */
     protected static array $wp_post_attributes = [];
     protected WP_Post $wp_post;
+    protected ?string $cached_gallery = null;
 
     public static function setPostAttributes(): void
     {
@@ -145,7 +146,12 @@ trait HasWordPressPost
      */
     public function getGallery(): string
     {
-        return get_post_gallery($this->wp_post) ?: '';
+        if ($this->cached_gallery === null) {
+            $gallery = get_post_gallery($this->wp_post);
+            $this->cached_gallery = is_string($gallery) ? $gallery : '';
+        }
+
+        return $this->cached_gallery;
     }
 
     /**
@@ -155,7 +161,9 @@ trait HasWordPressPost
      */
     public function theGallery(): void
     {
-        echo wp_kses_post($this->getGallery());
+        // @mago-ignore lint:no-unescaped-output
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Rendered by WordPress get_post_gallery() (may include core gallery <style> tag).
+        echo $this->getGallery();
     }
 
     /**
@@ -194,11 +202,13 @@ trait HasWordPressPost
         /** @var string $content */
         $content = str_replace(']]>', ']]&gt;', $content);
 
-        echo wp_kses_post($content);
+        // @mago-ignore lint:no-unescaped-output
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core WordPress the_content output (sanitized on save and rendered by blocks/shortcodes).
+        echo $content;
     }
 
     /**
-     * Echo the post's content without the gallery shortcode
+     * Echo the post's content without the gallery shortcode or block
      *
      * @return void
      */
@@ -206,12 +216,13 @@ trait HasWordPressPost
     {
         $content = $this->getContent();
 
-        /** @var string[][] $matches */
+        /** @var list<array<int, string>> $matches */
         $matches = [];
         preg_match_all('~' . get_shortcode_regex() . '~s', $content, $matches, PREG_SET_ORDER);
         if ($matches) {
             foreach ($matches as $shortcode) {
-                if (count($shortcode) === 3 && $shortcode[2] === 'gallery') {
+                $isEscaped = ($shortcode[1] ?? '') === '[' && ($shortcode[6] ?? '') === ']';
+                if (!$isEscaped && ($shortcode[2] ?? '') === 'gallery') {
                     $pos = strpos($content, $shortcode[0]);
                     if ($pos !== false) {
                         $content = substr_replace($content, '', $pos, strlen($shortcode[0]));
@@ -220,13 +231,37 @@ trait HasWordPressPost
             }
         }
 
+        if (
+            function_exists('has_block') &&
+            function_exists('parse_blocks') &&
+            function_exists('serialize_blocks') &&
+            has_block('core/gallery', $content)
+        ) {
+            $removedFirstGallery = false;
+            $blocks = array_values(array_filter(
+                parse_blocks($content),
+                static function (array $block) use (&$removedFirstGallery): bool {
+                    if (!$removedFirstGallery && ($block['blockName'] ?? null) === 'core/gallery') {
+                        $removedFirstGallery = true;
+
+                        return false;
+                    }
+
+                    return true;
+                },
+            ));
+            $content = serialize_blocks($blocks);
+        }
+
         /** @var string $content */
         // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WordPress filter.
         $content = apply_filters('the_content', $content);
         /** @var string $content */
         $content = str_replace(']]>', ']]&gt;', $content);
 
-        echo wp_kses_post($content);
+        // @mago-ignore lint:no-unescaped-output
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core WordPress the_content output (sanitized on save and rendered by blocks/shortcodes).
+        echo $content;
     }
 
     /**
@@ -240,6 +275,7 @@ trait HasWordPressPost
     {
         if ($post->post_type === static::POST_TYPE) {
             $this->wp_post = $post;
+            $this->cached_gallery = null;
         } else {
             throw new InvalidArgumentException(sprintf(
                 "Can't set wp_post. \"%s\" is the wrong post type for %s.",
