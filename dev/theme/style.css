@@ -299,7 +299,6 @@ header.site-header {
     padding: 1.25rem 2.25rem;
     background-color: #1a171d;
     color: #f8f5f0;
-    border-bottom: 3px solid #9b2226;
     box-shadow: 0 2px 12px rgb(0 0 0 / 15%);
 
     & > .container {

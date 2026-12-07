@@ -116,7 +116,7 @@ if ! wp_cli menu list --field=name 2>/dev/null | grep -qx "Primary"; then
     wp_cli menu item add-post "$MENU_ID" "$HOME_PAGE_ID" --title="Home"
     wp_cli menu item add-post "$MENU_ID" "$BLOG_PAGE_ID" --title="Blog"
     wp_cli menu item add-custom "$MENU_ID" "Productions" "${SITE_URL}/productions/"
-    wp_cli menu item add-custom "$MENU_ID" "Talent" "${SITE_URL}/cast-and-crew/"
+    wp_cli menu item add-custom "$MENU_ID" "Cast/Crew" "${SITE_URL}/cast-and-crew/"
 fi
 
 # 6. Ensure pretty permalinks & rewrite rules are flushed
