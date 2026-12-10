@@ -6,7 +6,7 @@
     "require": {
         "php": "^8.3",
         "illuminate/collections": "^10.49",
-        "nesbot/carbon": "^2.54.0"
+        "nesbot/carbon": "^3.15.2"
     },
     "require-dev": {
         "brain/monkey": "^2.6",
